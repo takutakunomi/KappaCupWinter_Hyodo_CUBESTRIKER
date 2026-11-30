@@ -51,6 +51,8 @@ private:
 	void UpdateMenuGlow();   // 選んでいるボタンだけ光らせる(切り替わりはなめらか)
 	int ReadMenuMove();      // 上に1つ:-1  下に1つ:+1  動かない:0
 
+	void StartBgm();   // タイトルのBGMを流す
+	void StopBgm();    // タイトルのBGMを止める
 	void StartGame();
 
 private:

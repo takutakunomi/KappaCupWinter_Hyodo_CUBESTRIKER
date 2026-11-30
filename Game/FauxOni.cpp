@@ -45,18 +45,18 @@ namespace
 	}
 
 	// 設定の撃ち方で、1回撃つ
-	void Shoot(const Vector3& from, const ShotSetting& setting)
+	void Shoot(const Vector3& from, const ShotSetting& setting, int ownerId)
 	{
 		switch (setting.pattern)
 		{
 		case enPattern_Aimed:
-			BulletPattern::ShootAimed(from, setting.type, setting.speed);
+			BulletPattern::ShootAimed(from, setting.type, setting.speed, ownerId);
 			break;
 		case enPattern_Fan:
-			BulletPattern::ShootFan(from, setting.type, setting.speed, setting.count, setting.angle);
+			BulletPattern::ShootFan(from, setting.type, setting.speed, setting.count, setting.angle, ownerId);
 			break;
 		case enPattern_Spread:
-			BulletPattern::ShootSpread(from, setting.type, setting.speed, setting.count, setting.angle);
+			BulletPattern::ShootSpread(from, setting.type, setting.speed, setting.count, setting.angle, ownerId);
 			break;
 		}
 	}
@@ -86,6 +86,6 @@ void FauxOni::OnUpdate()
 
 	if (CountUpTimer(shotTimers[phase], SHOT_SETTINGS[phase].interval))
 	{
-		Shoot(position, SHOT_SETTINGS[phase]);
+		Shoot(position, SHOT_SETTINGS[phase], GetId());
 	}
 }

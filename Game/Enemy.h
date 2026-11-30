@@ -44,6 +44,7 @@ public:
 	int GetMaxHp() const { return maxHp; }
 	int GetScore() const { return score; }
 	bool IsAlive() const { return state == enState_Alive; }
+	int GetId() const { return id; }   // 弾に「誰が撃ったか」を覚えさせるための番号
 
 	// ---- ダメージ(共通) ----
 	void Damage(int damage);
@@ -89,6 +90,7 @@ private:
 	// ---- その他 ----
 	Player* FindPlayer() const;
 	void UpdateModel();
+	void DeleteOwnBullets();   // この敵が撃った弾を、全部消す
 
 private:
 	ModelRender modelRender;
@@ -96,4 +98,5 @@ private:
 	EnState state = enState_Alive;
 	int hp = 0;                    // 現在のHP(Start で maxHp になる)
 	float elapsedTime = 0.0f;      // 出現してからの経過時間(秒)
+	int id = 0;                    // 敵ごとの番号(弾が「誰が撃ったか」を覚えるのに使う)
 };

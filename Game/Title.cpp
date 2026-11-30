@@ -6,6 +6,12 @@ namespace
 {
 	const char* BACK_PATH = "Assets/sprite/outgame/title/title.DDS";
 
+	// ---- BGM ----
+	const int BGM_NUMBER = 5;                                     // 音の登録番号(0:道中 1:ショット 2:被弾 3:ゲームオーバー 4:ゲームクリア)
+	const char* BGM_PATH = "Assets/music/bgm/outgame/title.wav";
+	const char* BGM_NAME = "titlebgm";                            // 止めるときに探す名前
+	const float BGM_VOLUME = 0.5f;                                // 音量(0.0〜1.0)
+
 	// ---- ロゴ ----
 	const char* LOGO_PATH = "Assets/sprite/outgame/title/titlenoglow.DDS";   // 光なし
 	const char* LOGO_GLOW_PATH = "Assets/sprite/outgame/title/titleglow.DDS";     // 光あり
@@ -91,6 +97,8 @@ bool Title::Start()
 		menuGlowRender[i].SetMulColor(Vector4(1.0f, 1.0f, 1.0f, 0.0f));
 		SetMenuPosition(i, MENU_START_X);
 	}
+
+	StartBgm();
 
 	return true;
 }
@@ -341,8 +349,28 @@ int Title::ReadMenuMove()
 	return move;
 }
 
+void Title::StartBgm()
+{
+	g_soundEngine->ResistWaveFileBank(BGM_NUMBER, BGM_PATH);   // 同じ番号は2回目から何もしないので、タイトルに戻ってきても大丈夫
+
+	SoundSource* bgm = NewGO<SoundSource>(0, BGM_NAME);
+	bgm->Init(BGM_NUMBER);
+	bgm->SetVolume(BGM_VOLUME);
+	bgm->Play(true);
+}
+
+void Title::StopBgm()
+{
+	SoundSource* bgm = FindGO<SoundSource>(BGM_NAME);
+	if (bgm != nullptr)
+	{
+		DeleteGO(bgm);
+	}
+}
+
 void Title::StartGame()
 {
+	StopBgm();
 	NewGO<Game>(0, "game");
 	DeleteGO(this);
 }

@@ -30,7 +30,8 @@ public:
 	void Render(RenderContext& rc);
 
 	// 発射位置、向き、弾の種類、速さを決める(NewGO の直後に呼ぶ)
-	void Init(const Vector3& startPos, const Vector3& direction, EnBulletType bulletType, float speed);
+	void Init(const Vector3& startPos, const Vector3& direction, EnBulletType bulletType, float speed, int owner);
+	int GetOwnerId() const { return ownerId; }   // この弾を撃った敵の番号
 
 private:
 	bool IsExpired() const;     // 飛び続ける時間が終わったか
@@ -44,4 +45,5 @@ private:
 	Vector3 velocity = Vector3::Zero;         // 1秒あたりの移動量
 	float lifeTimer = 0.0f;                   // 発射してからの時間(秒)
 	bool isVisible = true;                    // 画面に描くか
+	int ownerId = 0;                          // この弾を撃った敵の番号(その敵が倒されたら、弾も消す)
 };

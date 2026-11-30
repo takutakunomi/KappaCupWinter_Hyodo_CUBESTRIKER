@@ -28,33 +28,33 @@ namespace
 		return direction;
 	}
 
-	// 弾を1発撃つ
-	void Fire(const Vector3& from, const Vector3& direction, EnBulletType type, float speed)
+	// 弾を1発撃つ(ownerId は、撃った敵の番号)
+	void Fire(const Vector3& from, const Vector3& direction, EnBulletType type, float speed, int ownerId)
 	{
 		EnemyBullet* bullet = NewGO<EnemyBullet>(0, "enemybullet");
-		bullet->Init(from, direction, type, speed);
+		bullet->Init(from, direction, type, speed, ownerId);
 	}
 }
 
 namespace BulletPattern
 {
-	void ShootAimed(const Vector3& from, EnBulletType type, float speed)
+	void ShootAimed(const Vector3& from, EnBulletType type, float speed, int ownerId)
 	{
-		Fire(from, CalcAimDirection(from), type, speed);
+		Fire(from, CalcAimDirection(from), type, speed, ownerId);
 	}
 
-	void ShootFan(const Vector3& from, EnBulletType type, float speed, int count, float angleStep)
+	void ShootFan(const Vector3& from, EnBulletType type, float speed, int count, float angleStep, int ownerId)
 	{
 		Vector3 center = CalcAimDirection(from);
 		float firstAngle = -angleStep * (count - 1) * 0.5f;   // 3発なら -15, 0, +15
 
 		for (int i = 0; i < count; i++)
 		{
-			Fire(from, RotateYaw(center, firstAngle + angleStep * i), type, speed);
+			Fire(from, RotateYaw(center, firstAngle + angleStep * i), type, speed, ownerId);
 		}
 	}
 
-	void ShootSpread(const Vector3& from, EnBulletType type, float speed, int count, float spreadAngle)
+	void ShootSpread(const Vector3& from, EnBulletType type, float speed, int count, float spreadAngle, int ownerId)
 	{
 		Vector3 center = CalcAimDirection(from);
 		float half = spreadAngle * 0.5f;
@@ -70,7 +70,7 @@ namespace BulletPattern
 			Vector3 direction = RotateYaw(center, yaw);
 			pitchRotation.Apply(direction);
 
-			Fire(from, direction, type, speed);
+			Fire(from, direction, type, speed, ownerId);
 		}
 	}
 }

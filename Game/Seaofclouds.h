@@ -19,6 +19,15 @@ struct SpawnData
 	float y;             // 出現する Y
 };
 
+// 1面で流す曲(順番は、Seaofclouds.cpp の表と同じにする)
+enum EnBgm
+{
+	enBgm_Stage,     // 道中
+	enBgm_MidBoss,   // 中ボス戦
+	enBgm_Boss,      // ボス戦
+	enBgm_Count,     // 曲の数(表の大きさ)
+};
+
 // 1面「昼の雲海」:時間になったら、予定どおりに敵を出す
 class Seaofclouds : public IGameObject
 {
@@ -46,7 +55,8 @@ private:
 	void SpawnMidBoss();                                         // 中ボスを出す
 	void SpawnBoss();                                            // ボスを出す
 	void CreateHpBar(Enemy* target);                             // 体力バーを出す
-	void StartBgm();                                             // 道中BGMを流す
+	void PlayBgm(EnBgm bgmType);                                 // 流していた曲を止めて、指定の曲を流す
+	void StopBgm();                                              // 曲を止める
 	void UpdateClear();                                          // 少し待って、次の面へ進む
 
 private:

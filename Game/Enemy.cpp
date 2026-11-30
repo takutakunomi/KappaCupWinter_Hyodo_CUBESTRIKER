@@ -2,10 +2,12 @@
 #include "Enemy.h"
 #include "Player.h"
 #include "Score.h"
+#include "EnemyBullet.h"
 
 namespace
 {
 	const float MODEL_ROTATION_Y = 180.0f;   // モデルを回す角度(度)
+	int nextEnemyId = 1;   // 次に出る敵に付ける番号
 	// 値を min〜max の範囲に収める
 	float Clamp(float value, float minValue, float maxValue)
 	{
@@ -18,6 +20,7 @@ namespace
 bool Enemy::Start()
 {
 	hp = maxHp;
+	id = nextEnemyId++;   // 番号を付ける(敵ごとに、違う番号になる)
 	state = enState_Alive;
 	elapsedTime = 0.0f;
 
@@ -99,6 +102,7 @@ void Enemy::CheckDefeat()
 void Enemy::Defeat()
 {
 	state = enState_Defeated;
+	DeleteOwnBullets();   // この敵が撃った弾は、敵と一緒に消える
 
 	// 得点を加える
 	Score* scoreObject = FindGO<Score>("score");
@@ -108,6 +112,18 @@ void Enemy::Defeat()
 	}
 
 	OnDefeated();   // 子クラスの追加処理(スコア加算など、後で使う)
+}
+
+// この敵が撃った弾を、全部消す
+void Enemy::DeleteOwnBullets()
+{
+	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
+	{
+		if (bullet->GetOwnerId() == id)
+		{
+			DeleteGO(bullet);
+		}
+	}
 }
 
 // ---------- 当たり判定(共通) ----------

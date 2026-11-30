@@ -180,10 +180,11 @@ bool EnemyBullet::Start()
 }
 
 // 向きは長さ1にそろえて、速さをかける
-void EnemyBullet::Init(const Vector3& startPos, const Vector3& direction, EnBulletType bulletType, float speed)
+void EnemyBullet::Init(const Vector3& startPos, const Vector3& direction, EnBulletType bulletType, float speed, int owner)
 {
 	position = startPos;
 	type = bulletType;
+	ownerId = owner;
 
 	Vector3 dir = direction;
 	dir.Normalize();

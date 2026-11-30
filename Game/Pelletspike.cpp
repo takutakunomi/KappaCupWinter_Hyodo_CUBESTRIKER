@@ -32,6 +32,6 @@ void Pelletspike::OnUpdate()
 {
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootSpread(position, enBullet_PelletSmall, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE);
+		BulletPattern::ShootSpread(position, enBullet_PelletSmall, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE, GetId());
 	}
 }

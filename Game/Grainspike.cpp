@@ -32,6 +32,6 @@ void Grainspike::OnUpdate()
 {
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootFan(position, enBullet_GrainRice, BULLET_SPEED, FAN_COUNT, FAN_ANGLE);
+		BulletPattern::ShootFan(position, enBullet_GrainRice, BULLET_SPEED, FAN_COUNT, FAN_ANGLE, GetId());
 	}
 }

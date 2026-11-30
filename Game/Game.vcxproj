@@ -242,6 +242,7 @@
     <ClCompile Include="PurpleBaron.cpp" />
     <ClCompile Include="Score.cpp" />
     <ClCompile Include="Seaofclouds.cpp" />
+    <ClCompile Include="StageClear.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -272,6 +273,7 @@
     <ClInclude Include="Score.h" />
     <ClInclude Include="Seaofclouds.h" />
     <ClInclude Include="stage.h" />
+    <ClInclude Include="StageClear.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Sunsetsky.h" />
     <ClInclude Include="system\system.h" />

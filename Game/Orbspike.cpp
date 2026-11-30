@@ -30,6 +30,6 @@ void Orbspike::OnUpdate()
 {
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootAimed(position, enBullet_OrbMedium, BULLET_SPEED);
+		BulletPattern::ShootAimed(position, enBullet_OrbMedium, BULLET_SPEED, GetId());
 	}
 }

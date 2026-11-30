@@ -7,7 +7,7 @@
 #include "PurpleBaron.h"
 #include "FauxOni.h"
 #include "BossHpBar.h"
-#include "Game.h"
+#include "StageClear.h"
 #include "EnemyBullet.h"
 
 namespace
@@ -18,17 +18,28 @@ namespace
 	const float MIDBOSS_X = 0.0f;       // 中ボスの出現位置
 	const float MIDBOSS_Y = 60.0f;
 
-	const float BOSS_TIME = 9.0f;      // ボスが出る時間(中ボス撃破から)
+	const float BOSS_TIME = 12.0f;      // ボスが出る時間(中ボス撃破から)
 	const float BOSS_X = 0.0f;          // ボスの出現位置
 	const float BOSS_Y = 60.0f;
 
 	// ---- BGM ----
-	const int BGM_NUMBER = 0;                                     // 音の登録番号(ほかの音と重ならない番号にする)
-	const char* BGM_PATH = "Assets/music/bgm/ingame/seaofclouds/seaofclouds.wav";
+	struct BgmInfo
+	{
+		int number;         // 音の登録番号(ほかの音と重ならない番号にする)
+		const char* path;   // 曲のファイル
+	};
+
+	// EnBgm と同じ順番で書く(0:道中 1:ショット 2:被弾 3:ゲームオーバー 4:ゲームクリア 5:タイトル は、ほかで使用中)
+	const BgmInfo BGM_INFO[enBgm_Count] =
+	{
+		{ 0, "Assets/music/bgm/ingame/seaofclouds/seaofclouds.wav" },   // 道中
+		{ 6, "Assets/music/bgm/ingame/seaofclouds/purplebaron.wav" },   // 中ボス
+		{ 7, "Assets/music/bgm/ingame/seaofclouds/fauxoni.wav" },       // ボス
+	};
 	const char* BGM_NAME = "bgm";                                 // 止めるときに探す名前
 	const float BGM_VOLUME = 0.5f;                                // 音量(0.0〜1.0)
 
-	const float CLEAR_WAIT = 2.0f;   // ボスを倒してから、次の面へ進むまでの時間(秒)
+	const float CLEAR_WAIT = 2.0f;   // ボスを倒してから、面クリアの演出を始めるまでの時間(秒)
 
 	// ---- 中ボスの前の出現予定(ステージ開始からの時間) ----
 	// 書き方: { 時間, 敵の種類, X, Y }
@@ -50,9 +61,12 @@ namespace
 		{ 3.0f, enType_Grainspike, -450.0f,   60.0f },   // 左
 		{ 3.0f, enType_Grainspike,  450.0f,   60.0f },   // 右
 
-		{ 6.0f, enType_Pelletspike,    0.0f,   60.0f },   // 真ん中
+		{ 6.0f, enType_Grainspike,    0.0f,   60.0f },   // 真ん中
 		{ 6.0f, enType_Orbspike,    -450.0f,   60.0f },   // 左
 		{ 6.0f, enType_Orbspike,     450.0f,   60.0f },   // 右
+
+		{ 9.0f, enType_Pelletspike, -450.0f,  240.0f },   // 左上
+		{ 9.0f, enType_Pelletspike,  450.0f,  240.0f },   // 右上
 	};
 
 	// 表の数(配列全体の大きさ ÷ 1件の大きさ)
@@ -84,19 +98,32 @@ namespace
 
 bool Seaofclouds::Start()
 {
-	StartBgm();
+	PlayBgm(enBgm_Stage);
 	return true;
 }
 
-// 道中BGMを、ループで流す(止めるのは Game::ClearStage)
-void Seaofclouds::StartBgm()
+// 流していた曲を止めて、指定の曲をループで流す(面が終わるときは Game::ClearStage が止める)
+void Seaofclouds::PlayBgm(EnBgm bgmType)
 {
-	g_soundEngine->ResistWaveFileBank(BGM_NUMBER, BGM_PATH);   // 同じ番号は2回目から何もしないので、やり直しても大丈夫
+	StopBgm();
+
+	const BgmInfo& info = BGM_INFO[bgmType];
+	g_soundEngine->ResistWaveFileBank(info.number, info.path);   // 同じ番号は2回目から何もしないので、やり直しても大丈夫
 
 	SoundSource* bgm = NewGO<SoundSource>(0, BGM_NAME);
-	bgm->Init(BGM_NUMBER);
+	bgm->Init(info.number);
 	bgm->SetVolume(BGM_VOLUME);
 	bgm->Play(true);
+}
+
+// 流している曲を止める(流していなければ、何もしない)
+void Seaofclouds::StopBgm()
+{
+	SoundSource* bgm = FindGO<SoundSource>(BGM_NAME);
+	if (bgm != nullptr)
+	{
+		DeleteGO(bgm);
+	}
 }
 
 void Seaofclouds::Update()
@@ -147,6 +174,7 @@ void Seaofclouds::Update()
 			phase = enPhase_Clear;
 			phaseTimer = 0.0f;         // クリア画面を出すまでの待ち時間を数え直す
 			DeleteAllEnemyBullets();   // 残っている敵の弾を消す
+			StopBgm();                 // ボスの曲を止める
 		}
 		break;
 
@@ -199,6 +227,7 @@ void Seaofclouds::SpawnMidBoss()
 	midBoss->SetPosition(Vector3(MIDBOSS_X, MIDBOSS_Y, ENEMY_Z));
 	CreateHpBar(midBoss);
 	phase = enPhase_MidBoss;
+	PlayBgm(enBgm_MidBoss);   // 中ボスの曲に切りかえる
 }
 
 // ボス「ニセオニ」を出す
@@ -208,6 +237,7 @@ void Seaofclouds::SpawnBoss()
 	boss->SetPosition(Vector3(BOSS_X, BOSS_Y, ENEMY_Z));
 	CreateHpBar(boss);
 	phase = enPhase_Boss;
+	PlayBgm(enBgm_Boss);   // ボスの曲に切りかえる
 }
 
 // 敵の体力バーを出す(敵が倒されると、バーも消える)
@@ -223,9 +253,10 @@ void Seaofclouds::StartAfterMidBoss()
 	phase = enPhase_AfterMidBoss;
 	phaseTimer = 0.0f;
 	nextIndex = 0;
+	PlayBgm(enBgm_Stage);   // 道中の曲に戻す
 }
 
-// ボス撃破から少し待って、次の面へ進む(最後の面なら、Game がゲームクリアにする)
+// ボス撃破から少し待って、面クリアの演出を始める
 void Seaofclouds::UpdateClear()
 {
 	if (isStageFinished)
@@ -240,9 +271,6 @@ void Seaofclouds::UpdateClear()
 
 	isStageFinished = true;
 
-	Game* game = FindGO<Game>("game");
-	if (game != nullptr)
-	{
-		game->GoToNextStage();
-	}
+	// 「STAGE CLEAR」の演出を始める(暗転したところで、演出が次の面へ切りかえる)
+	NewGO<StageClear>(5, "stageclear");
 }

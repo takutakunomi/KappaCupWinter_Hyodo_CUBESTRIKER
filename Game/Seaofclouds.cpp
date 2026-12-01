@@ -14,11 +14,11 @@ namespace
 {
 	const float ENEMY_Z = 1500.0f;      // 敵がいる奥行き(固定)
 
-	const float MIDBOSS_TIME = 15.0f;   // 中ボスが出る時間(ステージ開始から)
+	const float MIDBOSS_TIME = 27.0f;   // 中ボスが出る時間(ステージ開始から)
 	const float MIDBOSS_X = 0.0f;       // 中ボスの出現位置
 	const float MIDBOSS_Y = 60.0f;
 
-	const float BOSS_TIME = 12.0f;      // ボスが出る時間(中ボス撃破から)
+	const float BOSS_TIME = 30.0f;      // ボスが出る時間(中ボス撃破から)
 	const float BOSS_X = 0.0f;          // ボスの出現位置
 	const float BOSS_Y = 60.0f;
 
@@ -45,28 +45,81 @@ namespace
 	// 書き方: { 時間, 敵の種類, X, Y }
 	const SpawnData BEFORE_MIDBOSS[] =
 	{
-		{ 3.0f, enType_Orbspike,      0.0f,   60.0f },   // 真ん中
+		{ 3.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 3.0f, enType_Orbspike,    450.0f,  240.0f },   // 右上 ダマトゲ
 
-		{ 6.0f, enType_Grainspike,    0.0f,   60.0f },   // 真ん中
+		{ 6.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 6.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
 
-		{ 9.0f, enType_Pelletspike,   0.0f,   60.0f },   // 真ん中
+		{ 9.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 9.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
 
-		{ 12.0f, enType_Orbspike,  -450.0f,   60.0f },   // 左
-		{ 12.0f, enType_Orbspike,   450.0f,   60.0f },   // 右
+		{ 12.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
+		{ 12.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+
+		{ 15.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 15.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
+		{ 15.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
+		{ 15.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+
+		{ 18.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 18.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+
+		{ 21.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 21.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 21.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
+		{ 21.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
+
+		{ 24.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 24.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
 	};
 
 	// ---- 中ボス撃破後の出現予定(中ボスを倒してからの時間) ----
 	const SpawnData AFTER_MIDBOSS[] =
 	{
-		{ 3.0f, enType_Grainspike, -450.0f,   60.0f },   // 左
-		{ 3.0f, enType_Grainspike,  450.0f,   60.0f },   // 右
+		{ 3.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 3.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 3.0f, enType_Orbspike,    450.0f,  240.0f },   // 右上 ダマトゲ
 
-		{ 6.0f, enType_Grainspike,    0.0f,   60.0f },   // 真ん中
-		{ 6.0f, enType_Orbspike,    -450.0f,   60.0f },   // 左
-		{ 6.0f, enType_Orbspike,     450.0f,   60.0f },   // 右
+		{ 6.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 6.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
+		{ 6.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
 
-		{ 9.0f, enType_Pelletspike, -450.0f,  240.0f },   // 左上
-		{ 9.0f, enType_Pelletspike,  450.0f,  240.0f },   // 右上
+		{ 9.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 9.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+
+		{ 12.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 12.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
+		{ 12.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
+		{ 12.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+
+		{ 15.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 15.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 15.0f, enType_Pelletspike,      0.0f,  240.0f },   // 中央上 ツブトゲ
+		{ 15.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+
+		{ 18.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 18.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 18.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 18.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+
+		{ 21.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 21.0f, enType_Orbspike,    450.0f,  240.0f },   // 右上 ダマトゲ
+		{ 21.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 21.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 21.0f, enType_Pelletspike,      0.0f,  240.0f },   // 中央上 ツブトゲ
+		{ 21.0f, enType_Pelletspike,      0.0f,   60.0f },   // 中央 ツブトゲ
+
+		{ 24.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 24.0f, enType_Pelletspike,      0.0f,  240.0f },   // 中央上 ツブトゲ
+		{ 24.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+
+		{ 27.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 27.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 27.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
+		{ 27.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
+		{ 27.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
+		{ 27.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
 	};
 
 	// 表の数(配列全体の大きさ ÷ 1件の大きさ)

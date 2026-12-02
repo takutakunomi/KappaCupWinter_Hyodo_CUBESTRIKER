@@ -1,5 +1,7 @@
 #pragma once
 
+class Enemy;
+
 class Player : public IGameObject
 {
 public:
@@ -41,6 +43,7 @@ private:
 	void PlayShotSound();                     // 発射の効果音を鳴らす
 	void PlayDamageSound();                   // 被弾の効果音を鳴らす
 	void UpdateBullets();                     // 飛んでいる弾の更新
+	bool MoveBullet(Bullet& bullet, const std::vector<Enemy*>& enemies);   // 弾を1フレーム分、細かく進めながら敵との当たりを調べる(当たったら true)
 	void UpdateBulletSprite(Bullet& bullet);  // 弾の3D位置を画面に反映
 	void UpdateInvincible();                  // 無敵時間を進める
 

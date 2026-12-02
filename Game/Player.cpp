@@ -17,7 +17,7 @@ namespace
 	const float RETICLE_LIMIT_X = 910.0f;
 	const float RETICLE_LIMIT_Y = 490.0f;
 	const float RETICLE_SIZE = 100.0f;
-	const float AIM_DISTANCE = 2000.0f;     // 狙う点までの距離
+	const float AIM_DEPTH = 1500.0f;        // 狙う点の奥行き(敵のいる奥行きに合わせる)
 
 	// 弾
 	const float BULLET_SPEED = 6000.0f;      // 1秒に進む距離
@@ -26,6 +26,7 @@ namespace
 	const float SHOT_INTERVAL = 0.08f;      // 発射の間隔(秒)
 	const float MUZZLE_HEIGHT = 50.0f;      // 発射位置の高さ(プレイヤーの中心から)
 	const float BULLET_SIZE = 64.0f;
+	const float HIT_STEP = 10.0f;           // 弾が進むとき、この距離ごとに当たりを調べる(小さいほど、すり抜けにくい)
 
 	// 効果音
 	const int SHOT_SE_NUMBER = 1;                                  // 音の登録番号(BGMが0なので、1)
@@ -199,10 +200,11 @@ Vector3 Player::CalcAimTarget()
 
 	// 手前の点から奥の点へ向かう向きが、カメラからレティクルを通る線
 	Vector3 rayDirection = farPos - nearPos;
-	rayDirection.Normalize();
 
-	// その線の上で、AIM_DISTANCE だけ進んだ点を狙う
-	return nearPos + rayDirection * AIM_DISTANCE;
+	// その線が、敵のいる奥行き(z = AIM_DEPTH)と交わる点を狙う
+	// (「距離」で決めると、レティクルが画面の端のとき、狙う点が手前になり、敵のところでは弾がそれてしまう)
+	float rate = (AIM_DEPTH - nearPos.z) / rayDirection.z;
+	return nearPos + rayDirection * rate;
 }
 
 // ---------- 射撃 ----------
@@ -256,6 +258,9 @@ void Player::PlayShotSound()
 
 void Player::UpdateBullets()
 {
+	// 敵の一覧は、弾ごとに探さず、1フレームに1回だけ取る
+	const std::vector<Enemy*>& enemies = FindGOs<Enemy>("enemy");
+
 	for (int i = 0; i < MAX_BULLETS; i++)
 	{
 		Bullet& bullet = bullets[i];
@@ -265,8 +270,12 @@ void Player::UpdateBullets()
 			continue;
 		}
 
-		// 向きに沿って進める
-		bullet.position += bullet.direction * BULLET_SPEED * g_gameTime->GetFrameDeltaTime();
+		// 進めながら敵に当たったか調べる。当たった弾は消す
+		if (MoveBullet(bullet, enemies))
+		{
+			bullet.isActive = false;
+			continue;
+		}
 
 		// 発射位置から遠くまで飛んだら消す
 		Vector3 travelled = bullet.position - bullet.startPosition;
@@ -276,28 +285,37 @@ void Player::UpdateBullets()
 			continue;
 		}
 
-		// 敵に当たったか調べる
-		bool isHit = false;
-		const std::vector<Enemy*>& enemies = FindGOs<Enemy>("enemy");
+		UpdateBulletSprite(bullet);
+	}
+}
+
+// 弾を1フレーム分進める。1フレームで進む距離は大きいので、HIT_STEP ずつ小分けにして、
+// 1歩ごとに敵との当たりを調べる(まとめて進めると、敵の角や端をかすめたときに、すり抜けてしまう)
+bool Player::MoveBullet(Bullet& bullet, const std::vector<Enemy*>& enemies)
+{
+	float distance = BULLET_SPEED * g_gameTime->GetFrameDeltaTime();
+	int stepCount = static_cast<int>(ceilf(distance / HIT_STEP));
+	if (stepCount < 1)
+	{
+		stepCount = 1;
+	}
+	Vector3 step = bullet.direction * (distance / stepCount);
+
+	for (int i = 0; i < stepCount; i++)
+	{
+		bullet.position += step;
+
 		for (Enemy* enemy : enemies)
 		{
 			if (enemy->IsAlive() && enemy->IsHit(bullet.position, BULLET_RADIUS))
 			{
 				enemy->Damage(1);
-				isHit = true;
-				break;
+				return true;
 			}
 		}
-
-		// 当たった弾は消す
-		if (isHit)
-		{
-			bullet.isActive = false;
-			continue;
-		}
-
-		UpdateBulletSprite(bullet);
 	}
+
+	return false;
 }
 
 // 弾の3D空間での位置を、画面上の位置に変換して画像に反映する

@@ -55,6 +55,12 @@
     <Filter Include="Bosshpbar">
       <UniqueIdentifier>{74ddbc66-f72b-4215-b62f-509ad09af4d3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Bulletpattern">
+      <UniqueIdentifier>{0479cae2-6b98-43d7-8e98-575afdd2e13e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="EnemyBullet">
+      <UniqueIdentifier>{fe77d5d7-d3bf-49d0-b8a5-a3d258520a7d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -110,13 +116,17 @@
     <ClCompile Include="FauxOni.cpp">
       <Filter>FauxOni</Filter>
     </ClCompile>
-    <ClCompile Include="EnemyBullet.cpp" />
-    <ClCompile Include="Bulletpattern.cpp" />
     <ClCompile Include="GameClear.cpp" />
     <ClCompile Include="Sunsetsky.cpp" />
     <ClCompile Include="StageClear.cpp" />
     <ClCompile Include="Bosshpbar.cpp">
       <Filter>Bosshpbar</Filter>
+    </ClCompile>
+    <ClCompile Include="Bulletpattern.cpp">
+      <Filter>Bulletpattern</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyBullet.cpp">
+      <Filter>EnemyBullet</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -172,14 +182,18 @@
     <ClInclude Include="FauxOni.h">
       <Filter>FauxOni</Filter>
     </ClInclude>
-    <ClInclude Include="EnemyBullet.h" />
-    <ClInclude Include="Bulletpattern.h" />
     <ClInclude Include="GameClear.h" />
     <ClInclude Include="Sunsetsky.h" />
     <ClInclude Include="stage.h" />
     <ClInclude Include="StageClear.h" />
     <ClInclude Include="Bosshpbar.h">
       <Filter>Bosshpbar</Filter>
+    </ClInclude>
+    <ClInclude Include="Bulletpattern.h">
+      <Filter>Bulletpattern</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyBullet.h">
+      <Filter>EnemyBullet</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

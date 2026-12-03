@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "EnemyBullet.h"
+#include "Game.h"
 #include "Player.h"
 
 namespace
@@ -173,40 +174,67 @@ namespace
 
 bool EnemyBullet::Start()
 {
+	// 絵の読み込みは、ここで1回だけ(弾の種類ごとに、絵が決まっている)
 	const BulletInfo& info = BULLET_INFO[type];
 	spriteRender.Init(info.path, info.spriteSize, info.spriteSize);
-	UpdateSprite();
+
+	if (isActive)
+	{
+		UpdateSprite();   // 作ってすぐ撃たれた弾は、ここで位置を合わせる
+	}
 	return true;
 }
 
-// 向きは長さ1にそろえて、速さをかける
-void EnemyBullet::Init(const Vector3& startPos, const Vector3& direction, EnBulletType bulletType, float speed, int owner)
+// 向きは長さ1にそろえて、速さをかけて、撃つ
+void EnemyBullet::Fire(const Vector3& startPos, const Vector3& direction, float speed, int owner)
 {
 	position = startPos;
-	type = bulletType;
 	ownerId = owner;
+	lifeTimer = 0.0f;
 
 	Vector3 dir = direction;
 	dir.Normalize();
 	velocity = dir * speed;
+
+	isActive = true;
+	isVisible = false;   // 次の Update で、位置を合わせてから、描き始める
+}
+
+// 使い終わりにする。弾そのものは消さずに、次に撃つときまで取っておく
+void EnemyBullet::Deactivate()
+{
+	isActive = false;
+	isVisible = false;
+	ownerId = 0;
 }
 
 void EnemyBullet::Update()
 {
-	position += velocity * g_gameTime->GetFrameDeltaTime();
-	lifeTimer += g_gameTime->GetFrameDeltaTime();
-
-	if (IsExpired())
+	if (Game::IsPaused())
 	{
-		DeleteGO(this);
+		return;   // 一時停止中は止める
+	}
+
+	// 使い終わりの弾は、何もしない
+	if (!isActive)
+	{
 		return;
 	}
 
-	// プレイヤーに当たったら、ダメージを与えて消える
+	position += velocity * g_gameTime->GetFrameDeltaTime();
+	lifeTimer += g_gameTime->GetFrameDeltaTime();
+
+	if (IsExpired() || IsBehindCamera())
+	{
+		Deactivate();
+		return;
+	}
+
+	// プレイヤーに当たったら、ダメージを与えて、使い終わりになる
 	if (IsHitPlayer())
 	{
 		FindGO<Player>("player")->Damage();
-		DeleteGO(this);
+		Deactivate();
 		return;
 	}
 
@@ -216,6 +244,12 @@ void EnemyBullet::Update()
 bool EnemyBullet::IsExpired() const
 {
 	return lifeTimer >= LIFE_TIME;
+}
+
+// カメラより後ろに行った弾は、もう見えないし、当たることもない
+bool EnemyBullet::IsBehindCamera() const
+{
+	return position.z < g_camera3D->GetPosition().z;
 }
 
 bool EnemyBullet::IsHitPlayer() const
@@ -262,8 +296,113 @@ void EnemyBullet::UpdateSprite()
 
 void EnemyBullet::Render(RenderContext& rc)
 {
-	if (isVisible)
+	if (isActive && isVisible)
 	{
 		spriteRender.Draw(rc);
+	}
+}
+
+
+// ================= 弾の使い回し =================
+// EnemyBullet の、弾の使い回しのぶん(EnemyBullet.cpp が長くなりすぎないように、分けてある)
+//   弾を1発作るたびに、絵の読み込みなどが入って、一瞬カクつく。
+//   そこで、弾は消さずに取っておいて、使い回す。足りなくなったときだけ、新しく作る。
+
+namespace
+{
+	// 弾の種類ごとに、先に作っておく数(EnBulletType と同じ順番で書く)
+	// 少ないと、足りなくなったときに、新しく作るのでカクつく。多いと、ゲームの始めの準備が長くなる
+	const int POOL_SIZE[enBullet_Count] =
+	{
+		4,    // 中玉・赤         ダマトゲ
+		12,   // 米弾・オレンジ   コメトゲ
+		30,   // 小玉・紫         ツブトゲ
+		4,    // 中玉・紫         ムラサキング
+		12,   // 米弾・紫         ムラサキング
+		30,   // 小玉・紫         ムラサキング
+		4,    // 大玉             ニセオニ
+		4,    // 中玉             ニセオニ
+		12,   // 米弾             ニセオニ
+		30,   // 小玉             ニセオニ
+	};
+
+	const int PRELOAD_PER_FRAME = 2;   // 先に作るとき、1フレームに作る数(多いと、一度に重くなる)
+	bool isPreloaded = false;          // 先に作り終わったか
+}
+
+// 弾を1つ作る。絵の読み込みは、次のフレームの Start で行われる
+EnemyBullet* EnemyBullet::Create(EnBulletType bulletType)
+{
+	EnemyBullet* bullet = NewGO<EnemyBullet>(0, "enemybullet");
+	bullet->type = bulletType;
+	return bullet;
+}
+
+// 使っていない弾を探して返す。なければ、新しく作る
+EnemyBullet* EnemyBullet::Acquire(EnBulletType bulletType)
+{
+	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
+	{
+		if (!bullet->isActive && bullet->type == bulletType)
+		{
+			return bullet;
+		}
+	}
+
+	return Create(bulletType);
+}
+
+// 足りない分の弾を、少しずつ先に作っておく(ゲームの始めに、毎フレーム呼ぶ)
+void EnemyBullet::PreloadStep()
+{
+	if (isPreloaded)
+	{
+		return;
+	}
+
+	// 種類ごとに、いま何個あるかを数える
+	int counts[enBullet_Count] = {};
+	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
+	{
+		counts[bullet->type]++;
+	}
+
+	int createdCount = 0;
+	for (int type = 0; type < enBullet_Count; type++)
+	{
+		while (counts[type] < POOL_SIZE[type])
+		{
+			if (createdCount >= PRELOAD_PER_FRAME)
+			{
+				return;   // 続きは、次のフレームで
+			}
+
+			Create(static_cast<EnBulletType>(type));
+			counts[type]++;
+			createdCount++;
+		}
+	}
+
+	isPreloaded = true;
+}
+
+// 飛んでいる弾を、全部使い終わりにする
+void EnemyBullet::DeactivateAll()
+{
+	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
+	{
+		bullet->Deactivate();
+	}
+}
+
+// 指定した敵が撃った弾を、使い終わりにする
+void EnemyBullet::DeactivateOwned(int owner)
+{
+	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
+	{
+		if (bullet->isActive && bullet->ownerId == owner)
+		{
+			bullet->Deactivate();
+		}
 	}
 }

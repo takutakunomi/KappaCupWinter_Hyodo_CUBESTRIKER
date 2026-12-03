@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "PurpleBaron.h"
 #include "BulletPattern.h"
+#include "DefeatEffect.h"
 
 namespace
 {
@@ -87,4 +88,10 @@ void PurpleBaron::OnUpdate()
 	{
 		Shoot(position, SHOT_SETTINGS[phase], GetId());
 	}
+}
+
+// 倒されたとき、その場所で、中ボスの爆発の演出を出す
+void PurpleBaron::OnDefeated()
+{
+	DefeatEffect::Play(position, enEffect_MidBoss);
 }

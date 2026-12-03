@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Grainspike.h"
 #include "BulletPattern.h"
+#include "DefeatEffect.h"
 
 namespace
 {
@@ -34,4 +35,10 @@ void Grainspike::OnUpdate()
 	{
 		BulletPattern::ShootFan(position, enBullet_GrainRice, BULLET_SPEED, FAN_COUNT, FAN_ANGLE, GetId());
 	}
+}
+
+// 倒されたとき、その場所で爆発の演出を出す
+void Grainspike::OnDefeated()
+{
+	DefeatEffect::Play(position);
 }

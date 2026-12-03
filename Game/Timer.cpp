@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Timer.h"
+#include "Game.h"
 
 namespace
 {
@@ -19,6 +20,11 @@ bool Timer::Start()
 
 void Timer::Update()
 {
+	if (Game::IsPaused())
+	{
+		return;   // 一時停止中は止める
+	}
+
 	// 経過時間を進める
 	elapsedTime += g_gameTime->GetFrameDeltaTime();
 

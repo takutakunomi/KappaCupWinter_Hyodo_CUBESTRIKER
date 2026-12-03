@@ -5,6 +5,5 @@
 enum EnStage
 {
 	enStage_Seaofclouds,   // 1面:昼の雲海
-	enStage_Sunsetsky,        // 2面:夕焼けの空
 	enStage_Count,         // 面の数(いちばん最後に置く)
 };

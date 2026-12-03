@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Pelletspike.h"
 #include "BulletPattern.h"
+#include "DefeatEffect.h"
 
 namespace
 {
@@ -34,4 +35,10 @@ void Pelletspike::OnUpdate()
 	{
 		BulletPattern::ShootSpread(position, enBullet_PelletSmall, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE, GetId());
 	}
+}
+
+// 倒されたとき、その場所で爆発の演出を出す
+void Pelletspike::OnDefeated()
+{
+	DefeatEffect::Play(position);
 }

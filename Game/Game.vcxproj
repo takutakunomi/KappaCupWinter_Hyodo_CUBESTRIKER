@@ -226,6 +226,7 @@
     <ClCompile Include="BackGround.cpp" />
     <ClCompile Include="Bosshpbar.cpp" />
     <ClCompile Include="Bulletpattern.cpp" />
+    <ClCompile Include="DefeatEffect.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyBullet.cpp" />
     <ClCompile Include="FauxOni.cpp" />
@@ -248,7 +249,6 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Preview|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Sunsetsky.cpp" />
     <ClCompile Include="system\system.cpp" />
     <ClCompile Include="Timer.cpp" />
     <ClCompile Include="Title.cpp" />
@@ -257,6 +257,7 @@
     <ClInclude Include="BackGround.h" />
     <ClInclude Include="Bosshpbar.h" />
     <ClInclude Include="Bulletpattern.h" />
+    <ClInclude Include="DefeatEffect.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyBullet.h" />
     <ClInclude Include="FauxOni.h" />
@@ -275,7 +276,6 @@
     <ClInclude Include="stage.h" />
     <ClInclude Include="StageClear.h" />
     <ClInclude Include="stdafx.h" />
-    <ClInclude Include="Sunsetsky.h" />
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Title.h" />

@@ -6,6 +6,7 @@
 //   3. 「ゲームスタート」「操作説明」のボタンが左から流れてくる
 //   4. ボタンを選んで、Aボタンで決める
 //   5. Bボタンで、3 → 2 を逆戻しにして、ロゴの画面へ戻る
+//   6. 「ゲームスタート」を決めると、画面を暗くして、暗いままゲームの準備をする(準備の間、画面が止まるため)
 class Title : public IGameObject
 {
 public:
@@ -29,6 +30,8 @@ private:
 		enState_Menu,      // ボタンを選ぶ
 		enState_MenuOut,   // ボタンが左へ戻っていく(流れてきた動きの逆戻し)
 		enState_LogoIn,    // ロゴが右から戻ってくる(出ていった動きの逆戻し)
+		enState_FadeOut,   // 画面が暗くなる(「ゲームスタート」を決めたあと)
+		enState_Loading,   // 暗いまま、ゲームの準備が終わるのを待つ
 	};
 
 	// 段階ごとの更新
@@ -38,6 +41,8 @@ private:
 	void UpdateMenu();
 	void UpdateMenuOut();
 	void UpdateLogoIn();
+	void UpdateFadeOut();
+	void UpdateLoading();
 
 	// ロゴ
 	void UpdateSlide();   // ロゴを、左の外から中央へ滑り込ませる
@@ -57,6 +62,7 @@ private:
 
 private:
 	SpriteRender titleRender;                       // 背景
+	SpriteRender blackRender;                       // 暗転用の黒い絵(透明度を変えて重ねる)
 	SpriteRender logoRender;                        // ロゴ(光なし):いつも出す
 	SpriteRender logoGlowRender;                    // ロゴ(光あり):透明度を変えて重ね、点滅させる
 	SpriteRender menuRender[MENU_COUNT];            // ボタン(光なし)
@@ -72,4 +78,7 @@ private:
 	float menuGlowAlpha[MENU_COUNT] = {};   // 各ボタンの、いまの光の濃さ(0.0〜1.0)
 	int selected = 0;              // 選んでいるボタンの番号
 	bool wasStickTilted = false;   // 前のフレームで、スティックを倒していたか
+	float fadeTimer = 0.0f;        // 暗くなり始めてからの時間(秒)
+	int blackFrameCount = 0;       // 真っ暗な絵を、画面に出したフレームの数
+	int loadFrameCount = 0;        // ゲームを作ってから、待ったフレームの数
 };

@@ -1,10 +1,17 @@
 #include "stdafx.h"
 #include "Title.h"
 #include "Game.h"
+#include "EnemyBullet.h"
 
 namespace
 {
 	const char* BACK_PATH = "Assets/sprite/outgame/title/title.DDS";
+
+	// ---- 暗転 ----
+	const char* BLACK_PATH = "Assets/sprite/ingame/ui/stageclear/black.dds";
+	const float FADE_TIME = 0.6f;         // 真っ暗になるまでの時間(秒)
+	const int BLACK_HOLD_FRAMES = 1;      // 真っ暗な絵を、これだけのフレーム数、画面に出してから、ゲームを作る
+	const int LOAD_WAIT_FRAMES = 3;       // ゲームを作ってから、これだけのフレーム数、暗いまま待つ(準備が2回に分かれて重いため)
 
 	// ---- BGM ----
 	const int BGM_NUMBER = 5;                                     // 音の登録番号(0:道中 1:ショット 2:被弾 3:ゲームオーバー 4:ゲームクリア)
@@ -83,6 +90,10 @@ bool Title::Start()
 	titleRender.Init(BACK_PATH, 1920.0f, 1080.0f);
 	titleRender.Update();
 
+	blackRender.Init(BLACK_PATH, 1920.0f, 1080.0f);
+	blackRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, 0.0f));
+	blackRender.Update();
+
 	// ロゴ:左の外に置いて、光は一番弱くしておく
 	logoRender.Init(LOGO_PATH, LOGO_WIDTH, LOGO_HEIGHT);
 	logoGlowRender.Init(LOGO_GLOW_PATH, LOGO_WIDTH, LOGO_HEIGHT);
@@ -105,6 +116,12 @@ bool Title::Start()
 
 void Title::Update()
 {
+	// ロゴが着いたら、ゲームで使う敵の弾を、少しずつ作っておく(ゲーム中に撃つとき、カクつかないように)
+	if (slideTimer >= SLIDE_TIME)
+	{
+		EnemyBullet::PreloadStep();
+	}
+
 	switch (state)
 	{
 	case enState_Logo:
@@ -124,6 +141,12 @@ void Title::Update()
 		break;
 	case enState_LogoIn:
 		UpdateLogoIn();
+		break;
+	case enState_FadeOut:
+		UpdateFadeOut();
+		break;
+	case enState_Loading:
+		UpdateLoading();
 		break;
 	}
 }
@@ -182,7 +205,7 @@ void Title::UpdateMenu()
 	{
 		if (selected == 0)
 		{
-			StartGame();
+			state = enState_FadeOut;   // 暗くしてから、ゲームを始める
 		}
 		// selected == 1(操作説明)は、まだ作っていない
 	}
@@ -368,11 +391,42 @@ void Title::StopBgm()
 	}
 }
 
+// 画面を暗くする。真っ暗な絵を画面に出してから、ゲームを作り始める
+//   ゲームの準備の間は、画面の描き替えが止まる。止まっている画面が、灰色ではなく、暗いままになるようにする
+void Title::UpdateFadeOut()
+{
+	fadeTimer += g_gameTime->GetFrameDeltaTime();
+	float alpha = Clamp01(fadeTimer / FADE_TIME);
+	blackRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, alpha));
+	blackRender.Update();
+
+	if (alpha < 1.0f)
+	{
+		return;
+	}
+
+	blackFrameCount++;
+	if (blackFrameCount > BLACK_HOLD_FRAMES)
+	{
+		StartGame();
+	}
+}
+
+// ゲームの準備が終わって、ゲームの最初の絵が出るまで、暗い画面を出し続けてから、タイトルを消す
+void Title::UpdateLoading()
+{
+	loadFrameCount++;
+	if (loadFrameCount >= LOAD_WAIT_FRAMES)
+	{
+		DeleteGO(this);
+	}
+}
+
 void Title::StartGame()
 {
 	StopBgm();
-	NewGO<Game>(0, "game");
-	DeleteGO(this);
+	NewGO<Game>(6, "game");   // 一時停止の画面を一番手前に描くため、優先度を大きくしてある
+	state = enState_Loading;   // タイトルは、準備が終わるまで消さずに、暗い画面を出し続ける
 }
 
 void Title::Render(RenderContext& rc)
@@ -390,5 +444,11 @@ void Title::Render(RenderContext& rc)
 	{
 		menuRender[i].Draw(rc);
 		menuGlowRender[i].Draw(rc);
+	}
+
+	// 暗転:いちばん上に黒を重ねる
+	if (state == enState_FadeOut || state == enState_Loading)
+	{
+		blackRender.Draw(rc);
 	}
 }

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Enemy.h"
+#include "Game.h"
 #include "Player.h"
 #include "Score.h"
 #include "EnemyBullet.h"
@@ -42,6 +43,11 @@ bool Enemy::Start()
 
 void Enemy::Update()
 {
+	if (Game::IsPaused())
+	{
+		return;   // 一時停止中は止める
+	}
+
 	// 撃破済みなら、ここで消える
 	if (state == enState_Defeated)
 	{
@@ -114,16 +120,10 @@ void Enemy::Defeat()
 	OnDefeated();   // 子クラスの追加処理(スコア加算など、後で使う)
 }
 
-// この敵が撃った弾を、全部消す
+// この敵が撃った弾を、全部使い終わりにする(弾は使い回すので、消さずに取っておく)
 void Enemy::DeleteOwnBullets()
 {
-	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
-	{
-		if (bullet->GetOwnerId() == id)
-		{
-			DeleteGO(bullet);
-		}
-	}
+	EnemyBullet::DeactivateOwned(id);
 }
 
 // ---------- 当たり判定(共通) ----------

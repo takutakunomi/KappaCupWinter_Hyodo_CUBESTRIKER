@@ -16,6 +16,7 @@ protected:
 	const char* GetModelPath() override;
 	EnemyCollider GetCollider() override;
 	void OnUpdate() override;   // HPに合わせて弾を撃つ
+	void OnDefeated() override;   // 倒されたとき、爆発の演出を出す
 
 private:
 	float shotTimers[PHASE_COUNT] = {};   // 弾の種類ごとの、前に撃ってからの時間(秒)

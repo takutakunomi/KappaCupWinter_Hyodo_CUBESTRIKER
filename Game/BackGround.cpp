@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "BackGround.h"
+#include "Game.h"
 
 namespace
 {
@@ -16,7 +17,6 @@ namespace
 	const StageModel STAGE_MODELS[enStage_Count] =
 	{
 		{ "Assets/modelData/stage/seaofclouds/skywall.tkm", "Assets/modelData/stage/seaofclouds/cloudfloor_long.tkm" },   // 1面
-		{ "Assets/modelData/stage/sunsetsky/skywall.tkm",      "Assets/modelData/stage/sunsetsky/cloudfloorlong.tkm" },        // 2面
 	};
 
 	// ---- 空 ----
@@ -89,6 +89,11 @@ void BackGround::InitFloor()
 
 void BackGround::Update()
 {
+	if (Game::IsPaused())
+	{
+		return;   // 一時停止中は止める
+	}
+
 	scrollZ += SCROLL_SPEED * g_gameTime->GetFrameDeltaTime();
 
 	// 絵1枚ぶん流れたら、最初に戻す(雲の絵がつながっているので、戻ったことは分からない)

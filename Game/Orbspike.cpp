@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Orbspike.h"
 #include "BulletPattern.h"
+#include "DefeatEffect.h"
 
 namespace
 {
@@ -32,4 +33,10 @@ void Orbspike::OnUpdate()
 	{
 		BulletPattern::ShootAimed(position, enBullet_OrbMedium, BULLET_SPEED, GetId());
 	}
+}
+
+// 倒されたとき、その場所で爆発の演出を出す
+void Orbspike::OnDefeated()
+{
+	DefeatEffect::Play(position);
 }

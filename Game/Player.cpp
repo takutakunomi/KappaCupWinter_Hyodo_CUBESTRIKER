@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Player.h"
+#include "Game.h"
 #include "Enemy.h"
 
 // このファイルだけで使う定数と関数
@@ -70,6 +71,11 @@ bool Player::Start()
 
 void Player::Update()
 {
+	if (Game::IsPaused())
+	{
+		return;   // 一時停止中は止める
+	}
+
 	// 無敵時間は、ライフが0でも進める(ゲームオーバーまでの点滅のため)
 	UpdateInvincible();
 

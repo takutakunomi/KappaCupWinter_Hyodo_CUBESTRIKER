@@ -18,7 +18,9 @@ enum EnBulletType
 	enBullet_Count,       // 種類の数(表の大きさ)
 };
 
-// 敵の弾(1発ぶん)。まっすぐ飛んで、プレイヤーに当たるか、時間がたつと消える
+// 敵の弾(1発ぶん)。まっすぐ飛んで、プレイヤーに当たるか、時間がたつと、使い終わりになる
+//   弾の絵の読み込みは重いので、弾は消さずに、使い終わったものを取っておいて、使い回す
+//   使い方: EnemyBullet* bullet = EnemyBullet::Acquire(種類);  bullet->Fire(位置, 向き, 速さ, 撃った敵の番号);
 class EnemyBullet : public IGameObject
 {
 public:
@@ -29,12 +31,22 @@ public:
 	void Update();
 	void Render(RenderContext& rc);
 
-	// 発射位置、向き、弾の種類、速さを決める(NewGO の直後に呼ぶ)
-	void Init(const Vector3& startPos, const Vector3& direction, EnBulletType bulletType, float speed, int owner);
+	// ---- 弾の使い回し(EnemyBulletPool.cpp) ----
+	static EnemyBullet* Acquire(EnBulletType bulletType);   // 使っていない弾を1つ取り出す(足りなければ、新しく作る)
+	static void PreloadStep();                               // 足りない分の弾を、少しずつ先に作っておく(毎フレーム呼ぶ)
+	static void DeactivateAll();                             // 飛んでいる弾を、全部使い終わりにする
+	static void DeactivateOwned(int owner);                  // 指定した敵が撃った弾を、使い終わりにする
+
+	// 発射位置、向き、速さを決めて撃つ(Acquire で取り出した弾に使う)
+	void Fire(const Vector3& startPos, const Vector3& direction, float speed, int owner);
+	void Deactivate();   // 使い終わりにする(消さずに、取っておく)
 	int GetOwnerId() const { return ownerId; }   // この弾を撃った敵の番号
 
 private:
+	static EnemyBullet* Create(EnBulletType bulletType);   // 弾を1つ作る(絵の読み込みが入るので、少し重い)
+
 	bool IsExpired() const;     // 飛び続ける時間が終わったか
+	bool IsBehindCamera() const;   // カメラより後ろに行ったか(もう見えないので、使い終わりにする)
 	bool IsHitPlayer() const;   // プレイヤーに当たったか
 	void UpdateSprite();        // 3D の位置を、画面の位置に直して絵を動かす
 
@@ -44,6 +56,7 @@ private:
 	Vector3 position = Vector3::Zero;         // 3D 空間での位置
 	Vector3 velocity = Vector3::Zero;         // 1秒あたりの移動量
 	float lifeTimer = 0.0f;                   // 発射してからの時間(秒)
-	bool isVisible = true;                    // 画面に描くか
+	bool isActive = false;                    // 飛んでいるか(false なら、使い終わりで、取ってある状態)
+	bool isVisible = false;                   // 画面に描くか
 	int ownerId = 0;                          // この弾を撃った敵の番号(その敵が倒されたら、弾も消す)
 };

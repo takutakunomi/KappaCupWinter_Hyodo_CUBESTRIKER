@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "Seaofclouds.h"
+#include "Game.h"
 #include "Enemy.h"
 #include "Orbspike.h"
 #include "Grainspike.h"
@@ -126,13 +127,10 @@ namespace
 	const int BEFORE_MIDBOSS_COUNT = sizeof(BEFORE_MIDBOSS) / sizeof(BEFORE_MIDBOSS[0]);
 	const int AFTER_MIDBOSS_COUNT = sizeof(AFTER_MIDBOSS) / sizeof(AFTER_MIDBOSS[0]);
 
-	// 画面に残っている敵の弾を、全部消す
+	// 画面に残っている敵の弾を、全部使い終わりにする(弾は使い回すので、消さずに取っておく)
 	void DeleteAllEnemyBullets()
 	{
-		for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
-		{
-			DeleteGO(bullet);
-		}
+		EnemyBullet::DeactivateAll();
 	}
 
 	// 雑魚(や中ボス・ボス)が、まだ生きているか
@@ -181,6 +179,11 @@ void Seaofclouds::StopBgm()
 
 void Seaofclouds::Update()
 {
+	if (Game::IsPaused())
+	{
+		return;   // 一時停止中は止める
+	}
+
 	// 雑魚が残っているあいだは、出現の時間を止める(倒し切るまで、次へ進まない)
 	bool isWaitingDefeat = (phase == enPhase_BeforeMidBoss || phase == enPhase_AfterMidBoss) && IsAnyEnemyAlive();
 	if (!isWaitingDefeat)
@@ -291,6 +294,8 @@ void Seaofclouds::SpawnBoss()
 	CreateHpBar(boss);
 	phase = enPhase_Boss;
 	PlayBgm(enBgm_Boss);   // ボスの曲に切りかえる
+	CreateHpBar(boss);
+	FindGO<BossHpBar>("bosshpbar")->SetShowLabel(true);   // ボスのときだけ「BOSS」の文字を出す
 }
 
 // 敵の体力バーを出す(敵が倒されると、バーも消える)

@@ -117,7 +117,6 @@
       <Filter>FauxOni</Filter>
     </ClCompile>
     <ClCompile Include="GameClear.cpp" />
-    <ClCompile Include="Sunsetsky.cpp" />
     <ClCompile Include="StageClear.cpp" />
     <ClCompile Include="Bosshpbar.cpp">
       <Filter>Bosshpbar</Filter>
@@ -128,6 +127,7 @@
     <ClCompile Include="EnemyBullet.cpp">
       <Filter>EnemyBullet</Filter>
     </ClCompile>
+    <ClCompile Include="DefeatEffect.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -183,7 +183,6 @@
       <Filter>FauxOni</Filter>
     </ClInclude>
     <ClInclude Include="GameClear.h" />
-    <ClInclude Include="Sunsetsky.h" />
     <ClInclude Include="stage.h" />
     <ClInclude Include="StageClear.h" />
     <ClInclude Include="Bosshpbar.h">
@@ -195,5 +194,6 @@
     <ClInclude Include="EnemyBullet.h">
       <Filter>EnemyBullet</Filter>
     </ClInclude>
+    <ClInclude Include="DefeatEffect.h" />
   </ItemGroup>
 </Project>

@@ -188,12 +188,12 @@ namespace
 	const char* MENU_PATH[Result::MENU_COUNT] =
 	{
 		"Assets/sprite/outgame/result/resultretrynoglow.DDS",
-		"Assets/sprite/outgame/result/resultnextnoglow.DDS",
+		"Assets/sprite/outgame/result/ResultToTitle_NoGlow.DDS",
 	};
 	const char* MENU_GLOW_PATH[Result::MENU_COUNT] =
 	{
 		"Assets/sprite/outgame/result/resultretryglow.DDS",
-		"Assets/sprite/outgame/result/resultnextglow.DDS",
+		"Assets/sprite/outgame/result/ResultToTitle_Glow.DDS",
 	};
 	const float MENU_WIDTH = 550.0f;        // 元の絵(1100×340)を、半分にした大きさ
 	const float MENU_HEIGHT = 170.0f;

@@ -13,6 +13,7 @@ namespace
 Orbspike::Orbspike()
 {
 	maxHp = 10;
+	isFacingPlayer = true;   // プレイヤーの方を向く
 	score = 100;
 }
 

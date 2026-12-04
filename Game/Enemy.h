@@ -83,6 +83,7 @@ protected:
 	int maxHp = 3;              // 最大HP
 	int score = 100;            // 撃破したときの得点
 	float lifeTime = 0.0f;      // 出現してから去るまでの時間(秒)。0 なら、倒されるまで去らない
+	bool isFacingPlayer = false;   // true なら、いつもプレイヤーの方を向く
 
 private:
 	// ---- 撃破 ----
@@ -97,6 +98,7 @@ private:
 	// ---- その他 ----
 	Player* FindPlayer() const;
 	void UpdateModel();
+	void UpdateRotation();   // プレイヤーの方を向く
 	bool IsOutOfScreen() const;   // 画面の外へ出てしまったか
 	void DeleteOwnBullets();   // この敵が撃った弾を、全部消す
 

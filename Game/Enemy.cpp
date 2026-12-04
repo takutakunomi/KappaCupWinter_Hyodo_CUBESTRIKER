@@ -86,6 +86,7 @@ void Enemy::Update()
 
 void Enemy::UpdateModel()
 {
+	UpdateRotation();
 	modelRender.SetPosition(position);
 	modelRender.Update();
 }
@@ -105,6 +106,42 @@ bool Enemy::IsOutOfScreen() const
 	float screenX = clipPos.x / clipPos.w;
 	float screenY = clipPos.y / clipPos.w;
 	return fabsf(screenX) > SCREEN_LEAVE_MARGIN || fabsf(screenY) > SCREEN_LEAVE_MARGIN;
+}
+
+// プレイヤーの方を向く(横と上下)。向かない設定の敵は、Start で決めた向きのまま
+void Enemy::UpdateRotation()
+{
+	if (!isFacingPlayer)
+	{
+		return;
+	}
+
+	Player* player = FindPlayer();
+	if (player == nullptr)
+	{
+		return;
+	}
+
+	Vector3 toPlayer = player->GetPosition() - position;
+	float distance = toPlayer.Length();
+	if (distance <= 0.0f)
+	{
+		return;
+	}
+
+	// 正面が +Z のモデルを、プレイヤーへ向ける角度(ラジアン)
+	float yaw = atan2f(toPlayer.x, toPlayer.z);      // 横の向き(Y軸まわり)
+	float pitch = -asinf(toPlayer.y / distance);     // 上下の向き(X軸まわり。プレイヤーが下なら、下を向く)
+
+	// 先に上下に傾けて、そのあと横に回す(順番を逆にすると、斜めにねじれる)
+	Quaternion pitchRotation;
+	pitchRotation.SetRotationX(pitch);
+	Quaternion yawRotation;
+	yawRotation.SetRotationY(yaw);
+
+	Quaternion rotation;
+	rotation.Multiply(pitchRotation, yawRotation);   // 前に書いた回転が、先に行われる
+	modelRender.SetRotation(rotation);
 }
 
 // ---------- ダメージと撃破(共通) ----------

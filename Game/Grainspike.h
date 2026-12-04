@@ -11,7 +11,7 @@ public:
 protected:
 	const char* GetModelPath() override;
 	EnemyCollider GetCollider() override;
-	void OnUpdate() override;   // 弾を撃つ
+	void OnUpdate() override;   // 直進しながら、弾を撃つ
 	void OnDefeated() override;   // 倒されたとき、爆発の演出を出す
 
 private:

@@ -70,9 +70,16 @@ protected:
 	// 時間を進めて、interval 秒たったら true を返す(そのとき timer は 0 に戻る)
 	bool CountUpTimer(float& timer, float interval) const;
 
+	// 出現した位置から見て、画面の内側へ向かう向き(左端なら右、右端なら左、中央なら下)
+	Vector3 CalcInwardDirection() const;
+
+	// 出現してからの経過時間(秒)。動きを「時間の式」で決めるときに使う
+	float GetElapsedTime() const { return elapsedTime; }
+
 protected:
 	// 敵ごとの数値(子クラスのコンストラクタで設定する)
 	Vector3 position = Vector3::Zero;
+	Vector3 startPosition = Vector3::Zero;   // 出現した位置(Start で position を覚える)
 	int maxHp = 3;              // 最大HP
 	int score = 100;            // 撃破したときの得点
 	float lifeTime = 0.0f;      // 出現してから去るまでの時間(秒)。0 なら、倒されるまで去らない
@@ -90,6 +97,7 @@ private:
 	// ---- その他 ----
 	Player* FindPlayer() const;
 	void UpdateModel();
+	bool IsOutOfScreen() const;   // 画面の外へ出てしまったか
 	void DeleteOwnBullets();   // この敵が撃った弾を、全部消す
 
 private:

@@ -6,6 +6,7 @@
 namespace
 {
 	const float SIDE_LENGTH = 100.0f;   // 本体の一辺
+	const float MOVE_SPEED = 300.0f;    // 直進する速さ(1秒に進む距離)
 	const float SHOT_INTERVAL = 2.5f;   // 撃つ間隔(秒)
 	const float BULLET_SPEED = 450.0f;  // 弾の速さ
 	const int FAN_COUNT = 3;            // 1回に撃つ数
@@ -28,9 +29,12 @@ EnemyCollider Grainspike::GetCollider()
 	return MakeBoxCollider(SIDE_LENGTH);
 }
 
-// 一定時間ごとに、自機の方向へ米弾を扇状に3発撃つ
+// 画面の内側へまっすぐ進みながら、一定時間ごとに、自機の方向へ米弾を扇状に3発撃つ
 void Grainspike::OnUpdate()
 {
+	// 出現位置 + 向き × 速さ × 経過時間
+	position = startPosition + CalcInwardDirection() * MOVE_SPEED * GetElapsedTime();
+
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
 		BulletPattern::ShootFan(position, enBullet_GrainRice, BULLET_SPEED, FAN_COUNT, FAN_ANGLE, GetId());

@@ -8,6 +8,7 @@
 namespace
 {
 	const float MODEL_ROTATION_Y = 180.0f;   // モデルを回す角度(度)
+	const float SCREEN_LEAVE_MARGIN = 1.2f;  // 画面の端(1.0)より、これだけ外へ出たら消える(モデルの大きさ分の余裕)
 	int nextEnemyId = 1;   // 次に出る敵に付ける番号
 	// 値を min〜max の範囲に収める
 	float Clamp(float value, float minValue, float maxValue)
@@ -24,6 +25,7 @@ bool Enemy::Start()
 	id = nextEnemyId++;   // 番号を付ける(敵ごとに、違う番号になる)
 	state = enState_Alive;
 	elapsedTime = 0.0f;
+	startPosition = position;   // NewGO の直後に SetPosition されているので、ここで出現位置を覚える
 
 	// 当たり判定とモデルは、子クラスから受け取る
 	collider = GetCollider();
@@ -63,7 +65,15 @@ void Enemy::Update()
 		return;
 	}
 
-	OnUpdate();   // 子クラスの追加処理(弾を撃つなど)
+	OnUpdate();   // 子クラスの追加処理(動く・弾を撃つなど)
+
+	// 動いて画面の外へ出たら、去る(出現位置から動いていない敵は調べない)
+	bool hasMoved = (position - startPosition).LengthSq() > 0.0f;
+	if (hasMoved && IsOutOfScreen())
+	{
+		DeleteGO(this);
+		return;
+	}
 
 	if (IsHitPlayer())
 	{
@@ -77,6 +87,23 @@ void Enemy::UpdateModel()
 {
 	modelRender.SetPosition(position);
 	modelRender.Update();
+}
+
+// 敵の位置を画面上の位置に直して、画面の外かどうかを調べる(画面の端が ±1.0)
+bool Enemy::IsOutOfScreen() const
+{
+	Vector4 clipPos(position.x, position.y, position.z, 1.0f);
+	g_camera3D->GetViewProjectionMatrix().Apply(clipPos);
+
+	// カメラの後ろにいるなら、画面の外
+	if (clipPos.w <= 0.0f)
+	{
+		return true;
+	}
+
+	float screenX = clipPos.x / clipPos.w;
+	float screenY = clipPos.y / clipPos.w;
+	return fabsf(screenX) > SCREEN_LEAVE_MARGIN || fabsf(screenY) > SCREEN_LEAVE_MARGIN;
 }
 
 // ---------- ダメージと撃破(共通) ----------
@@ -211,6 +238,22 @@ bool Enemy::CountUpTimer(float& timer, float interval) const
 
 	timer = 0.0f;
 	return true;
+}
+
+// 出現した位置から見て、画面の内側へ向かう向き
+Vector3 Enemy::CalcInwardDirection() const
+{
+	const float EDGE_X = 1.0f;   // これより左右にいたら「端」とみなす
+
+	if (startPosition.x < -EDGE_X)
+	{
+		return Vector3(1.0f, 0.0f, 0.0f);    // 左端 → 右へ
+	}
+	if (startPosition.x > EDGE_X)
+	{
+		return Vector3(-1.0f, 0.0f, 0.0f);   // 右端 → 左へ
+	}
+	return Vector3(0.0f, -1.0f, 0.0f);       // 中央 → 下へ
 }
 
 // ---------- 描画 ----------

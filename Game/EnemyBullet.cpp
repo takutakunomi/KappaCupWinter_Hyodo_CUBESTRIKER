@@ -34,6 +34,7 @@ namespace
 	const float MIN_SCALE = 0.5f;          // 遠くでも、絵の大きさの半分は残す
 	const float MAX_SCALE = 2.0f;          // 近づいても、絵の2倍までにする
 	const int BOX_CORNER_COUNT = 8;        // 立方体の角の数
+	const float SCREEN_LEAVE_MARGIN = 200.0f;   // 画面の端より、これだけ(ピクセル)外へ出たら消える(絵が完全に隠れる分の余裕)
 
 	const float PI = 3.14159265f;
 	const float DIRECTION_PROBE_TIME = 0.05f;   // 進む向きを調べるために、この秒数だけ先の位置を見る
@@ -224,7 +225,7 @@ void EnemyBullet::Update()
 	position += velocity * g_gameTime->GetFrameDeltaTime();
 	lifeTimer += g_gameTime->GetFrameDeltaTime();
 
-	if (IsExpired() || IsBehindCamera())
+	if (IsExpired() || IsBehindCamera() || IsOutOfScreen())
 	{
 		Deactivate();
 		return;
@@ -250,6 +251,20 @@ bool EnemyBullet::IsExpired() const
 bool EnemyBullet::IsBehindCamera() const
 {
 	return position.z < g_camera3D->GetPosition().z;
+}
+
+// 画面の外へ出た弾は、もう見えない(まっすぐ飛ぶので、戻ってもこない)
+bool EnemyBullet::IsOutOfScreen() const
+{
+	ScreenPoint point;
+	if (!WorldToScreen(position, point))
+	{
+		return true;
+	}
+
+	float limitX = g_graphicsEngine->GetFrameBufferWidth() * 0.5f + SCREEN_LEAVE_MARGIN;
+	float limitY = g_graphicsEngine->GetFrameBufferHeight() * 0.5f + SCREEN_LEAVE_MARGIN;
+	return fabsf(point.x) > limitX || fabsf(point.y) > limitY;
 }
 
 bool EnemyBullet::IsHitPlayer() const

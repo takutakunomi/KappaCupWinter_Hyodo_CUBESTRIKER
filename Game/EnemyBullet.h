@@ -47,6 +47,7 @@ private:
 
 	bool IsExpired() const;     // 飛び続ける時間が終わったか
 	bool IsBehindCamera() const;   // カメラより後ろに行ったか(もう見えないので、使い終わりにする)
+	bool IsOutOfScreen() const;    // 画面の外へ出たか(もう見えないので、使い終わりにする)
 	bool IsHitPlayer() const;   // プレイヤーに当たったか
 	void UpdateSprite();        // 3D の位置を、画面の位置に直して絵を動かす
 

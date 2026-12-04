@@ -8,7 +8,7 @@
 namespace
 {
 	const float MODEL_ROTATION_Y = 180.0f;   // モデルを回す角度(度)
-	const float SCREEN_LEAVE_MARGIN = 1.2f;  // 画面の端(1.0)より、これだけ外へ出たら消える(モデルの大きさ分の余裕)
+	const float SCREEN_LEAVE_MARGIN = 1.05f; // 画面の端(1.0)より、これだけ外へ出たら消える(モデルが半分見えているうちは残す)
 	int nextEnemyId = 1;   // 次に出る敵に付ける番号
 	// 値を min〜max の範囲に収める
 	float Clamp(float value, float minValue, float maxValue)
@@ -65,15 +65,16 @@ void Enemy::Update()
 		return;
 	}
 
-	OnUpdate();   // 子クラスの追加処理(動く・弾を撃つなど)
-
 	// 動いて画面の外へ出たら、去る(出現位置から動いていない敵は調べない)
+	// 動いたり撃ったりする前に調べるので、画面の外から弾を撃つことはない
 	bool hasMoved = (position - startPosition).LengthSq() > 0.0f;
 	if (hasMoved && IsOutOfScreen())
 	{
 		DeleteGO(this);
 		return;
 	}
+
+	OnUpdate();   // 子クラスの追加処理(動く・弾を撃つなど)
 
 	if (IsHitPlayer())
 	{

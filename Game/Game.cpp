@@ -11,6 +11,7 @@
 #include "GameOver.h"
 #include "GameClear.h"
 #include "StageClear.h"
+#include "Result.h"
 #include "Title.h"
 #include "BossHpBar.h"
 #include "EnemyBullet.h"
@@ -161,8 +162,7 @@ void Game::ClearStage()
 		stageObject = nullptr;
 	}
 
-	BossHpBar* hpBar = FindGO<BossHpBar>("bosshpbar");
-	if (hpBar != nullptr)
+	for (BossHpBar* hpBar : FindGOs<BossHpBar>("bosshpbar"))
 	{
 		DeleteGO(hpBar);
 	}
@@ -384,7 +384,7 @@ void Game::UpdateFadeIn()
 		return;
 	}
 
-	if (FindGO<Title>("title") != nullptr)
+	if (FindGO<Title>("title") != nullptr || FindGO<GameOver>("gameover") != nullptr || FindGO<Result>("result") != nullptr)
 	{
 		return;
 	}

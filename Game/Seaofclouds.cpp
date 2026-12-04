@@ -41,6 +41,7 @@ namespace
 	const float BGM_VOLUME = 0.5f;                                // 音量(0.0〜1.0)
 
 	const float CLEAR_WAIT = 2.0f;   // ボスを倒してから、面クリアの演出を始めるまでの時間(秒)
+	const bool DEBUG_START_AT_BOSS = false;   // 確認用:true にすると、雑魚と中ボスを飛ばして、最初からボス戦にする(確認が終わったら false)
 
 	// ---- 中ボスの前の出現予定(ステージ開始からの時間) ----
 	// 書き方: { 時間, 敵の種類, X, Y }
@@ -68,7 +69,6 @@ namespace
 
 		{ 21.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
 		{ 21.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 21.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
 		{ 21.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
 
 		{ 24.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
@@ -96,7 +96,6 @@ namespace
 
 		{ 15.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
 		{ 15.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 15.0f, enType_Pelletspike,      0.0f,  240.0f },   // 中央上 ツブトゲ
 		{ 15.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
 
 		{ 18.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
@@ -119,7 +118,6 @@ namespace
 		{ 27.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
 		{ 27.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
 		{ 27.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
-		{ 27.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
 		{ 27.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
 	};
 
@@ -149,6 +147,12 @@ namespace
 
 bool Seaofclouds::Start()
 {
+	if (DEBUG_START_AT_BOSS)
+	{
+		SpawnBoss();   // ボスの曲も、ここで流れる
+		return true;
+	}
+
 	PlayBgm(enBgm_Stage);
 	return true;
 }
@@ -294,7 +298,6 @@ void Seaofclouds::SpawnBoss()
 	CreateHpBar(boss);
 	phase = enPhase_Boss;
 	PlayBgm(enBgm_Boss);   // ボスの曲に切りかえる
-	CreateHpBar(boss);
 	FindGO<BossHpBar>("bosshpbar")->SetShowLabel(true);   // ボスのときだけ「BOSS」の文字を出す
 }
 

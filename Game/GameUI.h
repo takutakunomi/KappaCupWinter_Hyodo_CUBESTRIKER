@@ -10,7 +10,7 @@ public:
 	void Update();
 	void Render(RenderContext& rc);
 
-	static const int MAX_LIFE = 3;
+	static const int MAX_LIFE = 5;
 	static const int MAX_BOMB = 3;
 
 	// ライフ表示(ハートを横に並べる)

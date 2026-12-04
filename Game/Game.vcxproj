@@ -241,6 +241,7 @@
     <ClCompile Include="Pelletspike.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PurpleBaron.cpp" />
+    <ClCompile Include="Result.cpp" />
     <ClCompile Include="Score.cpp" />
     <ClCompile Include="Seaofclouds.cpp" />
     <ClCompile Include="StageClear.cpp" />
@@ -271,6 +272,7 @@
     <ClInclude Include="Pelletspike.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PurpleBaron.h" />
+    <ClInclude Include="Result.h" />
     <ClInclude Include="Score.h" />
     <ClInclude Include="Seaofclouds.h" />
     <ClInclude Include="stage.h" />

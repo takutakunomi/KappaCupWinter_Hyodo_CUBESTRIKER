@@ -54,7 +54,7 @@ private:
 	ModelRender modelRender;
 	Vector3 position = Vector3::Zero;
 	float halfSize = 50.0f;   // 当たり判定の箱の、中心からの半分の長さ(一辺100)
-	int life = 3;                   // ライフ
+	int life = 5;                   // ライフ
 	float invincibleTimer = 0.0f;   // 無敵の残り時間(秒)
 
 	// 弾

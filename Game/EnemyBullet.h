@@ -36,6 +36,7 @@ public:
 	static void PreloadStep();                               // 足りない分の弾を、少しずつ先に作っておく(毎フレーム呼ぶ)
 	static void DeactivateAll();                             // 飛んでいる弾を、全部使い終わりにする
 	static void DeactivateOwned(int owner);                  // 指定した敵が撃った弾を、使い終わりにする
+	static bool IsAnyActive();                               // 飛んでいる弾が、1つでもあるか
 
 	// 発射位置、向き、速さを決めて撃つ(Acquire で取り出した弾に使う)
 	void Fire(const Vector3& startPos, const Vector3& direction, float speed, int owner);

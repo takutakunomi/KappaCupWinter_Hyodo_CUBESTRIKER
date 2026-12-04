@@ -421,3 +421,16 @@ void EnemyBullet::DeactivateOwned(int owner)
 		}
 	}
 }
+
+// 飛んでいる弾が、1つでもあるか
+bool EnemyBullet::IsAnyActive()
+{
+	for (EnemyBullet* bullet : FindGOs<EnemyBullet>("enemybullet"))
+	{
+		if (bullet->isActive)
+		{
+			return true;
+		}
+	}
+	return false;
+}

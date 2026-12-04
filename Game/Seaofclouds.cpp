@@ -188,8 +188,8 @@ void Seaofclouds::Update()
 		return;   // 一時停止中は止める
 	}
 
-	// 雑魚が残っているあいだは、出現の時間を止める(倒し切るまで、次へ進まない)
-	bool isWaitingDefeat = (phase == enPhase_BeforeMidBoss || phase == enPhase_AfterMidBoss) && IsAnyEnemyAlive();
+	// 雑魚が残っているあいだ、または、画面に弾が残っているあいだは、出現の時間を止める(次の波へ進まない)
+	bool isWaitingDefeat = (phase == enPhase_BeforeMidBoss || phase == enPhase_AfterMidBoss) && (IsAnyEnemyAlive() || EnemyBullet::IsAnyActive());
 	if (!isWaitingDefeat)
 	{
 		phaseTimer += g_gameTime->GetFrameDeltaTime();

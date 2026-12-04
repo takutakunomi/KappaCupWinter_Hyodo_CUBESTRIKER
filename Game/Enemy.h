@@ -73,6 +73,9 @@ protected:
 	// 出現した位置から見て、画面の内側へ向かう向き(左端なら右、右端なら左、中央なら下)
 	Vector3 CalcInwardDirection() const;
 
+	// 弾を撃ち出す位置(プレイヤーの方を向いた面の中心)。本体の中心から、判定の半分の長さだけ、プレイヤー寄り
+	Vector3 CalcMuzzlePosition() const;
+
 	// 出現してからの経過時間(秒)。動きを「時間の式」で決めるときに使う
 	float GetElapsedTime() const { return elapsedTime; }
 
@@ -84,6 +87,7 @@ protected:
 	int score = 100;            // 撃破したときの得点
 	float lifeTime = 0.0f;      // 出現してから去るまでの時間(秒)。0 なら、倒されるまで去らない
 	bool isFacingPlayer = false;   // true なら、いつもプレイヤーの方を向く
+	Vector3 centerOffset = Vector3::Zero;   // モデルの原点から、本体の中心までのずれ(原点が足元なら、上へ半分の高さ)。position は本体の中心を表す
 
 private:
 	// ---- 撃破 ----
@@ -104,6 +108,7 @@ private:
 
 private:
 	ModelRender modelRender;
+	Quaternion modelRotation;      // モデルの向き
 	EnemyCollider collider;        // Start で子クラスから受け取る
 	EnState state = enState_Alive;
 	int hp = 0;                    // 現在のHP(Start で maxHp になる)

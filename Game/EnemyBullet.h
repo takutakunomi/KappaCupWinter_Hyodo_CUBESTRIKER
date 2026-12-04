@@ -60,5 +60,6 @@ private:
 	float lifeTimer = 0.0f;                   // 発射してからの時間(秒)
 	bool isActive = false;                    // 飛んでいるか(false なら、使い終わりで、取ってある状態)
 	bool isVisible = false;                   // 画面に描くか
+	bool isStarted = false;                   // 絵の読み込み(Start)が終わったか
 	int ownerId = 0;                          // この弾を撃った敵の番号(その敵が倒されたら、弾も消す)
 };

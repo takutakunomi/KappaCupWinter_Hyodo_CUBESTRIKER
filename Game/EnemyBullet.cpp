@@ -178,6 +178,7 @@ bool EnemyBullet::Start()
 	// 絵の読み込みは、ここで1回だけ(弾の種類ごとに、絵が決まっている)
 	const BulletInfo& info = BULLET_INFO[type];
 	spriteRender.Init(info.path, info.spriteSize, info.spriteSize);
+	isStarted = true;
 
 	if (isActive)
 	{
@@ -198,7 +199,11 @@ void EnemyBullet::Fire(const Vector3& startPos, const Vector3& direction, float 
 	velocity = dir * speed;
 
 	isActive = true;
-	isVisible = false;   // 次の Update で、位置を合わせてから、描き始める
+	isVisible = false;
+	if (isStarted)
+	{
+		UpdateSprite();   // 撃ったそのフレームから、撃った位置に絵を合わせる(動く敵の弾が、遅れて見えないように)
+	}
 }
 
 // 使い終わりにする。弾そのものは消さずに、次に撃つときまで取っておく

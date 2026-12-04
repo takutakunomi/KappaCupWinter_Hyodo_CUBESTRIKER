@@ -32,9 +32,7 @@ bool Enemy::Start()
 	modelRender.Init(GetModelPath());
 
 	// モデルが反対側を向いているので、Y軸まわりに回して向きを直す
-	Quaternion rotation;
-	rotation.SetRotationDegY(MODEL_ROTATION_Y);
-	modelRender.SetRotation(rotation);
+	modelRotation.SetRotationDegY(MODEL_ROTATION_Y);
 
 	UpdateModel();
 
@@ -87,7 +85,13 @@ void Enemy::Update()
 void Enemy::UpdateModel()
 {
 	UpdateRotation();
-	modelRender.SetPosition(position);
+
+	// position は本体の中心。モデルの原点は中心からずれているので、向きに合わせてずらして置く
+	Vector3 offset = centerOffset;
+	modelRotation.Apply(offset);
+
+	modelRender.SetRotation(modelRotation);
+	modelRender.SetPosition(position - offset);
 	modelRender.Update();
 }
 
@@ -139,9 +143,7 @@ void Enemy::UpdateRotation()
 	Quaternion yawRotation;
 	yawRotation.SetRotationY(yaw);
 
-	Quaternion rotation;
-	rotation.Multiply(pitchRotation, yawRotation);   // 前に書いた回転が、先に行われる
-	modelRender.SetRotation(rotation);
+	modelRotation.Multiply(pitchRotation, yawRotation);   // 前に書いた回転が、先に行われる
 }
 
 // ---------- ダメージと撃破(共通) ----------
@@ -292,6 +294,25 @@ Vector3 Enemy::CalcInwardDirection() const
 		return Vector3(-1.0f, 0.0f, 0.0f);   // 右端 → 左へ
 	}
 	return Vector3(0.0f, -1.0f, 0.0f);       // 中央 → 下へ
+}
+
+// 弾を撃ち出す位置。本体の中心だと、遠近法のせいで、見た目の面より内側に見える
+Vector3 Enemy::CalcMuzzlePosition() const
+{
+	Player* player = FindPlayer();
+	if (player == nullptr)
+	{
+		return position;
+	}
+
+	Vector3 toPlayer = player->GetPosition() - position;
+	if (toPlayer.Length() <= 0.0f)
+	{
+		return position;
+	}
+	toPlayer.Normalize();
+
+	return position + toPlayer * collider.size.x;   // size.x は、箱なら中心から面までの長さ、球なら半径
 }
 
 // ---------- 描画 ----------

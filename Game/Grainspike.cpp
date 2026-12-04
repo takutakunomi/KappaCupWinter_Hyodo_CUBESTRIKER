@@ -17,6 +17,7 @@ Grainspike::Grainspike()
 {
 	maxHp = 10;
 	isFacingPlayer = true;   // プレイヤーの方を向く
+	centerOffset = Vector3(0.0f, SIDE_LENGTH * 0.5f, 0.0f);   // モデルの原点は足元なので、本体の中心は、半分の高さだけ上
 	score = 120;
 }
 
@@ -38,7 +39,7 @@ void Grainspike::OnUpdate()
 
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootFan(position, enBullet_GrainRice, BULLET_SPEED, FAN_COUNT, FAN_ANGLE, GetId());
+		BulletPattern::ShootFan(CalcMuzzlePosition(), enBullet_GrainRice, BULLET_SPEED, FAN_COUNT, FAN_ANGLE, GetId());
 	}
 }
 

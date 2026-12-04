@@ -20,6 +20,7 @@ Pelletspike::Pelletspike()
 {
 	maxHp = 10;
 	isFacingPlayer = true;   // プレイヤーの方を向く
+	centerOffset = Vector3(0.0f, SIDE_LENGTH * 0.5f, 0.0f);   // モデルの原点は足元なので、本体の中心は、半分の高さだけ上
 	score = 120;
 }
 
@@ -48,7 +49,7 @@ void Pelletspike::OnUpdate()
 
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootSpread(position, enBullet_PelletSmall, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE, GetId());
+		BulletPattern::ShootSpread(CalcMuzzlePosition(), enBullet_PelletSmall, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE, GetId());
 	}
 }
 

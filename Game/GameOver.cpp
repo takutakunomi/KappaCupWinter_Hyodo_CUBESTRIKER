@@ -8,6 +8,31 @@ namespace
 {
 	const char* BACK_PATH = "Assets/sprite/outgame/gameover/gameoverbackground.DDS";
 
+	// ---- BGM ----
+	const int BGM_NUMBER = 3;                                     // 音の登録番号(0:道中 1:ショット 2:被弾)
+	const char* BGM_PATH = "Assets/music/bgm/outgame/gameover.wav";
+	const char* BGM_NAME = "gameoverbgm";                         // 止めるときに探す名前
+	const float BGM_VOLUME = 0.5f;                                // 音量(0.0〜1.0)
+
+	void StartBgm()
+	{
+		g_soundEngine->ResistWaveFileBank(BGM_NUMBER, BGM_PATH);   // 同じ番号は2回目から何もしないので、やり直しても大丈夫
+
+		SoundSource* bgm = NewGO<SoundSource>(0, BGM_NAME);
+		bgm->Init(BGM_NUMBER);
+		bgm->SetVolume(BGM_VOLUME);
+		bgm->Play(true);
+	}
+
+	void StopBgm()
+	{
+		SoundSource* bgm = FindGO<SoundSource>(BGM_NAME);
+		if (bgm != nullptr)
+		{
+			DeleteGO(bgm);
+		}
+	}
+
 	// 文字(G A M E O V E R の順)
 	const char* LETTER_PATH[GameOver::LETTER_COUNT] =
 	{
@@ -137,12 +162,21 @@ bool GameOver::Start()
 	blackRender.Init(BLACK_PATH, SCREEN_WIDTH, SCREEN_HEIGHT);
 	SetAlpha(blackRender, 0.0f);
 
+	StartBgm();
+
 	return true;
 }
 
 void GameOver::Update()
 {
+	float previousTimer = waitTimer;
 	waitTimer += g_gameTime->GetFrameDeltaTime();
+
+	// 最初の文字が落ち始めた瞬間に、落ちる音を鳴らす
+	if (previousTimer < FIRST_DELAY && waitTimer >= FIRST_DELAY)
+	{
+		Game::PlaySe(enSe_GameOverDrop);
+	}
 
 	switch (state)
 	{
@@ -198,10 +232,16 @@ void GameOver::UpdateMenu()
 	}
 
 	int move = ReadMenuMove();   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
-	selected = max(0, min(selected + move, MENU_COUNT - 1));
+	int nextSelected = max(0, min(selected + move, MENU_COUNT - 1));
+	if (nextSelected != selected)
+	{
+		Game::PlaySe(enSe_MenuMove);   // 端で止まって、動かなかったときは鳴らさない
+	}
+	selected = nextSelected;
 
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
+		Game::PlaySe(enSe_MenuDecide);
 		state = enState_FadeOut;
 	}
 }
@@ -288,6 +328,8 @@ void GameOver::UpdateLoading()
 //   (次へは、リザルト画面を作ったら、リザルトへ進むようにする)
 void GameOver::Execute()
 {
+	StopBgm();   // ゲームオーバーの曲を止める
+
 	if (selected != MENU_RETRY)
 	{
 		Result::Capture();   // 次へのときだけ、スコアとタイムを、リザルトへ渡す

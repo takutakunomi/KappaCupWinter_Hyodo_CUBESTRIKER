@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "FauxOni.h"
+#include "Game.h"
 #include "BulletPattern.h"
 
 namespace
@@ -88,4 +89,10 @@ void FauxOni::OnUpdate()
 	{
 		Shoot(position, SHOT_SETTINGS[phase], GetId());
 	}
+}
+
+// 倒されたとき、大きな撃破の音を鳴らす(爆発の演出を作るときは、ここから出す)
+void FauxOni::OnDefeated()
+{
+	Game::PlaySe(enSe_BossDefeat);
 }

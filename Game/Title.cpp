@@ -109,6 +109,7 @@ bool Title::Start()
 		SetMenuPosition(i, MENU_START_X);
 	}
 
+	Game::PreloadSe();   // 効果音を、先に読み込んでおく(ゲーム中に鳴らす瞬間、画面が止まらないように)
 	StartBgm();
 
 	return true;
@@ -161,6 +162,7 @@ void Title::UpdateLogo()
 
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
+		Game::PlaySe(enSe_MenuDecide);
 		state = enState_LogoOut;
 		leaveStartX = logoX;   // 途中で押されたら、いまの位置から出ていく
 	}
@@ -197,7 +199,12 @@ void Title::UpdateMenuIn()
 void Title::UpdateMenu()
 {
 	int move = ReadMenuMove();   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
-	selected = max(0, min(selected + move, MENU_COUNT - 1));
+	int nextSelected = max(0, min(selected + move, MENU_COUNT - 1));
+	if (nextSelected != selected)
+	{
+		Game::PlaySe(enSe_MenuMove);   // 端で止まって、動かなかったときは鳴らさない
+	}
+	selected = nextSelected;
 
 	UpdateMenuGlow();
 
@@ -205,6 +212,7 @@ void Title::UpdateMenu()
 	{
 		if (selected == 0)
 		{
+			Game::PlaySe(enSe_MenuDecide);
 			state = enState_FadeOut;   // 暗くしてから、ゲームを始める
 		}
 		// selected == 1(操作説明)は、まだ作っていない
@@ -213,6 +221,7 @@ void Title::UpdateMenu()
 	// Bボタンで、ロゴの画面へ戻る
 	if (g_pad[0]->IsTrigger(enButtonB))
 	{
+		Game::PlaySe(enSe_MenuMove);
 		state = enState_MenuOut;
 	}
 }

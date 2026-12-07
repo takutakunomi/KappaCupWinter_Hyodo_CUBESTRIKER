@@ -76,6 +76,7 @@ bool GameClear::Start()
 	nextRender.SetPosition(Vector3(0.0f, NEXT_Y, 0.0f));
 	nextGlowRender.SetPosition(Vector3(0.0f, NEXT_Y, 0.0f));
 	StartBgm();
+	Game::PlaySe(enSe_GameClearLogo);   // ロゴが「パッ」と出る瞬間
 	return true;
 }
 
@@ -88,6 +89,7 @@ void GameClear::Update()
 	// ボタンが出きるまでは、受け付けない(撃っていたAボタンで飛ばさないため)
 	if (nextAlpha >= 1.0f && g_pad[0]->IsTrigger(enButtonA))
 	{
+		Game::PlaySe(enSe_MenuDecide);
 		GoToResult();
 	}
 }

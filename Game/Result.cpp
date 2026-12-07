@@ -258,9 +258,16 @@ bool Result::Start()
 
 void Result::Update()
 {
+	float previousRankTimer = rankTimer;
 	waitTimer += g_gameTime->GetFrameDeltaTime();
 	panelTimer = waitTimer - BOB_START;          // 文字が出そろってからの時間
 	rankTimer = panelTimer - SCORE_STOP_TIME;    // スコアの数字が止まってからの時間
+
+	// メダルを置いた瞬間に、音を鳴らす
+	if (previousRankTimer < LAND_TIME && rankTimer >= LAND_TIME)
+	{
+		Game::PlaySe(enSe_ResultRank);
+	}
 
 	UpdateShake();   // 揺れは、先に決めておく(あとの、位置を決めるところで使う)
 	UpdateRibbon();
@@ -326,6 +333,7 @@ void Result::UpdateNumbers()
 		if (panelTimer >= COUNT_START[i] && key != shownNumber[i])
 		{
 			shownNumber[i] = key;
+			Game::PlaySe(enSe_ResultCount);   // 数字が変わるたびに鳴らす(鳴らす間隔は、Game.cpp の SE_INFO で決めている)
 			wchar_t text[16];
 			swprintf_s(text, 16, L"%0*d", shownDigits, value);
 			numberFont[i].SetText(text);
@@ -444,10 +452,16 @@ void Result::UpdateMenu()
 	}
 
 	int move = ReadMenuMove();   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
-	selected = max(0, min(selected + move, MENU_COUNT - 1));
+	int nextSelected = max(0, min(selected + move, MENU_COUNT - 1));
+	if (nextSelected != selected)
+	{
+		Game::PlaySe(enSe_MenuMove);   // 端で止まって、動かなかったときは鳴らさない
+	}
+	selected = nextSelected;
 
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
+		Game::PlaySe(enSe_MenuDecide);
 		exitState = enExit_FadeOut;
 	}
 }

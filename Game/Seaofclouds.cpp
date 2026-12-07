@@ -330,6 +330,7 @@ void Seaofclouds::SpawnMidBoss()
 	CreateHpBar(midBoss);
 	phase = enPhase_MidBoss;
 	PlayBgm(enBgm_MidBoss);   // 中ボスの曲に切りかえる
+	Game::PlaySe(enSe_BossAppear);
 }
 
 // ボス「ニセオニ」を出す
@@ -340,6 +341,7 @@ void Seaofclouds::SpawnBoss()
 	CreateHpBar(boss);
 	phase = enPhase_Boss;
 	PlayBgm(enBgm_Boss);   // ボスの曲に切りかえる
+	Game::PlaySe(enSe_BossAppear);
 	FindGO<BossHpBar>("bosshpbar")->SetShowLabel(true);   // ボスのときだけ「BOSS」の文字を出す
 }
 

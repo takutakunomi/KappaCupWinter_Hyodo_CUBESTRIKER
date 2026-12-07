@@ -45,6 +45,9 @@ namespace
 
 void DefeatEffect::Play(const Vector3& position, EnDefeatEffect effectType)
 {
+	// 爆発と一緒に音を鳴らす(雑魚は短い音、中ボスは大きな音)
+	Game::PlaySe(effectType == enEffect_Zako ? enSe_EnemyDefeat : enSe_BossDefeat);
+
 	DefeatEffect* effect = NewGO<DefeatEffect>(0, "defeateffect");
 	effect->SetPosition(position);
 	effect->SetType(effectType);

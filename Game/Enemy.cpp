@@ -157,6 +157,10 @@ void Enemy::Damage(int damage)
 	}
 
 	hp -= damage;
+	if (hp > 0)
+	{
+		Game::PlaySe(enSe_EnemyHit);   // 倒れなかったときだけ。倒したときは、撃破の音を鳴らす
+	}
 	CheckDefeat();
 }
 

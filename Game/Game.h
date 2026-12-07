@@ -3,6 +3,24 @@
 #include "Level3DRender/LevelRender.h"
 #include "Stage.h"
 
+// 効果音の種類(Game.cpp の SE_INFO と同じ順番にする)
+enum EnSe
+{
+	enSe_EnemyDefeat,     // 雑魚を倒した
+	enSe_EnemyHit,        // 敵に弾が当たった
+	enSe_MenuMove,        // メニューの選択を動かした
+	enSe_MenuDecide,      // メニューで決めた
+	enSe_BossDefeat,      // 中ボス・ボスを倒した
+	enSe_ResultCount,     // リザルトの数字が回る
+	enSe_ResultRank,      // リザルトのメダルを置いた
+	enSe_GameClearLogo,   // ゲームクリアのロゴが出た
+	enSe_GameOverDrop,    // ゲームオーバーの文字が落ちる
+	enSe_StageClear,      // 面クリアの演出
+	enSe_BossAppear,      // 中ボス・ボスが出た
+	enSe_Pause,           // 一時停止を開く・閉じる
+	enSe_Count,           // 音の数(表の大きさ)
+};
+
 class Player;
 class GameCamera;
 class BackGround;
@@ -25,6 +43,10 @@ public:
 
 	// 一時停止中か。ゲーム中の部品(自機・敵・弾など)は、Update の最初で調べて、止まっていたら何もしない
 	static bool IsPaused() { return isPaused; }
+
+	// ---- 効果音(どの画面からでも、Game::PlaySe(enSe_MenuDecide); のように鳴らせる) ----
+	static void PreloadSe();          // すべての効果音を、先に読み込んでおく(鳴らす瞬間に、画面が止まらないように)
+	static void PlaySe(EnSe se);      // 効果音を1回鳴らす(鳴り終わると、自動で消える)
 
 	// ゲームの始まりの暗転が、まだ残っているか(面の始まりの演出や、敵の出現の時間は、明るくなってから始める)
 	bool IsFadingIn() const { return blackAlpha > 0.0f; }

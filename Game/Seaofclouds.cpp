@@ -40,6 +40,24 @@ namespace
 	const char* BGM_NAME = "bgm";                                 // 止めるときに探す名前
 	const float BGM_VOLUME = 0.5f;                                // 音量(0.0〜1.0)
 
+	// ---- 面の始まりの演出(画面の中央が原点、上がプラス) ----
+	// 2枚とも同じ大きさで、同じ位置に重ねて置く(絵の中で、位置が決まっている)
+	const char* INTRO_LABEL_PATH = "Assets/sprite/ingame/stageintro/Stage1_Label.DDS";   // 「STAGE 1」と左右のライン
+	const char* INTRO_NAME_PATH = "Assets/sprite/ingame/stageintro/Stage1_Name.DDS";     // 面の名前(昼の雲海)
+
+	const float INTRO_WIDTH = 1500.0f;
+	const float INTRO_HEIGHT = 480.0f;
+	const float INTRO_Y = 40.0f;                // 絵を置く高さ(上げると、文字が上へ行く)
+	const float INTRO_SLIDE_DISTANCE = 300.0f;  // 面の名前が、右から何ピクセル手前で動き始めるか
+
+	const float INTRO_LABEL_IN_TIME = 0.3f;     // 「STAGE 1」とラインが出きるまで(秒)
+	const float INTRO_NAME_START = 0.3f;        // 面の名前が出始める時間
+	const float INTRO_NAME_IN_TIME = 0.5f;      // 面の名前が出きるまで
+	const float INTRO_HOLD_TIME = 2.0f;         // 全部出てから、見せる時間
+	const float INTRO_FADE_OUT_TIME = 0.5f;     // 消えきるまで
+	const float INTRO_FADE_OUT_START = INTRO_NAME_START + INTRO_NAME_IN_TIME + INTRO_HOLD_TIME;   // 消え始める時間
+	const float INTRO_END_TIME = INTRO_FADE_OUT_START + INTRO_FADE_OUT_TIME;                      // 演出が終わる時間
+
 	const float CLEAR_WAIT = 2.0f;   // ボスを倒してから、面クリアの演出を始めるまでの時間(秒)
 	const bool DEBUG_START_AT_BOSS = false;   // 確認用:true にすると、雑魚と中ボスを飛ばして、最初からボス戦にする(確認が終わったら false)
 
@@ -121,6 +139,19 @@ namespace
 		{ 27.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
 	};
 
+	// 最初は速く、終わりに向かってゆっくりになる動き(0〜1 → 0〜1)
+	float EaseOutCubic(float rate)
+	{
+		float rest = 1.0f - rate;
+		return 1.0f - rest * rest * rest;
+	}
+
+	// 値を 0〜1 の範囲に収める
+	float Clamp01(float value)
+	{
+		return max(0.0f, min(1.0f, value));
+	}
+
 	// 表の数(配列全体の大きさ ÷ 1件の大きさ)
 	const int BEFORE_MIDBOSS_COUNT = sizeof(BEFORE_MIDBOSS) / sizeof(BEFORE_MIDBOSS[0]);
 	const int AFTER_MIDBOSS_COUNT = sizeof(AFTER_MIDBOSS) / sizeof(AFTER_MIDBOSS[0]);
@@ -149,10 +180,12 @@ bool Seaofclouds::Start()
 {
 	if (DEBUG_START_AT_BOSS)
 	{
+		isIntroFinished = true;   // 確認用:演出は出さない
 		SpawnBoss();   // ボスの曲も、ここで流れる
 		return true;
 	}
 
+	InitIntro();
 	PlayBgm(enBgm_Stage);
 	return true;
 }
@@ -187,6 +220,15 @@ void Seaofclouds::Update()
 	{
 		return;   // 一時停止中は止める
 	}
+
+	// 始まりの暗転が残っているあいだは、時間を進めない(面の始まりの演出と、時間をそろえるため)
+	Game* game = FindGO<Game>("game");
+	if (game != nullptr && game->IsFadingIn())
+	{
+		return;
+	}
+
+	UpdateIntro();
 
 	// 雑魚が残っているあいだ、または、画面に弾が残っているあいだは、出現の時間を止める(次の波へ進まない)
 	bool isWaitingDefeat = (phase == enPhase_BeforeMidBoss || phase == enPhase_AfterMidBoss) && (IsAnyEnemyAlive() || EnemyBullet::IsAnyActive());
@@ -334,4 +376,65 @@ void Seaofclouds::UpdateClear()
 
 	// 「STAGE CLEAR」の演出を始める(暗転したところで、演出が次の面へ切りかえる)
 	NewGO<StageClear>(5, "stageclear");
+}
+
+// ---------- 面の始まりの演出 ----------
+
+// 絵を読み込んで、位置を決める(はじめは、透明)
+void Seaofclouds::InitIntro()
+{
+	introLabelRender.Init(INTRO_LABEL_PATH, INTRO_WIDTH, INTRO_HEIGHT);
+	introLabelRender.SetPosition(Vector3(0.0f, INTRO_Y, 0.0f));
+
+	introNameRender.Init(INTRO_NAME_PATH, INTRO_WIDTH, INTRO_HEIGHT);
+	introNameRender.SetPosition(Vector3(INTRO_SLIDE_DISTANCE, INTRO_Y, 0.0f));
+
+	SetIntroAlpha(introLabelRender, 0.0f);
+	SetIntroAlpha(introNameRender, 0.0f);
+}
+
+// 「STAGE 1」とラインがふわっと出る → 面の名前が右から滑り込む → 見せて、消える
+void Seaofclouds::UpdateIntro()
+{
+	if (isIntroFinished)
+	{
+		return;
+	}
+
+	introTimer += g_gameTime->GetFrameDeltaTime();
+	if (introTimer >= INTRO_END_TIME)
+	{
+		isIntroFinished = true;
+		return;
+	}
+
+	// 消えるときの濃さ(消え始めるまでは 1)
+	float exitAlpha = 1.0f - Clamp01((introTimer - INTRO_FADE_OUT_START) / INTRO_FADE_OUT_TIME);
+
+	// 「STAGE 1」とライン:ふわっと濃くなる
+	SetIntroAlpha(introLabelRender, Clamp01(introTimer / INTRO_LABEL_IN_TIME) * exitAlpha);
+
+	// 面の名前:右から滑り込みながら、濃くなる
+	float nameRate = Clamp01((introTimer - INTRO_NAME_START) / INTRO_NAME_IN_TIME);
+	float slideX = INTRO_SLIDE_DISTANCE * (1.0f - EaseOutCubic(nameRate));
+	introNameRender.SetPosition(Vector3(slideX, INTRO_Y, 0.0f));
+	SetIntroAlpha(introNameRender, nameRate * exitAlpha);
+}
+
+void Seaofclouds::SetIntroAlpha(SpriteRender& render, float alpha)
+{
+	render.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, alpha));
+	render.Update();
+}
+
+void Seaofclouds::Render(RenderContext& rc)
+{
+	// 演出が終わったら、描かない
+	if (isIntroFinished)
+	{
+		return;
+	}
+
+	introLabelRender.Draw(rc);
+	introNameRender.Draw(rc);
 }

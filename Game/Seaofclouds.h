@@ -37,6 +37,7 @@ public:
 
 	bool Start();
 	void Update();
+	void Render(RenderContext& rc);
 
 private:
 	// ステージの区間
@@ -59,6 +60,11 @@ private:
 	void StopBgm();                                              // 曲を止める
 	void UpdateClear();                                          // 少し待って、次の面へ進む
 
+	// ---- 面の始まりの演出(「STAGE 1」と面の名前) ----
+	void InitIntro();                                            // 演出の絵を読み込んで、位置を決める
+	void UpdateIntro();                                          // 演出を進める(終わったら、何もしない)
+	void SetIntroAlpha(SpriteRender& render, float alpha);       // 絵の濃さを変える(0 で透明、1 で不透明)
+
 private:
 	EnPhase phase = enPhase_BeforeMidBoss;
 	float phaseTimer = 0.0f;   // いまの区間が始まってからの経過時間(秒)
@@ -66,4 +72,9 @@ private:
 	Enemy* midBoss = nullptr;  // 出している中ボス
 	Enemy* boss = nullptr;     // 出しているボス
 	bool isStageFinished = false; // 次の面へ進む合図を出したか
+
+	SpriteRender introLabelRender;       // 「STAGE 1」の文字と、左右のライン
+	SpriteRender introNameRender;        // 面の名前(昼の雲海)
+	float introTimer = 0.0f;             // 演出が始まってからの時間(秒)
+	bool isIntroFinished = false;        // 演出が終わったか
 };

@@ -26,6 +26,9 @@ public:
 	// 一時停止中か。ゲーム中の部品(自機・敵・弾など)は、Update の最初で調べて、止まっていたら何もしない
 	static bool IsPaused() { return isPaused; }
 
+	// ゲームの始まりの暗転が、まだ残っているか(面の始まりの演出や、敵の出現の時間は、明るくなってから始める)
+	bool IsFadingIn() const { return blackAlpha > 0.0f; }
+
 	Player* player;
 	GameCamera* gameCamera;
 	BackGround* backGround;

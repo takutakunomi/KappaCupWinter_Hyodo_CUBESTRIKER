@@ -7,6 +7,10 @@ namespace
 {
 	const char* BACK_PATH = "Assets/sprite/outgame/title/title.DDS";
 
+	// ---- 操作説明の画面 ----
+	const char* CONTROLS_PATH = "Assets/sprite/outgame/controls/Controls_Screen.DDS";
+	const float CONTROLS_FADE_TIME = 0.25f;   // 出る・閉じるのに、かける時間(秒)
+
 	// ---- 暗転 ----
 	const char* BLACK_PATH = "Assets/sprite/ingame/ui/stageclear/black.dds";
 	const float FADE_TIME = 0.6f;         // 真っ暗になるまでの時間(秒)
@@ -90,6 +94,10 @@ bool Title::Start()
 	titleRender.Init(BACK_PATH, 1920.0f, 1080.0f);
 	titleRender.Update();
 
+	controlsRender.Init(CONTROLS_PATH, 1920.0f, 1080.0f);
+	controlsRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, 0.0f));
+	controlsRender.Update();
+
 	blackRender.Init(BLACK_PATH, 1920.0f, 1080.0f);
 	blackRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, 0.0f));
 	blackRender.Update();
@@ -142,6 +150,9 @@ void Title::Update()
 		break;
 	case enState_LogoIn:
 		UpdateLogoIn();
+		break;
+	case enState_Controls:
+		UpdateControls();
 		break;
 	case enState_FadeOut:
 		UpdateFadeOut();
@@ -215,7 +226,13 @@ void Title::UpdateMenu()
 			Game::PlaySe(enSe_MenuDecide);
 			state = enState_FadeOut;   // 暗くしてから、ゲームを始める
 		}
-		// selected == 1(操作説明)は、まだ作っていない
+		else
+		{
+			Game::PlaySe(enSe_MenuDecide);
+			isControlsClosing = false;
+			state = enState_Controls;   // 操作説明を、ふわっと出す
+			return;   // 同じフレームの B ボタンで、すぐ閉じないようにする
+		}
 	}
 
 	// Bボタンで、ロゴの画面へ戻る
@@ -223,6 +240,39 @@ void Title::UpdateMenu()
 	{
 		Game::PlaySe(enSe_MenuMove);
 		state = enState_MenuOut;
+	}
+}
+
+// 操作説明の画面を、ふわっと出して、A / B ボタンで、ふわっと閉じる。閉じたら、ボタンを選ぶ画面へ戻る
+void Title::UpdateControls()
+{
+	float step = g_gameTime->GetFrameDeltaTime() / CONTROLS_FADE_TIME;
+
+	if (isControlsClosing)
+	{
+		controlsAlpha = max(controlsAlpha - step, 0.0f);
+	}
+	else
+	{
+		controlsAlpha = min(controlsAlpha + step, 1.0f);
+
+		// 出きってから、閉じられるようにする
+		if (controlsAlpha >= 1.0f &&
+			(g_pad[0]->IsTrigger(enButtonA) || g_pad[0]->IsTrigger(enButtonB)))
+		{
+			Game::PlaySe(enSe_MenuMove);
+			isControlsClosing = true;
+		}
+	}
+
+	controlsRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, controlsAlpha));
+	controlsRender.Update();
+
+	UpdateMenuGlow();   // 後ろのボタンの光は、消えていく
+
+	if (isControlsClosing && controlsAlpha <= 0.0f)
+	{
+		state = enState_Menu;
 	}
 }
 
@@ -453,6 +503,12 @@ void Title::Render(RenderContext& rc)
 	{
 		menuRender[i].Draw(rc);
 		menuGlowRender[i].Draw(rc);
+	}
+
+	// 操作説明:ボタンの上に重ねる
+	if (state == enState_Controls)
+	{
+		controlsRender.Draw(rc);
 	}
 
 	// 暗転:いちばん上に黒を重ねる

@@ -19,9 +19,6 @@
     <Filter Include="GameUI">
       <UniqueIdentifier>{e8fcb793-f23b-4edf-9fc0-e389ba2efcaa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Title">
-      <UniqueIdentifier>{28a86e03-b084-4672-ab28-51d5f2f3f581}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Timer">
       <UniqueIdentifier>{376a2314-4547-499e-9a97-2d08f0aed8e5}</UniqueIdentifier>
     </Filter>
@@ -43,9 +40,6 @@
     <Filter Include="Seaofclouds">
       <UniqueIdentifier>{88a42772-84e7-4ec1-81fc-9ceaa56f3236}</UniqueIdentifier>
     </Filter>
-    <Filter Include="GameOver">
-      <UniqueIdentifier>{08bd8cac-90ce-4796-8267-2c4e1e1c998c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="PurpleBaron">
       <UniqueIdentifier>{b5df6045-f862-4a36-ac9c-300488371d62}</UniqueIdentifier>
     </Filter>
@@ -60,6 +54,78 @@
     </Filter>
     <Filter Include="EnemyBullet">
       <UniqueIdentifier>{fe77d5d7-d3bf-49d0-b8a5-a3d258520a7d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TitleGroup">
+      <UniqueIdentifier>{08b6fa57-7ef9-4edf-ad8a-eb34df5ef73c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TitleGroup\Title">
+      <UniqueIdentifier>{28a86e03-b084-4672-ab28-51d5f2f3f581}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TitleGroup\HowToPlay">
+      <UniqueIdentifier>{b5076123-c8da-4e80-8940-1503284f2150}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TitleGroup\TitleMenu">
+      <UniqueIdentifier>{076fbfb9-35a9-4426-8479-d6db225ebe02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TitleGroup\TitleName">
+      <UniqueIdentifier>{fa3e579c-495c-4525-9812-506fa993549a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameClearGroup">
+      <UniqueIdentifier>{fa0fc398-6677-4a46-82d5-a1d139d4b1a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameClearGroup\GameClear">
+      <UniqueIdentifier>{db213146-7220-4733-9402-af7fb8a8515f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DefeatEffect">
+      <UniqueIdentifier>{7f6031a4-fb6a-4515-a9ca-10b3dae26d23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameClearGroup\BlinkButton">
+      <UniqueIdentifier>{7e4693fc-4b30-4b68-ab1f-3d9a62add5b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameClearGroup\ClearText">
+      <UniqueIdentifier>{9995f890-942e-4aa8-9a37-440ca34336df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameOverGroup">
+      <UniqueIdentifier>{b073467e-4af3-431d-9d05-81436bd03b20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameOverGroup\GameOver">
+      <UniqueIdentifier>{08bd8cac-90ce-4796-8267-2c4e1e1c998c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StageClear">
+      <UniqueIdentifier>{f8f2b3fd-2755-4bd7-91af-6b24e7a7aa2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ResultGroup">
+      <UniqueIdentifier>{9996c72b-ab73-4a90-9823-36927340c054}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ResultGroup\Result">
+      <UniqueIdentifier>{bbf10443-7cf8-486e-a115-925ecc9cb7aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UiGroup">
+      <UniqueIdentifier>{6f11f13f-bf9f-426c-8e84-f363d2585b45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UiGroup\BlackScreen">
+      <UniqueIdentifier>{ae2ac561-31b7-4657-9ea9-728f75362339}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UiGroup\BgmPlayer">
+      <UniqueIdentifier>{6df03fc8-a0e2-4269-a582-192ec78683f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UiGroup\ButtonMenu">
+      <UniqueIdentifier>{428b8452-da44-4385-8f34-bd3526490ebf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="GameOverGroup\OverText">
+      <UniqueIdentifier>{50a35ade-4660-4e45-8408-998f8abfef70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ResultGroup\RankMedal">
+      <UniqueIdentifier>{022d6b73-e568-4236-8f94-274cbf1a96fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ResultGroup\ResultBoard">
+      <UniqueIdentifier>{70520ae4-7c8c-4462-8d3b-30cfbbfdc57d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ResultGroup\ResultText">
+      <UniqueIdentifier>{c14c05a3-9e5c-41e8-b930-29548536bd80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="UiGroup\UiMove">
+      <UniqueIdentifier>{1766eb2e-f74f-4c3c-bf8d-ee69078d9e5b}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -84,7 +150,7 @@
       <Filter>GameUI</Filter>
     </ClCompile>
     <ClCompile Include="Title.cpp">
-      <Filter>Title</Filter>
+      <Filter>TitleGroup\Title</Filter>
     </ClCompile>
     <ClCompile Include="Timer.cpp">
       <Filter>Timer</Filter>
@@ -108,7 +174,7 @@
       <Filter>Seaofclouds</Filter>
     </ClCompile>
     <ClCompile Include="GameOver.cpp">
-      <Filter>GameOver</Filter>
+      <Filter>GameOverGroup\GameOver</Filter>
     </ClCompile>
     <ClCompile Include="PurpleBaron.cpp">
       <Filter>PurpleBaron</Filter>
@@ -116,8 +182,9 @@
     <ClCompile Include="FauxOni.cpp">
       <Filter>FauxOni</Filter>
     </ClCompile>
-    <ClCompile Include="GameClear.cpp" />
-    <ClCompile Include="StageClear.cpp" />
+    <ClCompile Include="StageClear.cpp">
+      <Filter>StageClear</Filter>
+    </ClCompile>
     <ClCompile Include="Bosshpbar.cpp">
       <Filter>Bosshpbar</Filter>
     </ClCompile>
@@ -127,8 +194,51 @@
     <ClCompile Include="EnemyBullet.cpp">
       <Filter>EnemyBullet</Filter>
     </ClCompile>
-    <ClCompile Include="DefeatEffect.cpp" />
-    <ClCompile Include="Result.cpp" />
+    <ClCompile Include="Result.cpp">
+      <Filter>ResultGroup\Result</Filter>
+    </ClCompile>
+    <ClCompile Include="HowToPlay.cpp">
+      <Filter>TitleGroup\HowToPlay</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleMenu.cpp">
+      <Filter>TitleGroup\TitleMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleName.cpp">
+      <Filter>TitleGroup\TitleName</Filter>
+    </ClCompile>
+    <ClCompile Include="BlackScreen.cpp">
+      <Filter>UiGroup\BlackScreen</Filter>
+    </ClCompile>
+    <ClCompile Include="GameClear.cpp">
+      <Filter>GameClearGroup\GameClear</Filter>
+    </ClCompile>
+    <ClCompile Include="BlinkButton.cpp">
+      <Filter>GameClearGroup\BlinkButton</Filter>
+    </ClCompile>
+    <ClCompile Include="ClearText.cpp">
+      <Filter>GameClearGroup\ClearText</Filter>
+    </ClCompile>
+    <ClCompile Include="DefeatEffect.cpp">
+      <Filter>DefeatEffect</Filter>
+    </ClCompile>
+    <ClCompile Include="BgmPlayer.cpp">
+      <Filter>UiGroup\BgmPlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="ButtonMenu.cpp">
+      <Filter>UiGroup\ButtonMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="OverText.cpp">
+      <Filter>GameOverGroup\OverText</Filter>
+    </ClCompile>
+    <ClCompile Include="RankMedal.cpp">
+      <Filter>ResultGroup\RankMedal</Filter>
+    </ClCompile>
+    <ClCompile Include="ResultBoard.cpp">
+      <Filter>ResultGroup\ResultBoard</Filter>
+    </ClCompile>
+    <ClCompile Include="ResultText.cpp">
+      <Filter>ResultGroup\ResultText</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -151,7 +261,7 @@
       <Filter>GameUI</Filter>
     </ClInclude>
     <ClInclude Include="Title.h">
-      <Filter>Title</Filter>
+      <Filter>TitleGroup\Title</Filter>
     </ClInclude>
     <ClInclude Include="Timer.h">
       <Filter>Timer</Filter>
@@ -175,7 +285,7 @@
       <Filter>Seaofclouds</Filter>
     </ClInclude>
     <ClInclude Include="GameOver.h">
-      <Filter>GameOver</Filter>
+      <Filter>GameOverGroup\GameOver</Filter>
     </ClInclude>
     <ClInclude Include="PurpleBaron.h">
       <Filter>PurpleBaron</Filter>
@@ -183,9 +293,12 @@
     <ClInclude Include="FauxOni.h">
       <Filter>FauxOni</Filter>
     </ClInclude>
-    <ClInclude Include="GameClear.h" />
-    <ClInclude Include="stage.h" />
-    <ClInclude Include="StageClear.h" />
+    <ClInclude Include="stage.h">
+      <Filter>StageClear</Filter>
+    </ClInclude>
+    <ClInclude Include="StageClear.h">
+      <Filter>StageClear</Filter>
+    </ClInclude>
     <ClInclude Include="Bosshpbar.h">
       <Filter>Bosshpbar</Filter>
     </ClInclude>
@@ -195,7 +308,53 @@
     <ClInclude Include="EnemyBullet.h">
       <Filter>EnemyBullet</Filter>
     </ClInclude>
-    <ClInclude Include="DefeatEffect.h" />
-    <ClInclude Include="Result.h" />
+    <ClInclude Include="Result.h">
+      <Filter>ResultGroup\Result</Filter>
+    </ClInclude>
+    <ClInclude Include="HowToPlay.h">
+      <Filter>TitleGroup\HowToPlay</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleMenu.h">
+      <Filter>TitleGroup\TitleMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleName.h">
+      <Filter>TitleGroup\TitleName</Filter>
+    </ClInclude>
+    <ClInclude Include="BlackScreen.h">
+      <Filter>UiGroup\BlackScreen</Filter>
+    </ClInclude>
+    <ClInclude Include="UiMove.h">
+      <Filter>UiGroup\UiMove</Filter>
+    </ClInclude>
+    <ClInclude Include="GameClear.h">
+      <Filter>GameClearGroup\GameClear</Filter>
+    </ClInclude>
+    <ClInclude Include="BlinkButton.h">
+      <Filter>GameClearGroup\BlinkButton</Filter>
+    </ClInclude>
+    <ClInclude Include="ClearText.h">
+      <Filter>GameClearGroup\ClearText</Filter>
+    </ClInclude>
+    <ClInclude Include="DefeatEffect.h">
+      <Filter>DefeatEffect</Filter>
+    </ClInclude>
+    <ClInclude Include="BgmPlayer.h">
+      <Filter>UiGroup\BgmPlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="ButtonMenu.h">
+      <Filter>UiGroup\ButtonMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="OverText.h">
+      <Filter>GameOverGroup\OverText</Filter>
+    </ClInclude>
+    <ClInclude Include="RankMedal.h">
+      <Filter>ResultGroup\RankMedal</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultBoard.h">
+      <Filter>ResultGroup\ResultBoard</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultText.h">
+      <Filter>ResultGroup\ResultText</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

@@ -224,8 +224,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="BackGround.cpp" />
+    <ClCompile Include="BgmPlayer.cpp" />
+    <ClCompile Include="BlackScreen.cpp" />
+    <ClCompile Include="BlinkButton.cpp" />
     <ClCompile Include="Bosshpbar.cpp" />
     <ClCompile Include="Bulletpattern.cpp" />
+    <ClCompile Include="ButtonMenu.cpp" />
+    <ClCompile Include="ClearText.cpp" />
     <ClCompile Include="DefeatEffect.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyBullet.cpp" />
@@ -236,12 +241,17 @@
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameUI.cpp" />
     <ClCompile Include="Grainspike.cpp" />
+    <ClCompile Include="HowToPlay.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Orbspike.cpp" />
+    <ClCompile Include="OverText.cpp" />
     <ClCompile Include="Pelletspike.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PurpleBaron.cpp" />
+    <ClCompile Include="RankMedal.cpp" />
     <ClCompile Include="Result.cpp" />
+    <ClCompile Include="ResultBoard.cpp" />
+    <ClCompile Include="ResultText.cpp" />
     <ClCompile Include="Score.cpp" />
     <ClCompile Include="Seaofclouds.cpp" />
     <ClCompile Include="StageClear.cpp" />
@@ -253,11 +263,18 @@
     <ClCompile Include="system\system.cpp" />
     <ClCompile Include="Timer.cpp" />
     <ClCompile Include="Title.cpp" />
+    <ClCompile Include="TitleMenu.cpp" />
+    <ClCompile Include="TitleName.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BackGround.h" />
+    <ClInclude Include="BgmPlayer.h" />
+    <ClInclude Include="BlackScreen.h" />
+    <ClInclude Include="BlinkButton.h" />
     <ClInclude Include="Bosshpbar.h" />
     <ClInclude Include="Bulletpattern.h" />
+    <ClInclude Include="ButtonMenu.h" />
+    <ClInclude Include="ClearText.h" />
     <ClInclude Include="DefeatEffect.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyBullet.h" />
@@ -268,11 +285,16 @@
     <ClInclude Include="GameOver.h" />
     <ClInclude Include="GameUI.h" />
     <ClInclude Include="Grainspike.h" />
+    <ClInclude Include="HowToPlay.h" />
     <ClInclude Include="Orbspike.h" />
+    <ClInclude Include="OverText.h" />
     <ClInclude Include="Pelletspike.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PurpleBaron.h" />
+    <ClInclude Include="RankMedal.h" />
     <ClInclude Include="Result.h" />
+    <ClInclude Include="ResultBoard.h" />
+    <ClInclude Include="ResultText.h" />
     <ClInclude Include="Score.h" />
     <ClInclude Include="Seaofclouds.h" />
     <ClInclude Include="stage.h" />
@@ -281,6 +303,9 @@
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Timer.h" />
     <ClInclude Include="Title.h" />
+    <ClInclude Include="TitleMenu.h" />
+    <ClInclude Include="TitleName.h" />
+    <ClInclude Include="UiMove.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

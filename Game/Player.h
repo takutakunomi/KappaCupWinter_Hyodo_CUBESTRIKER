@@ -1,7 +1,9 @@
 #pragma once
+#include "PlayerShot.h"
 
-class Enemy;
-
+// 自機(移動・ライフ・被弾・当たり判定を受け持つ。照準と弾は、部品の PlayerShot に任せる)
+//   できること:移動 / 被弾と無敵(点滅) / 箱の当たり判定 / 描画
+//   つながり:Enemy・EnemyBullet が位置と当たり判定を使う。Game・GameUI がライフを見る
 class Player : public IGameObject
 {
 public:
@@ -24,32 +26,11 @@ public:
 	bool IsHitBox(const Vector3& center, const Vector3& half) const;     // 箱と重なっているか(敵の本体など)
 
 private:
-	// 弾1発ぶんのデータ
-	struct Bullet
-	{
-		Vector3 position = Vector3::Zero;       // 現在位置
-		Vector3 startPosition = Vector3::Zero;  // 発射した位置
-		Vector3 direction = Vector3::Zero;      // 飛ぶ向き
-		bool isActive = false;                  // 飛んでいるか
-		bool isVisible = false;                 // 画面に表示するか
-		SpriteRender render;                    // 弾の画像
-	};
-
 	void Move();                              // プレイヤーの移動
-	void MoveReticle();                       // レティクルの移動
-	Vector3 CalcAimTarget();                  // レティクルが指す3D空間の点を求める
-	void UpdateShooting();                    // 発射の判断
-	void FireBullet(Bullet& bullet);          // 弾を1発撃つ
-	void PlayShotSound();                     // 発射の効果音を鳴らす
 	void PlayDamageSound();                   // 被弾の効果音を鳴らす
-	void UpdateBullets();                     // 飛んでいる弾の更新
-	bool MoveBullet(Bullet& bullet, const std::vector<Enemy*>& enemies);   // 弾を1フレーム分、細かく進めながら敵との当たりを調べる(当たったら true)
-	void UpdateBulletSprite(Bullet& bullet);  // 弾の3D位置を画面に反映
 	void UpdateInvincible();                  // 無敵時間を進める
 
 private:
-	static const int MAX_BULLETS = 64;
-
 	// プレイヤー
 	ModelRender modelRender;
 	Vector3 position = Vector3::Zero;
@@ -57,11 +38,5 @@ private:
 	int life = 5;                   // ライフ
 	float invincibleTimer = 0.0f;   // 無敵の残り時間(秒)
 
-	// 弾
-	Bullet bullets[MAX_BULLETS];
-	float shotTimer = 0.0f;
-
-	// レティクル
-	SpriteRender reticleRender;
-	Vector3 reticlePosition = Vector3::Zero;
+	PlayerShot shot;   // 照準と弾
 };

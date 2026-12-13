@@ -106,9 +106,6 @@
     <Filter Include="UiGroup\BlackScreen">
       <UniqueIdentifier>{ae2ac561-31b7-4657-9ea9-728f75362339}</UniqueIdentifier>
     </Filter>
-    <Filter Include="UiGroup\BgmPlayer">
-      <UniqueIdentifier>{6df03fc8-a0e2-4269-a582-192ec78683f1}</UniqueIdentifier>
-    </Filter>
     <Filter Include="UiGroup\ButtonMenu">
       <UniqueIdentifier>{428b8452-da44-4385-8f34-bd3526490ebf}</UniqueIdentifier>
     </Filter>
@@ -126,6 +123,21 @@
     </Filter>
     <Filter Include="UiGroup\UiMove">
       <UniqueIdentifier>{1766eb2e-f74f-4c3c-bf8d-ee69078d9e5b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SoundGroup">
+      <UniqueIdentifier>{e236dd61-90e3-4df3-834c-5589753357e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SoundGroup\SePlayer">
+      <UniqueIdentifier>{43973887-b8d5-4a90-ae77-01e9e687cff3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SoundGroup\BgmPlayer">
+      <UniqueIdentifier>{438eb429-a2ee-4d3c-9741-6589d61c6020}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="PauseGroup">
+      <UniqueIdentifier>{1f7aadfd-9b44-4e20-ae19-aa4f6a9920b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="PauseGroup\PauseMenu">
+      <UniqueIdentifier>{3f1af92a-563e-4e77-b0ed-081329454547}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -222,7 +234,7 @@
       <Filter>DefeatEffect</Filter>
     </ClCompile>
     <ClCompile Include="BgmPlayer.cpp">
-      <Filter>UiGroup\BgmPlayer</Filter>
+      <Filter>SoundGroup\BgmPlayer</Filter>
     </ClCompile>
     <ClCompile Include="ButtonMenu.cpp">
       <Filter>UiGroup\ButtonMenu</Filter>
@@ -238,6 +250,12 @@
     </ClCompile>
     <ClCompile Include="ResultText.cpp">
       <Filter>ResultGroup\ResultText</Filter>
+    </ClCompile>
+    <ClCompile Include="PauseMenu.cpp">
+      <Filter>PauseGroup\PauseMenu</Filter>
+    </ClCompile>
+    <ClCompile Include="SePlayer.cpp">
+      <Filter>SoundGroup\SePlayer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -339,7 +357,7 @@
       <Filter>DefeatEffect</Filter>
     </ClInclude>
     <ClInclude Include="BgmPlayer.h">
-      <Filter>UiGroup\BgmPlayer</Filter>
+      <Filter>SoundGroup\BgmPlayer</Filter>
     </ClInclude>
     <ClInclude Include="ButtonMenu.h">
       <Filter>UiGroup\ButtonMenu</Filter>
@@ -355,6 +373,12 @@
     </ClInclude>
     <ClInclude Include="ResultText.h">
       <Filter>ResultGroup\ResultText</Filter>
+    </ClInclude>
+    <ClInclude Include="PauseMenu.h">
+      <Filter>PauseGroup\PauseMenu</Filter>
+    </ClInclude>
+    <ClInclude Include="SePlayer.h">
+      <Filter>SoundGroup\SePlayer</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

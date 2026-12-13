@@ -245,6 +245,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Orbspike.cpp" />
     <ClCompile Include="OverText.cpp" />
+    <ClCompile Include="PauseMenu.cpp" />
     <ClCompile Include="Pelletspike.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PurpleBaron.cpp" />
@@ -254,6 +255,7 @@
     <ClCompile Include="ResultText.cpp" />
     <ClCompile Include="Score.cpp" />
     <ClCompile Include="Seaofclouds.cpp" />
+    <ClCompile Include="SePlayer.cpp" />
     <ClCompile Include="StageClear.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
@@ -288,6 +290,7 @@
     <ClInclude Include="HowToPlay.h" />
     <ClInclude Include="Orbspike.h" />
     <ClInclude Include="OverText.h" />
+    <ClInclude Include="PauseMenu.h" />
     <ClInclude Include="Pelletspike.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PurpleBaron.h" />
@@ -297,6 +300,7 @@
     <ClInclude Include="ResultText.h" />
     <ClInclude Include="Score.h" />
     <ClInclude Include="Seaofclouds.h" />
+    <ClInclude Include="SePlayer.h" />
     <ClInclude Include="stage.h" />
     <ClInclude Include="StageClear.h" />
     <ClInclude Include="stdafx.h" />

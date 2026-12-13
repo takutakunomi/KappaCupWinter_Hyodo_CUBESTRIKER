@@ -139,6 +139,9 @@
     <Filter Include="PauseGroup\PauseMenu">
       <UniqueIdentifier>{3f1af92a-563e-4e77-b0ed-081329454547}</UniqueIdentifier>
     </Filter>
+    <Filter Include="UiGroup\NumberHelper">
+      <UniqueIdentifier>{853f6f21-02f8-49a1-9e84-a99938256d52}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -256,6 +259,12 @@
     </ClCompile>
     <ClCompile Include="SePlayer.cpp">
       <Filter>SoundGroup\SePlayer</Filter>
+    </ClCompile>
+    <ClCompile Include="StageStart.cpp">
+      <Filter>Seaofclouds</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerShot.cpp">
+      <Filter>Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -379,6 +388,15 @@
     </ClInclude>
     <ClInclude Include="SePlayer.h">
       <Filter>SoundGroup\SePlayer</Filter>
+    </ClInclude>
+    <ClInclude Include="StageStart.h">
+      <Filter>Seaofclouds</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerShot.h">
+      <Filter>Player</Filter>
+    </ClInclude>
+    <ClInclude Include="NumberHelper.h">
+      <Filter>UiGroup\NumberHelper</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

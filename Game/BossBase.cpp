@@ -1,0 +1,40 @@
+#include "stdafx.h"
+#include "BossBase.h"
+
+// いまの段階の弾だけを撃つ(段階が進むと、撃つ弾が切りかわる)
+void BossBase::OnUpdate()
+{
+	const ShotSetting* settings = GetShotSettings();
+	int step = CalcStepIndex();
+
+	if (CountUpTimer(shotTimers[step], settings[step].interval))
+	{
+		Shoot(settings[step]);
+	}
+}
+
+// 減ったHPから、いまが何段階目かを求める(0 〜 段階の数-1)
+int BossBase::CalcStepIndex() const
+{
+	int stepCount = GetStepCount();
+	int lostHp = GetMaxHp() - GetHp();
+	int index = lostHp * stepCount / GetMaxHp();
+	return min(index, stepCount - 1);
+}
+
+// 設定の撃ち方で、1回撃つ
+void BossBase::Shoot(const ShotSetting& setting)
+{
+	switch (setting.pattern)
+	{
+	case enPattern_Aimed:
+		BulletPattern::ShootAimed(position, setting.type, setting.speed, GetId());
+		break;
+	case enPattern_Fan:
+		BulletPattern::ShootFan(position, setting.type, setting.speed, setting.count, setting.angle, GetId());
+		break;
+	case enPattern_Spread:
+		BulletPattern::ShootSpread(position, setting.type, setting.speed, setting.count, setting.angle, GetId());
+		break;
+	}
+}

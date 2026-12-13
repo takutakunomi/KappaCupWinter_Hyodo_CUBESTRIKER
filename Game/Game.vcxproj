@@ -248,6 +248,7 @@
     <ClCompile Include="PauseMenu.cpp" />
     <ClCompile Include="Pelletspike.cpp" />
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PlayerShot.cpp" />
     <ClCompile Include="PurpleBaron.cpp" />
     <ClCompile Include="RankMedal.cpp" />
     <ClCompile Include="Result.cpp" />
@@ -257,6 +258,7 @@
     <ClCompile Include="Seaofclouds.cpp" />
     <ClCompile Include="SePlayer.cpp" />
     <ClCompile Include="StageClear.cpp" />
+    <ClCompile Include="StageStart.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -288,11 +290,13 @@
     <ClInclude Include="GameUI.h" />
     <ClInclude Include="Grainspike.h" />
     <ClInclude Include="HowToPlay.h" />
+    <ClInclude Include="NumberHelper.h" />
     <ClInclude Include="Orbspike.h" />
     <ClInclude Include="OverText.h" />
     <ClInclude Include="PauseMenu.h" />
     <ClInclude Include="Pelletspike.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerShot.h" />
     <ClInclude Include="PurpleBaron.h" />
     <ClInclude Include="RankMedal.h" />
     <ClInclude Include="Result.h" />
@@ -303,6 +307,7 @@
     <ClInclude Include="SePlayer.h" />
     <ClInclude Include="stage.h" />
     <ClInclude Include="StageClear.h" />
+    <ClInclude Include="StageStart.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="system\system.h" />
     <ClInclude Include="Timer.h" />

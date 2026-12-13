@@ -1,4 +1,6 @@
 #pragma once
+#include "StageStart.h"
+#include "BgmPlayer.h"
 
 class Enemy;
 
@@ -28,7 +30,8 @@ enum EnBgm
 	enBgm_Count,     // 曲の数(表の大きさ)
 };
 
-// 1面「昼の雲海」:時間になったら、予定どおりに敵を出す
+// 1面「昼の雲海」:時間になったら、予定どおりに敵を出す(面の進み方と、曲の切りかえを受け持つ)
+//   部品:StageStart(面の始まりの演出)  BgmPlayer(曲)
 class Seaofclouds : public IGameObject
 {
 public:
@@ -60,11 +63,6 @@ private:
 	void StopBgm();                                              // 曲を止める
 	void UpdateClear();                                          // 少し待って、次の面へ進む
 
-	// ---- 面の始まりの演出(「STAGE 1」と面の名前) ----
-	void InitIntro();                                            // 演出の絵を読み込んで、位置を決める
-	void UpdateIntro();                                          // 演出を進める(終わったら、何もしない)
-	void SetIntroAlpha(SpriteRender& render, float alpha);       // 絵の濃さを変える(0 で透明、1 で不透明)
-
 private:
 	EnPhase phase = enPhase_BeforeMidBoss;
 	float phaseTimer = 0.0f;   // いまの区間が始まってからの経過時間(秒)
@@ -73,8 +71,6 @@ private:
 	Enemy* boss = nullptr;     // 出しているボス
 	bool isStageFinished = false; // 次の面へ進む合図を出したか
 
-	SpriteRender introLabelRender;       // 「STAGE 1」の文字と、左右のライン
-	SpriteRender introNameRender;        // 面の名前(昼の雲海)
-	float introTimer = 0.0f;             // 演出が始まってからの時間(秒)
-	bool isIntroFinished = false;        // 演出が終わったか
+	StageStart stageStart;               // 面の始まりの演出
+	BgmPlayer bgm;                       // 流している曲
 };

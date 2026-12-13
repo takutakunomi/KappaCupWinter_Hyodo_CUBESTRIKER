@@ -21,6 +21,11 @@ void BgmPlayer::Start()
 
 void BgmPlayer::Stop()
 {
+	if (name == nullptr)
+	{
+		return;   // まだ Init していない
+	}
+
 	SoundSource* bgm = FindGO<SoundSource>(name);
 	if (bgm != nullptr)
 	{

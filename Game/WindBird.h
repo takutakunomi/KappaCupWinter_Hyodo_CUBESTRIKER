@@ -4,13 +4,13 @@
 // 1面 中ボス ムラサキング(Purple Baron)
 //   HPが3分の1減るごとに、撃つ弾の種類が1つずつ増える
 //   中玉 → 中玉と米玉 → 中玉と米玉と小玉
-class PurpleBaron : public BossBase
+class WindBird : public BossBase
 {
 public:
 	static const int STEP_COUNT = 3;   // 弾が増える段階の数(= 弾の種類の数)
 
-	PurpleBaron();
-	~PurpleBaron() {}
+	WindBird();
+	~WindBird() {}
 
 protected:
 	const char* GetModelPath() override;

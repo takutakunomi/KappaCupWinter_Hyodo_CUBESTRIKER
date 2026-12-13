@@ -28,23 +28,8 @@
     <Filter Include="Score">
       <UniqueIdentifier>{eb3ee4c0-3866-471a-8ebd-9f92dee9b232}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Grainspike">
-      <UniqueIdentifier>{a18e8bdc-dd48-4f5d-8cfa-b655f0d93863}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Orbspike">
-      <UniqueIdentifier>{2cbc16ba-e509-410b-a28f-9a3d0a712372}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Pelletspike">
-      <UniqueIdentifier>{3b6c1208-5ffa-4662-9601-3cd560665df2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Seaofclouds">
       <UniqueIdentifier>{88a42772-84e7-4ec1-81fc-9ceaa56f3236}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="PurpleBaron">
-      <UniqueIdentifier>{b5df6045-f862-4a36-ac9c-300488371d62}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="FauxOni">
-      <UniqueIdentifier>{fa995fd2-df64-4a33-b3d1-bb7c05938d13}</UniqueIdentifier>
     </Filter>
     <Filter Include="Bosshpbar">
       <UniqueIdentifier>{74ddbc66-f72b-4215-b62f-509ad09af4d3}</UniqueIdentifier>
@@ -163,6 +148,21 @@
     <Filter Include="UiGroup\ScreenView">
       <UniqueIdentifier>{824d0d2e-330e-4eda-ba95-1832a4d6058a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Rainbow">
+      <UniqueIdentifier>{2cbc16ba-e509-410b-a28f-9a3d0a712372}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Balloon">
+      <UniqueIdentifier>{a18e8bdc-dd48-4f5d-8cfa-b655f0d93863}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dandelion">
+      <UniqueIdentifier>{3b6c1208-5ffa-4662-9601-3cd560665df2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Cumulus">
+      <UniqueIdentifier>{fa995fd2-df64-4a33-b3d1-bb7c05938d13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="WindBird">
+      <UniqueIdentifier>{b5df6045-f862-4a36-ac9c-300488371d62}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -194,17 +194,17 @@
     <ClCompile Include="Enemy.cpp">
       <Filter>Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Orbspike.cpp">
-      <Filter>Orbspike</Filter>
+    <ClCompile Include="Rainbow.cpp">
+      <Filter>Rainbow</Filter>
     </ClCompile>
     <ClCompile Include="Score.cpp">
       <Filter>Score</Filter>
     </ClCompile>
-    <ClCompile Include="Grainspike.cpp">
-      <Filter>Grainspike</Filter>
+    <ClCompile Include="Balloon.cpp">
+      <Filter>Balloon</Filter>
     </ClCompile>
-    <ClCompile Include="Pelletspike.cpp">
-      <Filter>Pelletspike</Filter>
+    <ClCompile Include="Dandelion.cpp">
+      <Filter>Dandelion</Filter>
     </ClCompile>
     <ClCompile Include="Seaofclouds.cpp">
       <Filter>Seaofclouds</Filter>
@@ -212,11 +212,11 @@
     <ClCompile Include="GameOver.cpp">
       <Filter>GameOverGroup\GameOver</Filter>
     </ClCompile>
-    <ClCompile Include="PurpleBaron.cpp">
-      <Filter>PurpleBaron</Filter>
+    <ClCompile Include="WindBird.cpp">
+      <Filter>WindBird</Filter>
     </ClCompile>
-    <ClCompile Include="FauxOni.cpp">
-      <Filter>FauxOni</Filter>
+    <ClCompile Include="Cumulus.cpp">
+      <Filter>Cumulus</Filter>
     </ClCompile>
     <ClCompile Include="StageClear.cpp">
       <Filter>StageClear</Filter>
@@ -332,17 +332,17 @@
     <ClInclude Include="Enemy.h">
       <Filter>Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Orbspike.h">
-      <Filter>Orbspike</Filter>
+    <ClInclude Include="Rainbow.h">
+      <Filter>Rainbow</Filter>
     </ClInclude>
     <ClInclude Include="Score.h">
       <Filter>Score</Filter>
     </ClInclude>
-    <ClInclude Include="Grainspike.h">
-      <Filter>Grainspike</Filter>
+    <ClInclude Include="Balloon.h">
+      <Filter>Balloon</Filter>
     </ClInclude>
-    <ClInclude Include="Pelletspike.h">
-      <Filter>Pelletspike</Filter>
+    <ClInclude Include="Dandelion.h">
+      <Filter>Dandelion</Filter>
     </ClInclude>
     <ClInclude Include="Seaofclouds.h">
       <Filter>Seaofclouds</Filter>
@@ -350,11 +350,11 @@
     <ClInclude Include="GameOver.h">
       <Filter>GameOverGroup\GameOver</Filter>
     </ClInclude>
-    <ClInclude Include="PurpleBaron.h">
-      <Filter>PurpleBaron</Filter>
+    <ClInclude Include="WindBird.h">
+      <Filter>WindBird</Filter>
     </ClInclude>
-    <ClInclude Include="FauxOni.h">
-      <Filter>FauxOni</Filter>
+    <ClInclude Include="Cumulus.h">
+      <Filter>Cumulus</Filter>
     </ClInclude>
     <ClInclude Include="stage.h">
       <Filter>StageClear</Filter>

@@ -1,17 +1,17 @@
 #pragma once
 #include "Enemy.h"
 
-// 1面B コメトゲ
-class Grainspike : public Enemy
+// 1面C ツブトゲ
+class Dandelion : public Enemy
 {
 public:
-	Grainspike();
-	~Grainspike() {}
+	Dandelion();
+	~Dandelion() {}
 
 protected:
 	const char* GetModelPath() override;
 	EnemyCollider GetCollider() override;
-	void OnUpdate() override;   // 直進しながら、弾を撃つ
+	void OnUpdate() override;   // 蛇行しながら、弾を撃つ
 	void OnDefeated() override;   // 倒されたとき、爆発の演出を出す
 
 private:

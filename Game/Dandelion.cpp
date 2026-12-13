@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "Pelletspike.h"
+#include "Dandelion.h"
 #include "BulletPattern.h"
 #include "DefeatEffect.h"
 
@@ -16,7 +16,7 @@ namespace
 	const float SPREAD_ANGLE = 40.0f;   // ばらける角度(度)
 }
 
-Pelletspike::Pelletspike()
+Dandelion::Dandelion()
 {
 	maxHp = 10;
 	isFacingPlayer = true;   // プレイヤーの方を向く
@@ -24,18 +24,18 @@ Pelletspike::Pelletspike()
 	score = 120;
 }
 
-const char* Pelletspike::GetModelPath()
+const char* Dandelion::GetModelPath()
 {
-	return "Assets/modelData/enemy/seaofclouds/pelletspike/pelletspike.tkm";
+	return "Assets/modelData/enemy/seaofclouds/dandelion/dandelion.tkm";
 }
 
-EnemyCollider Pelletspike::GetCollider()
+EnemyCollider Dandelion::GetCollider()
 {
 	return MakeBoxCollider(SIDE_LENGTH);
 }
 
 // 画面の内側へ蛇行しながら進み、一定時間ごとに、自機の方向へ小玉をばらまく
-void Pelletspike::OnUpdate()
+void Dandelion::OnUpdate()
 {
 	// まっすぐ進む位置(出現位置 + 向き × 速さ × 経過時間)
 	Vector3 direction = CalcInwardDirection();
@@ -49,12 +49,12 @@ void Pelletspike::OnUpdate()
 
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootSpread(CalcMuzzlePosition(), enBullet_PelletSmall, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE, GetId());
+		BulletPattern::ShootSpread(CalcMuzzlePosition(), enBullet_Dandelion, BULLET_SPEED, SPREAD_COUNT, SPREAD_ANGLE, GetId());
 	}
 }
 
 // 倒されたとき、その場所で爆発の演出を出す
-void Pelletspike::OnDefeated()
+void Dandelion::OnDefeated()
 {
 	DefeatEffect::Play(position);
 }

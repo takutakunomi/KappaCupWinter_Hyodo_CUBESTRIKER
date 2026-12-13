@@ -2,11 +2,11 @@
 #include "Seaofclouds.h"
 #include "Game.h"
 #include "Enemy.h"
-#include "Orbspike.h"
-#include "Grainspike.h"
-#include "Pelletspike.h"
-#include "PurpleBaron.h"
-#include "FauxOni.h"
+#include "Rainbow.h"
+#include "Balloon.h"
+#include "Dandelion.h"
+#include "WindBird.h"
+#include "Cumulus.h"
 #include "BossHpBar.h"
 #include "StageClear.h"
 #include "EnemyBullet.h"
@@ -51,78 +51,78 @@ namespace
 	// 書き方: { 時間, 敵の種類, X, Y }
 	const SpawnData BEFORE_MIDBOSS[] =
 	{
-		{ 3.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
-		{ 3.0f, enType_Orbspike,    450.0f,  240.0f },   // 右上 ダマトゲ
+		{ 3.0f, enType_Rainbow,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 3.0f, enType_Rainbow,    450.0f,  240.0f },   // 右上 ダマトゲ
 
-		{ 6.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
-		{ 6.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 6.0f, enType_Balloon,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 6.0f, enType_Balloon,    450.0f,   60.0f },   // 右中 コメトゲ
 
-		{ 9.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 9.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 9.0f, enType_Rainbow,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 9.0f, enType_Rainbow,   -450.0f,  240.0f },   // 左上 ダマトゲ
 
-		{ 12.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
-		{ 12.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+		{ 12.0f, enType_Balloon,   -450.0f,  240.0f },   // 左上 コメトゲ
+		{ 12.0f, enType_Balloon,    450.0f,  240.0f },   // 右上 コメトゲ
 
-		{ 15.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
-		{ 15.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
-		{ 15.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
-		{ 15.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+		{ 15.0f, enType_Rainbow,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 15.0f, enType_Rainbow,    450.0f,   60.0f },   // 右中 ダマトゲ
+		{ 15.0f, enType_Balloon,      0.0f,  240.0f },   // 中央上 コメトゲ
+		{ 15.0f, enType_Balloon,    450.0f,  240.0f },   // 右上 コメトゲ
 
-		{ 18.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
-		{ 18.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+		{ 18.0f, enType_Dandelion,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 18.0f, enType_Dandelion,    450.0f,  240.0f },   // 右上 ツブトゲ
 
-		{ 21.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
-		{ 21.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 21.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 21.0f, enType_Rainbow,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 21.0f, enType_Rainbow,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 21.0f, enType_Balloon,    450.0f,   60.0f },   // 右中 コメトゲ
 
-		{ 24.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
-		{ 24.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+		{ 24.0f, enType_Dandelion,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 24.0f, enType_Dandelion,    450.0f,  240.0f },   // 右上 ツブトゲ
 	};
 
 	// ---- 中ボス撃破後の出現予定(中ボスを倒してからの時間) ----
 	const SpawnData AFTER_MIDBOSS[] =
 	{
-		{ 3.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
-		{ 3.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 3.0f, enType_Orbspike,    450.0f,  240.0f },   // 右上 ダマトゲ
+		{ 3.0f, enType_Rainbow,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 3.0f, enType_Rainbow,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 3.0f, enType_Rainbow,    450.0f,  240.0f },   // 右上 ダマトゲ
 
-		{ 6.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
-		{ 6.0f, enType_Grainspike,      0.0f,  240.0f },   // 中央上 コメトゲ
-		{ 6.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 6.0f, enType_Balloon,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 6.0f, enType_Balloon,      0.0f,  240.0f },   // 中央上 コメトゲ
+		{ 6.0f, enType_Balloon,    450.0f,   60.0f },   // 右中 コメトゲ
 
-		{ 9.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
-		{ 9.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+		{ 9.0f, enType_Dandelion,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 9.0f, enType_Dandelion,    450.0f,  240.0f },   // 右上 ツブトゲ
 
-		{ 12.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
-		{ 12.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
-		{ 12.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
-		{ 12.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+		{ 12.0f, enType_Rainbow,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 12.0f, enType_Rainbow,    450.0f,   60.0f },   // 右中 ダマトゲ
+		{ 12.0f, enType_Balloon,   -450.0f,  240.0f },   // 左上 コメトゲ
+		{ 12.0f, enType_Balloon,    450.0f,  240.0f },   // 右上 コメトゲ
 
-		{ 15.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
-		{ 15.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 15.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+		{ 15.0f, enType_Rainbow,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 15.0f, enType_Rainbow,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 15.0f, enType_Dandelion,    450.0f,  240.0f },   // 右上 ツブトゲ
 
-		{ 18.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
-		{ 18.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
-		{ 18.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
-		{ 18.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+		{ 18.0f, enType_Balloon,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 18.0f, enType_Balloon,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 18.0f, enType_Dandelion,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 18.0f, enType_Dandelion,    450.0f,  240.0f },   // 右上 ツブトゲ
 
-		{ 21.0f, enType_Orbspike,   -450.0f,  240.0f },   // 左上 ダマトゲ
-		{ 21.0f, enType_Orbspike,    450.0f,  240.0f },   // 右上 ダマトゲ
-		{ 21.0f, enType_Grainspike,   -450.0f,   60.0f },   // 左中 コメトゲ
-		{ 21.0f, enType_Grainspike,    450.0f,   60.0f },   // 右中 コメトゲ
-		{ 21.0f, enType_Pelletspike,      0.0f,  240.0f },   // 中央上 ツブトゲ
-		{ 21.0f, enType_Pelletspike,      0.0f,   60.0f },   // 中央 ツブトゲ
+		{ 21.0f, enType_Rainbow,   -450.0f,  240.0f },   // 左上 ダマトゲ
+		{ 21.0f, enType_Rainbow,    450.0f,  240.0f },   // 右上 ダマトゲ
+		{ 21.0f, enType_Balloon,   -450.0f,   60.0f },   // 左中 コメトゲ
+		{ 21.0f, enType_Balloon,    450.0f,   60.0f },   // 右中 コメトゲ
+		{ 21.0f, enType_Dandelion,      0.0f,  240.0f },   // 中央上 ツブトゲ
+		{ 21.0f, enType_Dandelion,      0.0f,   60.0f },   // 中央 ツブトゲ
 
-		{ 24.0f, enType_Pelletspike,   -450.0f,  240.0f },   // 左上 ツブトゲ
-		{ 24.0f, enType_Pelletspike,      0.0f,  240.0f },   // 中央上 ツブトゲ
-		{ 24.0f, enType_Pelletspike,    450.0f,  240.0f },   // 右上 ツブトゲ
+		{ 24.0f, enType_Dandelion,   -450.0f,  240.0f },   // 左上 ツブトゲ
+		{ 24.0f, enType_Dandelion,      0.0f,  240.0f },   // 中央上 ツブトゲ
+		{ 24.0f, enType_Dandelion,    450.0f,  240.0f },   // 右上 ツブトゲ
 
-		{ 27.0f, enType_Orbspike,   -450.0f,   60.0f },   // 左中 ダマトゲ
-		{ 27.0f, enType_Orbspike,      0.0f,  240.0f },   // 中央上 ダマトゲ
-		{ 27.0f, enType_Orbspike,    450.0f,   60.0f },   // 右中 ダマトゲ
-		{ 27.0f, enType_Grainspike,   -450.0f,  240.0f },   // 左上 コメトゲ
-		{ 27.0f, enType_Grainspike,    450.0f,  240.0f },   // 右上 コメトゲ
+		{ 27.0f, enType_Rainbow,   -450.0f,   60.0f },   // 左中 ダマトゲ
+		{ 27.0f, enType_Rainbow,      0.0f,  240.0f },   // 中央上 ダマトゲ
+		{ 27.0f, enType_Rainbow,    450.0f,   60.0f },   // 右中 ダマトゲ
+		{ 27.0f, enType_Balloon,   -450.0f,  240.0f },   // 左上 コメトゲ
+		{ 27.0f, enType_Balloon,    450.0f,  240.0f },   // 右上 コメトゲ
 	};
 
 	// 表の数(配列全体の大きさ ÷ 1件の大きさ)
@@ -267,14 +267,14 @@ void Seaofclouds::Spawn(const SpawnData& data)
 
 	switch (data.type)
 	{
-	case enType_Orbspike:
-		enemy = NewGO<Orbspike>(0, "enemy");
+	case enType_Rainbow:
+		enemy = NewGO<Rainbow>(0, "enemy");
 		break;
-	case enType_Grainspike:
-		enemy = NewGO<Grainspike>(0, "enemy");
+	case enType_Balloon:
+		enemy = NewGO<Balloon>(0, "enemy");
 		break;
-	case enType_Pelletspike:
-		enemy = NewGO<Pelletspike>(0, "enemy");
+	case enType_Dandelion:
+		enemy = NewGO<Dandelion>(0, "enemy");
 		break;
 	}
 
@@ -289,7 +289,7 @@ void Seaofclouds::Spawn(const SpawnData& data)
 // 中ボス「ムラサキング」を出す
 void Seaofclouds::SpawnMidBoss()
 {
-	midBoss = NewGO<PurpleBaron>(0, "enemy");   // 名前を "enemy" にすると、プレイヤーの弾が当たる
+	midBoss = NewGO<WindBird>(0, "enemy");   // 名前を "enemy" にすると、プレイヤーの弾が当たる
 	midBoss->SetPosition(Vector3(MIDBOSS_X, MIDBOSS_Y, ENEMY_Z));
 	CreateHpBar(midBoss);
 	phase = enPhase_MidBoss;
@@ -300,7 +300,7 @@ void Seaofclouds::SpawnMidBoss()
 // ボス「ニセオニ」を出す
 void Seaofclouds::SpawnBoss()
 {
-	boss = NewGO<FauxOni>(0, "enemy");   // 名前を "enemy" にすると、プレイヤーの弾が当たる
+	boss = NewGO<Cumulus>(0, "enemy");   // 名前を "enemy" にすると、プレイヤーの弾が当たる
 	boss->SetPosition(Vector3(BOSS_X, BOSS_Y, ENEMY_Z));
 	CreateHpBar(boss);
 	phase = enPhase_Boss;

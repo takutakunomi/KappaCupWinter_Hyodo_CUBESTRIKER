@@ -12,22 +12,23 @@ namespace
 		const char* path;   // 絵のパス
 		float spriteSize;   // 絵の大きさ(ピクセル)
 		float hitRadius;    // 当たり判定の半径
-		bool rotatesToMove; // 進む向きに合わせて絵を回すか(縦長の米弾だけ true)
+		bool rotatesToMove; // 進む向きに合わせて絵を回すか(先がとがった羽・しずくだけ true)
 	};
 
 	// enum EnBulletType と同じ順番で書く
 	const BulletInfo BULLET_INFO[enBullet_Count] =
 	{
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/orbspike/orb_medium.DDS",       64.0f, 20.0f, false },   // 中玉・赤
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/grainspike/grain_rice.DDS",     48.0f, 14.0f, true },   // 米弾・オレンジ
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/pelletspike/pellet_small.DDS",  32.0f, 10.0f, false },   // 小玉・紫
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/purplebaron/purple_medium.DDS", 64.0f, 20.0f, false },   // 中玉・紫
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/purplebaron/purple_rice.DDS",   48.0f, 14.0f, true },   // 米弾・紫
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/purplebaron/purple_small.DDS",  32.0f, 10.0f, false },   // 小玉・紫
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/fauxoni/fake_large.DDS",        96.0f, 30.0f, false },   // 大玉
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/fauxoni/fake_medium.DDS",       64.0f, 20.0f, false },   // 中玉
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/fauxoni/fake_rice.DDS",         48.0f, 14.0f, true },   // 米弾
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/fauxoni/fake_small.DDS",        32.0f, 10.0f, false },   // 小玉
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/rainbow/rainbow.DDS", 48.0f, 20.0f, false },   // 虹の玉
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/balloon/balloon.DDS", 40.0f, 14.0f, false },   // 風船
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/dandelion/dandelion.DDS", 32.0f, 10.0f, false },   // タンポポの綿毛
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_chick.DDS", 64.0f, 20.0f, false },   // ひよこ
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_feather.DDS", 44.0f, 14.0f, true },   // 羽
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_wind.DDS", 32.0f, 10.0f, false },   // 渦巻きの風
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_cheek.DDS", 64.0f, 20.0f, false },   // ほっぺの玉
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_bolt.DDS", 40.0f, 12.0f, false },   // いなずま
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_drop.DDS", 48.0f, 10.0f, true },   // しずく
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_cloud.DDS", 72.0f, 30.0f, false },   // 雲
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_storm.DDS", 56.0f, 18.0f, false },   // あらしの雲
 	};
 
 	const float LIFE_TIME = 8.0f;          // 弾が消えるまでの時間(秒)
@@ -302,7 +303,7 @@ void EnemyBullet::UpdateSprite()
 	spriteRender.SetPosition(Vector3(point.x, point.y, 0.0f));
 	spriteRender.SetScale(Vector3(scale, scale, 1.0f));
 
-	// 米弾は、画面上で進む向きに先端を向ける
+	// 羽・しずくは、画面上で進む向きに先端を向ける
 	if (BULLET_INFO[type].rotatesToMove)
 	{
 		Quaternion rotation;

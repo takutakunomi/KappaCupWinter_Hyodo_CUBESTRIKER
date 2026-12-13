@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "Orbspike.h"
+#include "Rainbow.h"
 #include "BulletPattern.h"
 #include "DefeatEffect.h"
 
@@ -10,7 +10,7 @@ namespace
 	const float BULLET_SPEED = 500.0f;  // 弾の速さ
 }
 
-Orbspike::Orbspike()
+Rainbow::Rainbow()
 {
 	maxHp = 10;
 	isFacingPlayer = true;   // プレイヤーの方を向く
@@ -18,27 +18,27 @@ Orbspike::Orbspike()
 	score = 100;
 }
 
-const char* Orbspike::GetModelPath()
+const char* Rainbow::GetModelPath()
 {
-	return "Assets/modelData/enemy/seaofclouds/orbspike/orbspike.tkm";
+	return "Assets/modelData/enemy/seaofclouds/rainbow/rainbow.tkm";
 }
 
-EnemyCollider Orbspike::GetCollider()
+EnemyCollider Rainbow::GetCollider()
 {
 	return MakeBoxCollider(SIDE_LENGTH);
 }
 
 // 一定時間ごとに、自機に向けて中玉を1発撃つ
-void Orbspike::OnUpdate()
+void Rainbow::OnUpdate()
 {
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{
-		BulletPattern::ShootAimed(CalcMuzzlePosition(), enBullet_OrbMedium, BULLET_SPEED, GetId());
+		BulletPattern::ShootAimed(CalcMuzzlePosition(), enBullet_Rainbow, BULLET_SPEED, GetId());
 	}
 }
 
 // 倒されたとき、その場所で爆発の演出を出す
-void Orbspike::OnDefeated()
+void Rainbow::OnDefeated()
 {
 	DefeatEffect::Play(position);
 }

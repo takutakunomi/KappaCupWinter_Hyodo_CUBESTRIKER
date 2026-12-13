@@ -7,9 +7,9 @@ class Enemy;
 // 敵の種類
 enum EnEnemyType
 {
-	enType_Orbspike,      // ダマトゲ
-	enType_Grainspike,    // コメトゲ
-	enType_Pelletspike,   // ツブトゲ
+	enType_Rainbow,      // ダマトゲ
+	enType_Balloon,    // コメトゲ
+	enType_Dandelion,   // ツブトゲ
 };
 
 // 出現の予定1件ぶん

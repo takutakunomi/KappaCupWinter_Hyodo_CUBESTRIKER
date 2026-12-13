@@ -22,17 +22,18 @@ struct ShotSetting
 };
 
 // 中ボス・ボスの親クラス(単体では作れない)
-//   できること:HPが減るごとに、撃つ弾の種類を1つずつ増やす(HPをN等分して、N段階にする)
+//   できること:HPが減るごとに、撃つ弾の種類を1つずつ増やす(HPが決めた数だけ減るごとに、次の段階へ進む)
 //   子クラスは、モデル・大きさ・HP・得点と、弾の設定の表を決めるだけでよい
 class BossBase : public Enemy
 {
 public:
-	static const int MAX_STEP_COUNT = 4;   // 段階の数の、最大
+	static const int MAX_STEP_COUNT = 5;   // 段階の数の、最大
 
 protected:
 	// ---- 子クラスが必ず書くもの ----
 	virtual const ShotSetting* GetShotSettings() = 0;   // 弾の設定の表(段階ごとに1行)
 	virtual int GetStepCount() const = 0;                      // 段階の数(表の行数。MAX_STEP_COUNT 以下)
+	virtual int GetHpPerStep() const;                          // HPがいくつ減るごとに、次の段階へ進むか(書かなければ、最大HPを段階の数で等分する)
 
 	void OnUpdate() override;   // HPに合わせて、いまの段階の弾を撃つ
 

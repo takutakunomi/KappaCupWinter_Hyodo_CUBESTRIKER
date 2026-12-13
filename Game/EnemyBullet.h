@@ -5,16 +5,17 @@
 // 弾を増やすときは、ここと表に1行ずつ足す
 enum EnBulletType
 {
-	enBullet_OrbMedium,   // 中玉・赤         ダマトゲ
-	enBullet_GrainRice,   // 米弾・オレンジ   コメトゲ
-	enBullet_PelletSmall, // 小玉・紫       ツブトゲ
-	enBullet_PurpleMedium, // 中玉・紫         ムラサキング
-	enBullet_PurpleRice,   // 米弾・紫         ムラサキング
-	enBullet_PurpleSmall,  // 小玉・紫         ムラサキング
-	enBullet_FakeLarge,    // 大玉             ニセオニ
-	enBullet_FakeMedium,   // 中玉             ニセオニ
-	enBullet_FakeRice,     // 米弾             ニセオニ
-	enBullet_FakeSmall,    // 小玉             ニセオニ
+	enBullet_Rainbow,     // 虹の玉           ダマトゲ(中玉)
+	enBullet_Balloon,     // 風船             コメトゲ(縦長)
+	enBullet_Dandelion,   // タンポポの綿毛   ツブトゲ(小玉)
+	enBullet_Chick,       // ひよこ           カゼトリ(中玉)
+	enBullet_Feather,     // 羽               カゼトリ(縦長)
+	enBullet_Wind,        // 渦巻きの風       カゼトリ(小玉)
+	enBullet_Cheek,       // ほっぺの玉       クモ(中玉)
+	enBullet_Bolt,        // いなずま         クモ(縦長)
+	enBullet_Drop,        // しずく           クモ(小玉)
+	enBullet_Cloud,       // 雲               クモ(大玉)
+	enBullet_Storm,       // あらしの雲       クモ(中玉)
 	enBullet_Count,       // 種類の数(表の大きさ)
 };
 
@@ -48,7 +49,7 @@ private:
 
 private:
 	SpriteRender spriteRender;
-	EnBulletType type = enBullet_OrbMedium;   // 弾の種類
+	EnBulletType type = enBullet_Rainbow;   // 弾の種類
 	Vector3 position = Vector3::Zero;         // 3D 空間での位置
 	Vector3 velocity = Vector3::Zero;         // 1秒あたりの移動量
 	float lifeTimer = 0.0f;                   // 発射してからの時間(秒)

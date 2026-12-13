@@ -13,13 +13,18 @@ void BossBase::OnUpdate()
 	}
 }
 
+// 段階が進むHPの量(子クラスが決めなければ、最大HPを段階の数で等分した量)
+int BossBase::GetHpPerStep() const
+{
+	return GetMaxHp() / GetStepCount();
+}
+
 // 減ったHPから、いまが何段階目かを求める(0 〜 段階の数-1)
 int BossBase::CalcStepIndex() const
 {
-	int stepCount = GetStepCount();
 	int lostHp = GetMaxHp() - GetHp();
-	int index = lostHp * stepCount / GetMaxHp();
-	return min(index, stepCount - 1);
+	int index = lostHp / GetHpPerStep();
+	return min(index, GetStepCount() - 1);
 }
 
 // 設定の撃ち方で、1回撃つ

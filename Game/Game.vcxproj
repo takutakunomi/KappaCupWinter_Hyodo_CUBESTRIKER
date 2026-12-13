@@ -253,6 +253,7 @@
     <ClCompile Include="Dandelion.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerShot.cpp" />
+    <ClCompile Include="TitlePlayer.cpp" />
     <ClCompile Include="WindBird.cpp" />
     <ClCompile Include="RankMedal.cpp" />
     <ClCompile Include="Result.cpp" />
@@ -306,6 +307,7 @@
     <ClInclude Include="Dandelion.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerShot.h" />
+    <ClInclude Include="TitlePlayer.h" />
     <ClInclude Include="WindBird.h" />
     <ClInclude Include="RankMedal.h" />
     <ClInclude Include="Result.h" />

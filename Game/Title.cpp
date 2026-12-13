@@ -25,6 +25,7 @@ bool Title::Start()
 	titleRender.Init(BACK_PATH, 1920.0f, 1080.0f);
 	titleRender.Update();
 
+	player.Init();
 	logo.Init();
 	menu.Init();
 	howToPlay.Init();
@@ -39,6 +40,8 @@ bool Title::Start()
 
 void Title::Update()
 {
+	player.Update();
+
 	// ロゴが着いたら、ゲームで使う敵の弾を、少しずつ作っておく(ゲーム中に撃つとき、カクつかないように)
 	if (logo.IsSlideFinished())
 	{
@@ -201,6 +204,7 @@ void Title::StartGame()
 void Title::Render(RenderContext& rc)
 {
 	titleRender.Draw(rc);
+	player.Draw(rc);
 
 	if (state == enState_Logo || state == enState_LogoOut || state == enState_LogoIn)
 	{

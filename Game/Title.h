@@ -4,6 +4,7 @@
 #include "HowToPlay.h"
 #include "BlackScreen.h"
 #include "BgmPlayer.h"
+#include "TitlePlayer.h"
 
 // タイトル画面(画面の流れと、BGMを受け持つ。見た目の動きは、部品のクラスに任せる)
 //   1. ロゴが左から出てきて、光る
@@ -14,7 +15,7 @@
 //   6. 「操作説明」を決めると、操作説明の画面がふわっと出る。Bボタン(またはAボタン)で閉じて、3 へ戻る
 //   7. 「ゲームスタート」を決めると、画面を暗くして、暗いままゲームの準備をする(準備の間、画面が止まるため)
 //
-//   部品:TitleName(ロゴ)  TitleMenu(ボタン)  HowToPlay(操作説明)  BlackScreen(暗転)  BgmPlayer(BGM)
+//   部品:TitleName(ロゴ)  TitleMenu(ボタン)  HowToPlay(操作説明)  BlackScreen(暗転)  BgmPlayer(BGM)  TitlePlayer(回る自機)
 class Title : public IGameObject
 {
 public:
@@ -60,6 +61,7 @@ private:
 	HowToPlay howToPlay;    // 操作説明の画面
 	BlackScreen fade;            // 暗転
 	BgmPlayer bgm;               // BGM
+	TitlePlayer player;          // くるくる回る自機
 
 	EnState state = enState_Logo;
 };

@@ -302,6 +302,7 @@
     <ClCompile Include="MenuInput.cpp">
       <Filter>UiGroup\MenuInput</Filter>
     </ClCompile>
+    <ClCompile Include="TitlePlayer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -449,5 +450,6 @@
     <ClInclude Include="MenuInput.h">
       <Filter>UiGroup\MenuInput</Filter>
     </ClInclude>
+    <ClInclude Include="TitlePlayer.h" />
   </ItemGroup>
 </Project>

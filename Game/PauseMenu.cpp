@@ -28,7 +28,6 @@ namespace
 	const float ITEM_Y[PauseMenu::ITEM_COUNT] = { -10.0f, -140.0f };   // 項目の縦の位置(再開、タイトルへ)
 
 	const int ITEM_RESUME = 0;
-	const float STICK_THRESHOLD = 0.5f;   // スティックを、この長さ以上倒したら「動かした」とする
 }
 
 // 一時停止を開いたとき:絵の読み込みは重いので、ゲーム開始のときではなく、初めて開くときに行う(止まっているので、気にならない)
@@ -41,7 +40,7 @@ void PauseMenu::Open()
 	}
 
 	selected = ITEM_RESUME;
-	wasStickTilted = false;
+	input.Reset();
 }
 
 // 絵を読み込んで、位置を決める(動かないので、位置は1回だけ)
@@ -75,7 +74,7 @@ EnPauseResult PauseMenu::Update()
 		return enPause_Resume;
 	}
 
-	int move = ReadMove();
+	int move = input.ReadMove(false);
 	if (move != 0)
 	{
 		selected = (selected + move + ITEM_COUNT) % ITEM_COUNT;
@@ -88,32 +87,6 @@ EnPauseResult PauseMenu::Update()
 	}
 
 	return enPause_None;
-}
-
-// 十字キー、または左スティックで、選ぶ項目を動かす向きを読む(Title と同じ操作)
-int PauseMenu::ReadMove()
-{
-	if (g_pad[0]->IsTrigger(enButtonUp))
-	{
-		return -1;
-	}
-	if (g_pad[0]->IsTrigger(enButtonDown))
-	{
-		return 1;
-	}
-
-	// スティックは、倒した瞬間だけ「動かした」とする(倒しっぱなしで走り続けないように)
-	float stickY = g_pad[0]->GetLStickYF();
-	bool isTilted = fabsf(stickY) > STICK_THRESHOLD;
-	int move = 0;
-	if (isTilted && !wasStickTilted)
-	{
-		move = (stickY > 0.0f) ? -1 : 1;   // 上に倒すと、上の項目
-	}
-
-	wasStickTilted = isTilted;
-
-	return move;
 }
 
 // 一時停止の画面を、ゲームの画面の上に重ねて描く

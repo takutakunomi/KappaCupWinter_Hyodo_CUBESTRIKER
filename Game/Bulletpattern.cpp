@@ -31,7 +31,7 @@ namespace
 	// 弾を1発撃つ(ownerId は、撃った敵の番号)
 	void Fire(const Vector3& from, const Vector3& direction, EnBulletType type, float speed, int ownerId)
 	{
-		EnemyBullet* bullet = EnemyBullet::Acquire(type);   // 使い終わった弾を使い回す
+		EnemyBullet* bullet = BulletPool::Acquire(type);   // 使い終わった弾を使い回す
 		bullet->Fire(from, direction, speed, ownerId);
 	}
 }

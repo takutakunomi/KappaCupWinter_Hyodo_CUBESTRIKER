@@ -2,6 +2,7 @@
 #include "PlayerShot.h"
 #include "Enemy.h"
 #include "NumberHelper.h"
+#include "ScreenView.h"
 
 namespace
 {
@@ -223,27 +224,19 @@ bool PlayerShot::MoveBullet(Bullet& bullet, const std::vector<Enemy*>& enemies)
 // 弾の3D空間での位置を、画面上の位置に変換して画像に反映する
 void PlayerShot::UpdateBulletSprite(Bullet& bullet)
 {
-	Vector4 clipPos(bullet.position.x, bullet.position.y, bullet.position.z, 1.0f);
-	g_camera3D->GetViewProjectionMatrix().Apply(clipPos);
+	ScreenView::Point point;
 
 	// カメラの後ろにある弾は表示しない
-	if (clipPos.w <= 0.0f)
+	bullet.isVisible = ScreenView::WorldToScreen(bullet.position, point);
+	if (!bullet.isVisible)
 	{
-		bullet.isVisible = false;
 		return;
 	}
-	bullet.isVisible = true;
 
-	// 画面上の位置(画面の中心が原点)
-	float halfWidth = g_graphicsEngine->GetFrameBufferWidth() * 0.5f;
-	float halfHeight = g_graphicsEngine->GetFrameBufferHeight() * 0.5f;
-	float screenX = (clipPos.x / clipPos.w) * halfWidth;
-	float screenY = (clipPos.y / clipPos.w) * halfHeight;
+	// カメラから遠いほど小さく表示する
+	float scale = NumberHelper::Limit(BULLET_SCALE_BASE / point.distance, BULLET_SCALE_MIN, BULLET_SCALE_MAX);
 
-	// カメラから遠いほど小さく表示する(clipPos.w がカメラからの距離)
-	float scale = NumberHelper::Limit(BULLET_SCALE_BASE / clipPos.w, BULLET_SCALE_MIN, BULLET_SCALE_MAX);
-
-	bullet.render.SetPosition(Vector3(screenX, screenY, 0.0f));
+	bullet.render.SetPosition(Vector3(point.x, point.y, 0.0f));
 	bullet.render.SetScale(Vector3(scale, scale, 1.0f));
 	bullet.render.Update();
 }

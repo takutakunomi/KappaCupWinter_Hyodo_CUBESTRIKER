@@ -142,6 +142,9 @@
     <Filter Include="UiGroup\NumberHelper">
       <UniqueIdentifier>{853f6f21-02f8-49a1-9e84-a99938256d52}</UniqueIdentifier>
     </Filter>
+    <Filter Include="PlayerShot">
+      <UniqueIdentifier>{d2cb86ea-a16c-4246-8613-637ac4c56da4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -263,9 +266,14 @@
     <ClCompile Include="StageStart.cpp">
       <Filter>Seaofclouds</Filter>
     </ClCompile>
+    <ClCompile Include="BossBase.cpp" />
+    <ClCompile Include="BulletPool.cpp" />
     <ClCompile Include="PlayerShot.cpp">
-      <Filter>Player</Filter>
+      <Filter>PlayerShot</Filter>
     </ClCompile>
+    <ClCompile Include="EnemyCollider.cpp" />
+    <ClCompile Include="ScreenView.cpp" />
+    <ClCompile Include="MenuInput.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -392,11 +400,16 @@
     <ClInclude Include="StageStart.h">
       <Filter>Seaofclouds</Filter>
     </ClInclude>
-    <ClInclude Include="PlayerShot.h">
-      <Filter>Player</Filter>
-    </ClInclude>
     <ClInclude Include="NumberHelper.h">
       <Filter>UiGroup\NumberHelper</Filter>
     </ClInclude>
+    <ClInclude Include="BossBase.h" />
+    <ClInclude Include="BulletPool.h" />
+    <ClInclude Include="PlayerShot.h">
+      <Filter>PlayerShot</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyCollider.h" />
+    <ClInclude Include="ScreenView.h" />
+    <ClInclude Include="MenuInput.h" />
   </ItemGroup>
 </Project>

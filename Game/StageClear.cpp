@@ -23,7 +23,7 @@ namespace
 
 bool StageClear::Start()
 {
-	Game::PlaySe(enSe_StageClear);
+	SePlayer::Play(enSe_StageClear);
 
 	textRender.Init(TEXT_PATH, TEXT_WIDTH, TEXT_HEIGHT);
 	textRender.SetPosition(Vector3(0.0f, TEXT_Y, 0.0f));

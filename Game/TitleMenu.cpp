@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "TitleMenu.h"
-#include "Game.h"
+#include "SePlayer.h"
 #include "UiMove.h"
 
 namespace
@@ -24,7 +24,6 @@ namespace
 	const float MENU_DELAY = 0.2f;          // 次のボタンが流れ始めるまでの遅れ(秒)
 	const float MENU_TOTAL_TIME = MENU_SLIDE_TIME + MENU_DELAY * (TitleMenu::MENU_COUNT - 1);   // 全部のボタンが着くまでの時間(秒)
 
-	const float STICK_THRESHOLD = 0.5f;     // スティックを、これ以上倒したら「動かした」とする
 	const float GLOW_CHANGE_SPEED = 6.0f;   // ボタンの光が、点いたり消えたりする速さ(1秒あたりの濃さの変化量)
 }
 
@@ -72,11 +71,11 @@ bool TitleMenu::UpdateSlideOut()
 // 選ぶボタンを動かす。端で止まって、動かなかったときは、音を鳴らさない
 void TitleMenu::UpdateSelect()
 {
-	int move = ReadMove();   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
+	int move = input.ReadMove(false);   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
 	int nextSelected = max(0, min(selected + move, MENU_COUNT - 1));
 	if (nextSelected != selected)
 	{
-		Game::PlaySe(enSe_MenuMove);
+		SePlayer::Play(enSe_MenuMove);
 	}
 	selected = nextSelected;
 }
@@ -133,30 +132,4 @@ void TitleMenu::SetSlidePosition()
 		float t = UiMove::Limit01((menuTimer - MENU_DELAY * i) / MENU_SLIDE_TIME);
 		SetButtonPosition(i, MENU_START_X * (1.0f - UiMove::SlowStop(t)));
 	}
-}
-
-// 十字キー、または左スティックで、選ぶボタンを動かす向きを読む
-int TitleMenu::ReadMove()
-{
-	if (g_pad[0]->IsTrigger(enButtonUp))
-	{
-		return -1;
-	}
-	if (g_pad[0]->IsTrigger(enButtonDown))
-	{
-		return 1;
-	}
-
-	// スティックは、倒した瞬間だけ「動かした」とする(倒しっぱなしで走り続けないように)
-	float stickY = g_pad[0]->GetLStickYF();
-	bool isTilted = fabsf(stickY) > STICK_THRESHOLD;
-	int move = 0;
-	if (isTilted && !wasStickTilted)
-	{
-		move = (stickY > 0.0f) ? -1 : 1;   // 上に倒すと、上のボタン
-	}
-
-	wasStickTilted = isTilted;
-
-	return move;
 }

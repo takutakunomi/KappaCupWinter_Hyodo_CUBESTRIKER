@@ -2,6 +2,7 @@
 #include "EnemyBullet.h"
 #include "Game.h"
 #include "Player.h"
+#include "ScreenView.h"
 
 namespace
 {
@@ -66,18 +67,15 @@ namespace
 	// 3D の位置を画面の位置に直す。カメラの後ろにあるときは false
 	bool WorldToScreen(const Vector3& world, ScreenPoint& result)
 	{
-		Matrix viewProj = g_camera3D->GetViewProjectionMatrix();
-		Vector4 clip(world.x, world.y, world.z, 1.0f);
-		viewProj.Apply(clip);
-
-		if (clip.w <= 0.0f)
+		ScreenView::Point point;
+		if (!ScreenView::WorldToScreen(world, point))
 		{
 			return false;
 		}
 
-		result.x = clip.x / clip.w * g_graphicsEngine->GetFrameBufferWidth() * 0.5f;
-		result.y = clip.y / clip.w * g_graphicsEngine->GetFrameBufferHeight() * 0.5f;
-		result.scale = SCALE_DISTANCE / clip.w;
+		result.x = point.x;
+		result.y = point.y;
+		result.scale = SCALE_DISTANCE / point.distance;
 		return true;
 	}
 

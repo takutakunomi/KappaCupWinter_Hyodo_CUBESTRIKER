@@ -36,7 +36,7 @@ bool HowToPlay::Update()
 		if (alpha >= 1.0f &&
 			(g_pad[0]->IsTrigger(enButtonA) || g_pad[0]->IsTrigger(enButtonB)))
 		{
-			Game::PlaySe(enSe_MenuMove);
+			SePlayer::Play(enSe_MenuMove);
 			isClosing = true;
 		}
 	}

@@ -227,13 +227,16 @@
     <ClCompile Include="BgmPlayer.cpp" />
     <ClCompile Include="BlackScreen.cpp" />
     <ClCompile Include="BlinkButton.cpp" />
+    <ClCompile Include="BossBase.cpp" />
     <ClCompile Include="Bosshpbar.cpp" />
     <ClCompile Include="Bulletpattern.cpp" />
+    <ClCompile Include="BulletPool.cpp" />
     <ClCompile Include="ButtonMenu.cpp" />
     <ClCompile Include="ClearText.cpp" />
     <ClCompile Include="DefeatEffect.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyBullet.cpp" />
+    <ClCompile Include="EnemyCollider.cpp" />
     <ClCompile Include="FauxOni.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameCamera.cpp" />
@@ -243,6 +246,7 @@
     <ClCompile Include="Grainspike.cpp" />
     <ClCompile Include="HowToPlay.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MenuInput.cpp" />
     <ClCompile Include="Orbspike.cpp" />
     <ClCompile Include="OverText.cpp" />
     <ClCompile Include="PauseMenu.cpp" />
@@ -255,6 +259,7 @@
     <ClCompile Include="ResultBoard.cpp" />
     <ClCompile Include="ResultText.cpp" />
     <ClCompile Include="Score.cpp" />
+    <ClCompile Include="ScreenView.cpp" />
     <ClCompile Include="Seaofclouds.cpp" />
     <ClCompile Include="SePlayer.cpp" />
     <ClCompile Include="StageClear.cpp" />
@@ -275,13 +280,16 @@
     <ClInclude Include="BgmPlayer.h" />
     <ClInclude Include="BlackScreen.h" />
     <ClInclude Include="BlinkButton.h" />
+    <ClInclude Include="BossBase.h" />
     <ClInclude Include="Bosshpbar.h" />
     <ClInclude Include="Bulletpattern.h" />
+    <ClInclude Include="BulletPool.h" />
     <ClInclude Include="ButtonMenu.h" />
     <ClInclude Include="ClearText.h" />
     <ClInclude Include="DefeatEffect.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyBullet.h" />
+    <ClInclude Include="EnemyCollider.h" />
     <ClInclude Include="FauxOni.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameCamera.h" />
@@ -290,6 +298,7 @@
     <ClInclude Include="GameUI.h" />
     <ClInclude Include="Grainspike.h" />
     <ClInclude Include="HowToPlay.h" />
+    <ClInclude Include="MenuInput.h" />
     <ClInclude Include="NumberHelper.h" />
     <ClInclude Include="Orbspike.h" />
     <ClInclude Include="OverText.h" />
@@ -303,6 +312,7 @@
     <ClInclude Include="ResultBoard.h" />
     <ClInclude Include="ResultText.h" />
     <ClInclude Include="Score.h" />
+    <ClInclude Include="ScreenView.h" />
     <ClInclude Include="Seaofclouds.h" />
     <ClInclude Include="SePlayer.h" />
     <ClInclude Include="stage.h" />

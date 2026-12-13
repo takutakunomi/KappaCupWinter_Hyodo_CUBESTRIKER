@@ -35,8 +35,9 @@ bool GameClear::Start()
 	nextButton.Init(NEXT_PATH, NEXT_GLOW_PATH, NEXT_WIDTH, NEXT_HEIGHT, Vector3(0.0f, NEXT_Y, 0.0f),
 		NEXT_START, NEXT_FADE_TIME, BLINK_PERIOD);
 
-	StartBgm();
-	Game::PlaySe(enSe_GameClearLogo);   // 文字が「パッ」と出る瞬間
+	bgm.Init(BGM_NUMBER, BGM_PATH, BGM_NAME, BGM_VOLUME);
+	bgm.Start();
+	SePlayer::Play(enSe_GameClearLogo);   // 文字が「パッ」と出る瞬間
 	return true;
 }
 
@@ -49,33 +50,14 @@ void GameClear::Update()
 	// ボタンが出きるまでは、受け付けない(撃っていたAボタンで飛ばさないため)
 	if (nextButton.IsReady() && g_pad[0]->IsTrigger(enButtonA))
 	{
-		Game::PlaySe(enSe_MenuDecide);
+		SePlayer::Play(enSe_MenuDecide);
 		GoToResult();
-	}
-}
-
-void GameClear::StartBgm()
-{
-	g_soundEngine->ResistWaveFileBank(BGM_NUMBER, BGM_PATH);   // 同じ番号は2回目から何もしないので、やり直しても大丈夫
-
-	SoundSource* bgm = NewGO<SoundSource>(0, BGM_NAME);
-	bgm->Init(BGM_NUMBER);
-	bgm->SetVolume(BGM_VOLUME);
-	bgm->Play(true);
-}
-
-void GameClear::StopBgm()
-{
-	SoundSource* bgm = FindGO<SoundSource>(BGM_NAME);
-	if (bgm != nullptr)
-	{
-		DeleteGO(bgm);
 	}
 }
 
 void GameClear::GoToResult()
 {
-	StopBgm();
+	bgm.Stop();
 	Result::Capture();   // スコアとタイムを、リザルトへ渡す
 
 	Game* game = FindGO<Game>("game");

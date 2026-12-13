@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "DefeatEffect.h"
 #include "Game.h"
+#include "ScreenView.h"
 
 namespace
 {
@@ -23,30 +24,12 @@ namespace
 	const float SCALE_DISTANCE = 1000.0f;   // この距離のとき、絵が等倍(敵の弾と同じ)
 	const float MIN_SCALE = 0.3f;           // 遠くても、この大きさは残す
 	const float MAX_SCALE = 2.0f;           // 近づいても、この大きさまでにする
-
-	// 3D の位置を画面の位置に直す(画面の中央が原点)。カメラの後ろにあるときは false
-	bool WorldToScreen(const Vector3& world, float& screenX, float& screenY, float& scale)
-	{
-		Matrix viewProj = g_camera3D->GetViewProjectionMatrix();
-		Vector4 clip(world.x, world.y, world.z, 1.0f);
-		viewProj.Apply(clip);
-
-		if (clip.w <= 0.0f)
-		{
-			return false;
-		}
-
-		screenX = clip.x / clip.w * g_graphicsEngine->GetFrameBufferWidth() * 0.5f;
-		screenY = clip.y / clip.w * g_graphicsEngine->GetFrameBufferHeight() * 0.5f;
-		scale = SCALE_DISTANCE / clip.w;
-		return true;
-	}
 }
 
 void DefeatEffect::Play(const Vector3& position, EnDefeatEffect effectType)
 {
 	// 爆発と一緒に音を鳴らす(雑魚は短い音、中ボスは大きな音)
-	Game::PlaySe(effectType == enEffect_Zako ? enSe_EnemyDefeat : enSe_BossDefeat);
+	SePlayer::Play(effectType == enEffect_Zako ? enSe_EnemyDefeat : enSe_BossDefeat);
 
 	DefeatEffect* effect = NewGO<DefeatEffect>(0, "defeateffect");
 	effect->SetPosition(position);
@@ -100,19 +83,18 @@ void DefeatEffect::ReadyFrame(int index)
 
 void DefeatEffect::UpdateSprite()
 {
-	float screenX = 0.0f;
-	float screenY = 0.0f;
-	float scale = 1.0f;
-	isVisible = WorldToScreen(position, screenX, screenY, scale);
+	ScreenView::Point point;
+	isVisible = ScreenView::WorldToScreen(position, point);
 	if (!isVisible)
 	{
 		return;
 	}
 
+	float scale = SCALE_DISTANCE / point.distance;
 	scale = max(MIN_SCALE, min(MAX_SCALE, scale));
 
 	SpriteRender& render = frameRender[currentFrame];
-	render.SetPosition(Vector3(screenX, screenY, 0.0f));
+	render.SetPosition(Vector3(point.x, point.y, 0.0f));
 	render.SetScale(Vector3(scale, scale, 1.0f));
 	render.Update();
 }

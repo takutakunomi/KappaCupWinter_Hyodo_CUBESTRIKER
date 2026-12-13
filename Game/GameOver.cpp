@@ -79,7 +79,7 @@ void GameOver::Update()
 	float dropTime = overText.GetStartTime();
 	if (previousTimer < dropTime && waitTimer >= dropTime)
 	{
-		Game::PlaySe(enSe_GameOverDrop);
+		SePlayer::Play(enSe_GameOverDrop);
 	}
 
 	switch (state)

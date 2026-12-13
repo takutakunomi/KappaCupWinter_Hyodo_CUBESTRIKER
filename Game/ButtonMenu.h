@@ -1,4 +1,5 @@
 #pragma once
+#include "MenuInput.h"
 
 // ボタンの並べ方と動きの設定(ButtonMenu::Init に渡す)
 struct ButtonMenuSetting
@@ -34,7 +35,6 @@ public:
 
 private:
 	void UpdateGlow(float time);   // 選んでいるボタンだけ、光らせる(ほかは消す)
-	int ReadMove();                // 前のボタンへ:-1  次のボタンへ:+1  動かない:0
 
 private:
 	SpriteRender buttonRender[MAX_COUNT];   // ボタン(光なし)
@@ -48,5 +48,5 @@ private:
 	bool isSideBySide = false;     // 横に並んでいるか
 	float menuAlpha = 0.0f;        // ボタン全体の濃さ(0.0〜1.0)
 	int selected = 0;              // 選んでいるボタンの番号
-	bool wasStickTilted = false;   // 前のフレームで、スティックを倒していたか
+	MenuInput input;               // 選ぶ動きの読み取り
 };

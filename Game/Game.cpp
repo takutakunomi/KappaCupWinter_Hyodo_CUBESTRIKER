@@ -54,7 +54,7 @@ bool Game::Start()
 
 void Game::Update()
 {
-	EnemyBullet::PreloadStep();   // 敵の弾を、ゲームの始めに少しずつ作っておく(撃つときの、カクつきを防ぐ)
+	BulletPool::PreloadStep();   // 敵の弾を、ゲームの始めに少しずつ作っておく(撃つときの、カクつきを防ぐ)
 
 	UpdateFadeIn();
 	UpdatePause();
@@ -151,7 +151,7 @@ void Game::ClearStage()
 		DeleteGO(enemy);
 	}
 
-	EnemyBullet::DeactivateAll();   // 弾は使い回すので、消さずに、使い終わりにする
+	BulletPool::DeactivateAll();   // 弾は使い回すので、消さずに、使い終わりにする
 
 	for (DefeatEffect* effect : FindGOs<DefeatEffect>("defeateffect"))
 	{

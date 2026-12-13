@@ -1,4 +1,5 @@
 #pragma once
+#include "MenuInput.h"
 
 // 一時停止メニューの結果
 enum EnPauseResult
@@ -23,7 +24,6 @@ public:
 
 private:
 	void Init();       // 絵を読み込んで、位置を決める
-	int ReadMove();    // 上に1つ:-1  下に1つ:+1  動かない:0
 
 private:
 	SpriteRender backRender;                            // 背景(枠)
@@ -33,5 +33,5 @@ private:
 
 	bool isLoaded = false;         // 絵を読み込んだか(初めて開くときに読み込む)
 	int selected = 0;              // 選んでいる項目
-	bool wasStickTilted = false;   // 前のフレームで、スティックを倒していたか
+	MenuInput input;               // 選ぶ動きの読み取り
 };

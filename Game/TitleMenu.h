@@ -1,4 +1,5 @@
 #pragma once
+#include "MenuInput.h"
 
 // タイトルのメニュー(「ゲームスタート」「操作説明」のボタン)
 //   左から順に流れてきて、選んでいるボタンだけが光る。流れてきた動きは、逆戻しにして戻せる
@@ -22,7 +23,6 @@ public:
 private:
 	void SetButtonPosition(int index, float x);   // ボタン(光なしと光あり)を、横の位置 x に動かす
 	void SetSlidePosition();                      // menuTimer に合わせて、全部のボタンを置く
-	int ReadMove();                               // 上に1つ:-1  下に1つ:+1  動かない:0
 
 private:
 	SpriteRender menuRender[MENU_COUNT];       // ボタン(光なし)
@@ -31,5 +31,5 @@ private:
 	float menuTimer = 0.0f;                    // ボタンが流れ始めてからの時間(秒)
 	float menuGlowAlpha[MENU_COUNT] = {};      // 各ボタンの、いまの光の濃さ(0.0〜1.0)
 	int selected = 0;                          // 選んでいるボタンの番号
-	bool wasStickTilted = false;               // 前のフレームで、スティックを倒していたか
+	MenuInput input;                           // 選ぶ動きの読み取り
 };

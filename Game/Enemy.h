@@ -1,23 +1,11 @@
 #pragma once
-
-// 当たり判定の形
-enum EnColliderShape
-{
-	enShape_Sphere,   // 球
-	enShape_Box,      // 箱
-};
-
-// 当たり判定の情報(敵ごとに子クラスが決める)
-struct EnemyCollider
-{
-	EnColliderShape shape = enShape_Sphere;
-	Vector3 size = Vector3(60.0f, 60.0f, 60.0f);   // 球: x が半径 / 箱: x,y,z が中心からの半分の長さ
-	Vector3 offset = Vector3::Zero;                // モデルの原点からのずれ(判定の中心位置)
-};
+#include "EnemyCollider.h"
 
 class Player;
 
 // 敵の親クラス(抽象クラス)。単体では作れない
+//   できること:出現と退場 / HPとダメージ・撃破 / プレイヤーとの当たり / モデルの表示
+//   当たり判定の形と計算は EnemyCollider、弾の使い回しは BulletPool が受け持つ
 class Enemy : public IGameObject
 {
 public:
@@ -93,11 +81,6 @@ private:
 	// ---- 撃破 ----
 	void CheckDefeat();
 	void Defeat();
-
-	// ---- 当たり判定の部品 ----
-	Vector3 CalcColliderCenter() const;
-	bool IsHitSphere(const Vector3& targetPos, float targetRadius) const;
-	bool IsHitBox(const Vector3& targetPos, float targetRadius) const;
 
 	// ---- その他 ----
 	Player* FindPlayer() const;

@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "Title.h"
 #include "Game.h"
-#include "EnemyBullet.h"
+#include "BulletPool.h"
 
 namespace
 {
@@ -30,8 +30,9 @@ bool Title::Start()
 	howToPlay.Init();
 	fade.Init(BLACK_PATH, FADE_TIME, BLACK_HOLD_FRAMES, LOAD_WAIT_FRAMES);
 
-	Game::PreloadSe();   // 効果音を、先に読み込んでおく(ゲーム中に鳴らす瞬間、画面が止まらないように)
-	StartBgm();
+	SePlayer::Preload();   // 効果音を、先に読み込んでおく(ゲーム中に鳴らす瞬間、画面が止まらないように)
+	bgm.Init(BGM_NUMBER, BGM_PATH, BGM_NAME, BGM_VOLUME);
+	bgm.Start();
 
 	return true;
 }
@@ -41,7 +42,7 @@ void Title::Update()
 	// ロゴが着いたら、ゲームで使う敵の弾を、少しずつ作っておく(ゲーム中に撃つとき、カクつかないように)
 	if (logo.IsSlideFinished())
 	{
-		EnemyBullet::PreloadStep();
+		BulletPool::PreloadStep();
 	}
 
 	switch (state)
@@ -85,7 +86,7 @@ void Title::UpdateLogo()
 
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
-		Game::PlaySe(enSe_MenuDecide);
+		SePlayer::Play(enSe_MenuDecide);
 		logo.StartLeave();
 		state = enState_LogoOut;
 	}
@@ -117,7 +118,7 @@ void Title::UpdateMenu()
 
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
-		Game::PlaySe(enSe_MenuDecide);
+		SePlayer::Play(enSe_MenuDecide);
 
 		if (menu.GetSelected() == 0)
 		{
@@ -134,7 +135,7 @@ void Title::UpdateMenu()
 	// Bボタンで、ロゴの画面へ戻る
 	if (g_pad[0]->IsTrigger(enButtonB))
 	{
-		Game::PlaySe(enSe_MenuMove);
+		SePlayer::Play(enSe_MenuMove);
 		state = enState_MenuOut;
 	}
 }
@@ -186,32 +187,11 @@ void Title::UpdateLoading()
 	}
 }
 
-// ---------- BGM ----------
-
-void Title::StartBgm()
-{
-	g_soundEngine->ResistWaveFileBank(BGM_NUMBER, BGM_PATH);   // 同じ番号は2回目から何もしないので、タイトルに戻ってきても大丈夫
-
-	SoundSource* bgm = NewGO<SoundSource>(0, BGM_NAME);
-	bgm->Init(BGM_NUMBER);
-	bgm->SetVolume(BGM_VOLUME);
-	bgm->Play(true);
-}
-
-void Title::StopBgm()
-{
-	SoundSource* bgm = FindGO<SoundSource>(BGM_NAME);
-	if (bgm != nullptr)
-	{
-		DeleteGO(bgm);
-	}
-}
-
 // ---------- ゲームの開始 ----------
 
 void Title::StartGame()
 {
-	StopBgm();
+	bgm.Stop();
 	NewGO<Game>(6, "game");   // 一時停止の画面を一番手前に描くため、優先度を大きくしてある
 	state = enState_Loading;   // タイトルは、準備が終わるまで消さずに、暗い画面を出し続ける
 }

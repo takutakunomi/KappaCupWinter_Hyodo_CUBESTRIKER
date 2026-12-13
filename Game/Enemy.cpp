@@ -3,18 +3,14 @@
 #include "Game.h"
 #include "Player.h"
 #include "Score.h"
-#include "EnemyBullet.h"
+#include "BulletPool.h"
+#include "ScreenView.h"
 
 namespace
 {
 	const float MODEL_ROTATION_Y = 180.0f;   // モデルを回す角度(度)
 	const float SCREEN_LEAVE_MARGIN = 1.05f; // 画面の端(1.0)より、これだけ外へ出たら消える(モデルが半分見えているうちは残す)
 	int nextEnemyId = 1;   // 次に出る敵に付ける番号
-	// 値を min〜max の範囲に収める
-	float Clamp(float value, float minValue, float maxValue)
-	{
-		return max(minValue, min(maxValue, value));
-	}
 }
 
 // ---------- 初期化 ----------
@@ -95,21 +91,20 @@ void Enemy::UpdateModel()
 	modelRender.Update();
 }
 
-// 敵の位置を画面上の位置に直して、画面の外かどうかを調べる(画面の端が ±1.0)
+// 敵の位置を画面上の位置に直して、画面の外かどうかを調べる(画面の端が 1.0 倍。余裕をもたせてある)
 bool Enemy::IsOutOfScreen() const
 {
-	Vector4 clipPos(position.x, position.y, position.z, 1.0f);
-	g_camera3D->GetViewProjectionMatrix().Apply(clipPos);
+	ScreenView::Point point;
 
 	// カメラの後ろにいるなら、画面の外
-	if (clipPos.w <= 0.0f)
+	if (!ScreenView::WorldToScreen(position, point))
 	{
 		return true;
 	}
 
-	float screenX = clipPos.x / clipPos.w;
-	float screenY = clipPos.y / clipPos.w;
-	return fabsf(screenX) > SCREEN_LEAVE_MARGIN || fabsf(screenY) > SCREEN_LEAVE_MARGIN;
+	float limitX = g_graphicsEngine->GetFrameBufferWidth() * 0.5f * SCREEN_LEAVE_MARGIN;
+	float limitY = g_graphicsEngine->GetFrameBufferHeight() * 0.5f * SCREEN_LEAVE_MARGIN;
+	return fabsf(point.x) > limitX || fabsf(point.y) > limitY;
 }
 
 // プレイヤーの方を向く(横と上下)。向かない設定の敵は、Start で決めた向きのまま
@@ -159,7 +154,7 @@ void Enemy::Damage(int damage)
 	hp -= damage;
 	if (hp > 0)
 	{
-		Game::PlaySe(enSe_EnemyHit);   // 倒れなかったときだけ。倒したときは、撃破の音を鳴らす
+		SePlayer::Play(enSe_EnemyHit);   // 倒れなかったときだけ。倒したときは、撃破の音を鳴らす
 	}
 	CheckDefeat();
 }
@@ -194,7 +189,7 @@ void Enemy::Defeat()
 // この敵が撃った弾を、全部使い終わりにする(弾は使い回すので、消さずに取っておく)
 void Enemy::DeleteOwnBullets()
 {
-	EnemyBullet::DeactivateOwned(id);
+	BulletPool::DeactivateOwned(id);
 }
 
 // ---------- 当たり判定(共通) ----------
@@ -202,39 +197,7 @@ void Enemy::DeleteOwnBullets()
 // 敵の当たり判定と、相手の球(位置と半径)が重なっているか
 bool Enemy::IsHit(const Vector3& targetPos, float targetRadius) const
 {
-	if (collider.shape == enShape_Sphere)
-	{
-		return IsHitSphere(targetPos, targetRadius);
-	}
-
-	return IsHitBox(targetPos, targetRadius);
-}
-
-// 判定の中心 = 敵の位置 + モデルに合わせたずれ
-Vector3 Enemy::CalcColliderCenter() const
-{
-	return position + collider.offset;
-}
-
-// 球どうし:中心の距離が、半径の合計より近ければ当たり
-bool Enemy::IsHitSphere(const Vector3& targetPos, float targetRadius) const
-{
-	float distance = (targetPos - CalcColliderCenter()).Length();
-	return distance < collider.size.x + targetRadius;
-}
-
-// 箱と球:箱の上で球の中心にいちばん近い点を探し、その距離が半径より近ければ当たり
-bool Enemy::IsHitBox(const Vector3& targetPos, float targetRadius) const
-{
-	Vector3 local = targetPos - CalcColliderCenter();
-
-	Vector3 closest;
-	closest.x = Clamp(local.x, -collider.size.x, collider.size.x);
-	closest.y = Clamp(local.y, -collider.size.y, collider.size.y);
-	closest.z = Clamp(local.z, -collider.size.z, collider.size.z);
-
-	float distance = (local - closest).Length();
-	return distance < targetRadius;
+	return collider.IsHit(position, targetPos, targetRadius);
 }
 
 bool Enemy::IsHitPlayer() const
@@ -248,10 +211,10 @@ bool Enemy::IsHitPlayer() const
 	// 敵の判定の形に合わせて、プレイヤー(箱)と重なっているかを聞く
 	if (collider.shape == enShape_Sphere)
 	{
-		return player->IsHitSphere(CalcColliderCenter(), collider.size.x);
+		return player->IsHitSphere(collider.CalcCenter(position), collider.size.x);
 	}
 
-	return player->IsHitBox(CalcColliderCenter(), collider.size);
+	return player->IsHitBox(collider.CalcCenter(position), collider.size);
 }
 
 Player* Enemy::FindPlayer() const
@@ -262,13 +225,7 @@ Player* Enemy::FindPlayer() const
 // 一辺の長さから、立方体の当たり判定を作る
 EnemyCollider Enemy::MakeBoxCollider(float sideLength) const
 {
-	float half = sideLength * 0.5f;   // size は中心からの半分の長さ
-
-	EnemyCollider box;
-	box.shape = enShape_Box;
-	box.size = Vector3(half, half, half);
-	box.offset = Vector3::Zero;       // 原点が本体の中心なので、ずれなし
-	return box;
+	return EnemyCollider::MakeBox(sideLength);
 }
 
 // 時間を進めて、interval 秒たったら true を返す(そのとき timer は 0 に戻る)

@@ -132,7 +132,7 @@ namespace
 	// 画面に残っている敵の弾を、全部使い終わりにする(弾は使い回すので、消さずに取っておく)
 	void DeleteAllEnemyBullets()
 	{
-		EnemyBullet::DeactivateAll();
+		BulletPool::DeactivateAll();
 	}
 
 	// 雑魚(や中ボス・ボス)が、まだ生きているか
@@ -195,7 +195,7 @@ void Seaofclouds::Update()
 	stageStart.Update();
 
 	// 雑魚が残っているあいだ、または、画面に弾が残っているあいだは、出現の時間を止める(次の波へ進まない)
-	bool isWaitingDefeat = (phase == enPhase_BeforeMidBoss || phase == enPhase_AfterMidBoss) && (IsAnyEnemyAlive() || EnemyBullet::IsAnyActive());
+	bool isWaitingDefeat = (phase == enPhase_BeforeMidBoss || phase == enPhase_AfterMidBoss) && (IsAnyEnemyAlive() || BulletPool::IsAnyActive());
 	if (!isWaitingDefeat)
 	{
 		phaseTimer += g_gameTime->GetFrameDeltaTime();

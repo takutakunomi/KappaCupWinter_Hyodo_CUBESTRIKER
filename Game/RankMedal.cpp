@@ -68,7 +68,7 @@ void RankMedal::Update(float time, const Vector3& shake)
 	// 置いた瞬間に、音を鳴らす
 	if (previousTime < LAND_TIME && time >= LAND_TIME)
 	{
-		Game::PlaySe(enSe_ResultRank);
+		SePlayer::Play(enSe_ResultRank);
 	}
 	previousTime = time;
 

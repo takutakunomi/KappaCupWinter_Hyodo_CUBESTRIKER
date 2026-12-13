@@ -1,12 +1,11 @@
 #include "stdafx.h"
 #include "ButtonMenu.h"
-#include "Game.h"
+#include "SePlayer.h"
 #include "UiMove.h"
 
 namespace
 {
 	const float GLOW_SPEED = 6.0f;          // 光が変わる速さ(1秒に、濃さがいくつ変わるか)
-	const float STICK_THRESHOLD = 0.5f;     // スティックを、この長さ以上倒したら「動かした」とする
 
 	// 絵の透明度を変える
 	void SetAlpha(SpriteRender& render, float alpha)
@@ -55,17 +54,17 @@ bool ButtonMenu::Update(float time, bool canInput)
 		return false;   // 出きるまでは、受け付けない(撃っていたAボタンで飛ばさないため)
 	}
 
-	int move = ReadMove();   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
+	int move = input.ReadMove(isSideBySide);   // 1フレームに1回だけ読む(min/max の中で呼ぶと、何回も呼ばれてしまう)
 	int nextSelected = max(0, min(selected + move, count - 1));
 	if (nextSelected != selected)
 	{
-		Game::PlaySe(enSe_MenuMove);   // 端で止まって、動かなかったときは鳴らさない
+		SePlayer::Play(enSe_MenuMove);   // 端で止まって、動かなかったときは鳴らさない
 	}
 	selected = nextSelected;
 
 	if (g_pad[0]->IsTrigger(enButtonA))
 	{
-		Game::PlaySe(enSe_MenuDecide);
+		SePlayer::Play(enSe_MenuDecide);
 		return true;
 	}
 
@@ -116,32 +115,4 @@ void ButtonMenu::UpdateGlow(float time)
 		}
 		SetAlpha(glowRender[i], glowAlpha[i]);
 	}
-}
-
-// 十字キー、または左スティックで、選ぶボタンを動かす向きを読む(縦に並ぶときは上下、横に並ぶときは左右)
-int ButtonMenu::ReadMove()
-{
-	EnButton backButton = isSideBySide ? enButtonLeft : enButtonUp;
-	EnButton nextButton = isSideBySide ? enButtonRight : enButtonDown;
-	if (g_pad[0]->IsTrigger(backButton))
-	{
-		return -1;
-	}
-	if (g_pad[0]->IsTrigger(nextButton))
-	{
-		return 1;
-	}
-
-	// スティックは、倒した瞬間だけ「動かした」とする(倒しっぱなしで走り続けないように)
-	float stick = isSideBySide ? g_pad[0]->GetLStickXF() : -g_pad[0]->GetLStickYF();   // 縦のときは、上に倒すと前のボタンなので、向きを逆にする
-	bool isTilted = fabsf(stick) > STICK_THRESHOLD;
-	int move = 0;
-	if (isTilted && !wasStickTilted)
-	{
-		move = (stick > 0.0f) ? 1 : -1;
-	}
-
-	wasStickTilted = isTilted;
-
-	return move;
 }

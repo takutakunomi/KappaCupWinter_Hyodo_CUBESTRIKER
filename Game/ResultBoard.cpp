@@ -111,7 +111,7 @@ void ResultBoard::UpdateNumbers(const Vector3& shake)
 		if (timer >= COUNT_START[i] && key != shownNumber[i])
 		{
 			shownNumber[i] = key;
-			Game::PlaySe(enSe_ResultCount);   // 数字が変わるたびに鳴らす(鳴らす間隔は、Game.cpp の SE_INFO で決めている)
+			SePlayer::Play(enSe_ResultCount);   // 数字が変わるたびに鳴らす(鳴らす間隔は、Game.cpp の SE_INFO で決めている)
 			wchar_t text[16];
 			swprintf_s(text, 16, L"%0*d", shownDigits, value);
 			numberFont[i].SetText(text);

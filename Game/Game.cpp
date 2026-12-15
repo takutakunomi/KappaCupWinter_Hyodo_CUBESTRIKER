@@ -18,6 +18,7 @@
 #include "Result.h"
 #include "Title.h"
 #include "BossHpBar.h"
+#include "BossWarning.h"
 #include "EnemyBullet.h"
 #include "DefeatEffect.h"
 
@@ -151,6 +152,11 @@ void Game::ClearStage()
 	for (BossHpBar* hpBar : FindGOs<BossHpBar>("bosshpbar"))
 	{
 		DeleteGO(hpBar);
+	}
+
+	for (BossWarning* warning : FindGOs<BossWarning>("bosswarning"))
+	{
+		DeleteGO(warning);   // 「WARNING」の演出の最中に、面が終わったときのため
 	}
 
 	for (Enemy* enemy : FindGOs<Enemy>("enemy"))

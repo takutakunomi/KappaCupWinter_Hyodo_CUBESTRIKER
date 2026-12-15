@@ -7,6 +7,7 @@
 #include "Enemy.h"
 #include "BossHpBar.h"
 #include "StageClear.h"
+#include "BossWarning.h"
 #include "EnemyBullet.h"
 
 namespace
@@ -137,8 +138,16 @@ void StageBase::Update()
 	case enPhase_AfterMidBoss:
 		UpdateSpawn(info.afterMidBoss, info.afterMidBossCount);
 
-		// ボスの時間になったら、ボスを出す
+		// ボスの時間になったら、「WARNING」の演出を始める
 		if (phaseTimer >= info.bossTime)
+		{
+			StartWarning();
+		}
+		break;
+
+	case enPhase_Warning:
+		// 演出が終わって消えたら、ボスを出す
+		if (FindGO<BossWarning>("bosswarning") == nullptr)
 		{
 			SpawnBoss();
 		}
@@ -222,14 +231,22 @@ void StageBase::SpawnMidBoss()
 	SePlayer::Play(enSe_BossAppear);
 }
 
+// 「WARNING ボス接近!」の演出を始める(道中の曲は止める。ボスの曲は、ボスが出るときに流れる)
+void StageBase::StartWarning()
+{
+	phase = enPhase_Warning;
+	StopBgm();
+	SePlayer::Play(enSe_BossAppear);   // 警告の音(ボスが出るときの音を、ここで鳴らす)
+	NewGO<BossWarning>(5, "bosswarning");
+}
+
 // ボスを出す
 void StageBase::SpawnBoss()
 {
 	boss = CreateBoss();
 	CreateHpBar(boss);
 	phase = enPhase_Boss;
-	PlayBgm(enBgm_Boss);   // ボスの曲に切りかえる
-	SePlayer::Play(enSe_BossAppear);
+	PlayBgm(enBgm_Boss);   // ボスの曲に切りかえる(登場の音は、WARNING の始まりに鳴らしてある)
 	FindGO<BossHpBar>("bosshpbar")->SetShowLabel(true);   // ボスのときだけ「BOSS」の文字を出す
 }
 

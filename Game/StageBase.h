@@ -77,6 +77,7 @@ private:
 		enPhase_BeforeMidBoss,   // 中ボスの前
 		enPhase_MidBoss,         // 中ボス戦
 		enPhase_AfterMidBoss,    // 中ボス撃破後
+		enPhase_Warning,         // ボスが出る前の「WARNING」の演出
 		enPhase_Boss,            // ボス戦
 		enPhase_Clear,           // ステージクリア
 	};
@@ -85,6 +86,7 @@ private:
 	void Spawn(const SpawnData& data);                           // 予定1件ぶんの隊列を決めて、1体目を出す
 	void UpdateGroup();                                          // 隊列の敵を、0.5秒おきに1体ずつ出していく
 	void SpawnMidBoss();                                         // 中ボスを出す
+	void StartWarning();                                         // 「WARNING」の演出を始める(終わったら、ボスを出す)
 	void SpawnBoss();                                            // ボスを出す
 	void CreateHpBar(Enemy* target);                             // 体力バーを出す
 	void StartAfterMidBoss();                                    // 中ボス撃破後の区間へ進む

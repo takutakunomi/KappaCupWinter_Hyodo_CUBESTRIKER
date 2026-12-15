@@ -314,6 +314,7 @@
     <ClCompile Include="Lantern.cpp" />
     <ClCompile Include="Sunsetsky.cpp" />
     <ClCompile Include="StageBase.cpp" />
+    <ClCompile Include="BossWarning.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -470,5 +471,6 @@
     <ClInclude Include="Lantern.h" />
     <ClInclude Include="Sunsetsky.h" />
     <ClInclude Include="StageBase.h" />
+    <ClInclude Include="BossWarning.h" />
   </ItemGroup>
 </Project>

@@ -229,6 +229,7 @@
     <ClCompile Include="BlinkButton.cpp" />
     <ClCompile Include="BossBase.cpp" />
     <ClCompile Include="Bosshpbar.cpp" />
+    <ClCompile Include="BossWarning.cpp" />
     <ClCompile Include="Bulletpattern.cpp" />
     <ClCompile Include="BulletPool.cpp" />
     <ClCompile Include="ButtonMenu.cpp" />
@@ -291,6 +292,7 @@
     <ClInclude Include="BlinkButton.h" />
     <ClInclude Include="BossBase.h" />
     <ClInclude Include="Bosshpbar.h" />
+    <ClInclude Include="BossWarning.h" />
     <ClInclude Include="Bulletpattern.h" />
     <ClInclude Include="BulletPool.h" />
     <ClInclude Include="ButtonMenu.h" />

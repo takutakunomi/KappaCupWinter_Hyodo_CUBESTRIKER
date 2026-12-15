@@ -1,3 +1,6 @@
+// 【ファイルの役割】ゲーム中の流れ
+//   できること:面の進み方・一時停止・始まりと終わりの暗転
+//   つながり:面の進行役(Seaofclouds・Sunsetsky)・BackGround・PauseMenu と連携する
 #include "stdafx.h"
 #include "Game.h"
 #include "Player.h"
@@ -7,6 +10,7 @@
 #include "Timer.h"
 #include "Score.h"
 #include "Seaofclouds.h"
+#include "Sunsetsky.h"
 #include "Enemy.h"
 #include "GameOver.h"
 #include "GameClear.h"
@@ -124,6 +128,9 @@ void Game::CreateStageObject()
 	{
 	case enStage_Seaofclouds:
 		stageObject = NewGO<Seaofclouds>(0, "seaofclouds");
+		break;
+	case enStage_Sunsetsky:
+		stageObject = NewGO<Sunsetsky>(0, "sunsetsky");
 		break;
 	}
 }

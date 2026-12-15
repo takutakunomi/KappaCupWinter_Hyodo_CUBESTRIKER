@@ -1,3 +1,6 @@
+// 【ファイルの役割】敵の弾(1発ぶん)
+//   できること:弾の種類ごとの絵・大きさ・当たり判定の管理、画面での表示、進む向きに合わせた回転(先が上・先が下・回さない)
+//   つながり:BulletPool が使い回す。BulletPattern が撃ち方を決める。Player との当たりを判定する
 #include "stdafx.h"
 #include "EnemyBullet.h"
 #include "Game.h"
@@ -6,29 +9,47 @@
 
 namespace
 {
+	// 絵の先(とがっている側)が、どちらを向いているか
+	enum EnSpriteTip
+	{
+		enTip_None,   // 向きなし(丸い弾。回さない)
+		enTip_Up,     // 先が上(進む向きに合わせて回す)
+		enTip_Down,   // 先が下(進む向きに合わせて回す)
+	};
+
 	// 弾の種類ごとの情報
 	struct BulletInfo
 	{
 		const char* path;   // 絵のパス
 		float spriteSize;   // 絵の大きさ(ピクセル)
 		float hitRadius;    // 当たり判定の半径
-		bool rotatesToMove; // 進む向きに合わせて絵を回すか(先がとがった羽・しずくだけ true)
+		EnSpriteTip tip;    // 絵の先の向き(先がとがった弾だけ、進む向きに合わせて回す)
 	};
 
 	// enum EnBulletType と同じ順番で書く
 	const BulletInfo BULLET_INFO[enBullet_Count] =
 	{
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/rainbow/rainbow.DDS", 48.0f, 20.0f, false },   // 虹の玉
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/balloon/balloon.DDS", 40.0f, 14.0f, false },   // 風船
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/dandelion/dandelion.DDS", 32.0f, 10.0f, false },   // タンポポの綿毛
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_chick.DDS", 64.0f, 20.0f, false },   // ひよこ
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_feather.DDS", 44.0f, 14.0f, true },   // 羽
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_wind.DDS", 32.0f, 10.0f, false },   // 渦巻きの風
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_cheek.DDS", 64.0f, 20.0f, false },   // ほっぺの玉
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_bolt.DDS", 40.0f, 12.0f, false },   // いなずま
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_drop.DDS", 48.0f, 10.0f, true },   // しずく
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_cloud.DDS", 72.0f, 30.0f, false },   // 雲
-		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_storm.DDS", 56.0f, 18.0f, false },   // あらしの雲
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/rainbow/rainbow.DDS", 48.0f, 20.0f, enTip_None },   // 虹の玉
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/balloon/balloon.DDS", 40.0f, 14.0f, enTip_Up },   // 風船
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/dandelion/dandelion.DDS", 32.0f, 10.0f, enTip_Up },   // タンポポの綿毛
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_chick.DDS", 64.0f, 20.0f, enTip_None },   // ひよこ
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_feather.DDS", 44.0f, 14.0f, enTip_Up },   // 羽
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/windbird/windbird_wind.DDS", 32.0f, 10.0f, enTip_None },   // 渦巻きの風
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_cheek.DDS", 64.0f, 20.0f, enTip_None },   // ほっぺの玉
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_bolt.DDS", 40.0f, 12.0f, enTip_Down },   // いなずま
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_drop.DDS", 48.0f, 10.0f, enTip_Up },   // しずく
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_cloud.DDS", 72.0f, 30.0f, enTip_None },   // 雲
+		{ "Assets/sprite/ingame/bullet/enemy/seaofclouds/cumulus/cumulus_storm.DDS", 56.0f, 18.0f, enTip_None },   // あらしの雲
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/lantern/lantern.DDS", 64.0f, 20.0f, enTip_Down },   // 火の玉
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/dragonfly/dragonfly.DDS", 44.0f, 14.0f, enTip_Up },   // 透きとおる羽
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/scarecrow/scarecrow.DDS", 40.0f, 12.0f, enTip_Up },   // わら束
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/sunset/sunset_ember.DDS", 32.0f, 10.0f, enTip_None },   // 火のかけら
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/sunset/sunset_feather.DDS", 44.0f, 14.0f, enTip_Up },   // 夕焼けの羽
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/sunset/sunset_fire.DDS", 72.0f, 30.0f, enTip_None },   // 夕日の火の玉
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/sunset/sunset_ray.DDS", 40.0f, 12.0f, enTip_Up },   // 日光の線
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/whale/whale_fin.DDS", 44.0f, 14.0f, enTip_Up },   // 小さなヒレ
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/whale/whale_scale.DDS", 48.0f, 16.0f, enTip_None },   // 夕焼けのうろこ
+		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/whale/whale_spout.DDS", 32.0f, 10.0f, enTip_None },   // しおふき
 	};
 
 	const float LIFE_TIME = 8.0f;          // 弾が消えるまでの時間(秒)
@@ -81,8 +102,8 @@ namespace
 	}
 
 	// 弾が画面上で進む向きに合わせた、絵の回転(ラジアン)を求める
-	// 絵は縦長(先が上)なので、上向きを基準にして回す
-	float CalcSpriteAngle(const Vector3& position, const Vector3& velocity, const ScreenPoint& current)
+	// 絵は縦長なので、先が上なら上向きを、先が下なら下向きを基準にして回す
+	float CalcSpriteAngle(const Vector3& position, const Vector3& velocity, const ScreenPoint& current, EnSpriteTip tip)
 	{
 		ScreenPoint ahead;
 		if (!WorldToScreen(position + velocity * DIRECTION_PROBE_TIME, ahead))
@@ -99,7 +120,12 @@ namespace
 			return 0.0f;
 		}
 
-		return atan2f(dy, dx) - PI * 0.5f;
+		float angle = atan2f(dy, dx) - PI * 0.5f;   // 先が上の絵を、進む向きへ回す角度
+		if (tip == enTip_Down)
+		{
+			angle += PI;   // 先が下の絵は、さらに半周回す
+		}
+		return angle;
 	}
 
 	// 立方体の角を1つ求める(番号の各ビットが、x・y・z で + 側か - 側かを決める)
@@ -303,11 +329,11 @@ void EnemyBullet::UpdateSprite()
 	spriteRender.SetPosition(Vector3(point.x, point.y, 0.0f));
 	spriteRender.SetScale(Vector3(scale, scale, 1.0f));
 
-	// 羽・しずくは、画面上で進む向きに先端を向ける
-	if (BULLET_INFO[type].rotatesToMove)
+	// 先がとがった弾(風船・綿毛・羽根・しずく・いなずま)は、画面上で進む向きに先端を向ける
+	if (BULLET_INFO[type].tip != enTip_None)
 	{
 		Quaternion rotation;
-		rotation.SetRotation(Vector3::AxisZ, CalcSpriteAngle(position, velocity, point));
+		rotation.SetRotation(Vector3::AxisZ, CalcSpriteAngle(position, velocity, point, BULLET_INFO[type].tip));
 		spriteRender.SetRotation(rotation);
 	}
 	spriteRender.Update();

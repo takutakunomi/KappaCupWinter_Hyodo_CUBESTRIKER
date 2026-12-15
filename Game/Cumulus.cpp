@@ -1,3 +1,6 @@
+// 【ファイルの役割】ワタグモ(1面のボス)
+//   できること:ゆっくり左右に動く・HPを4等分した弾の切りかえ(雲→ほっぺ→しずく→いなずま)
+//   つながり:BossBase を継承。弾の表だけをここに書く
 #include "stdafx.h"
 #include "Cumulus.h"
 #include "SePlayer.h"
@@ -10,15 +13,19 @@ namespace
 	const int SCORE = 5000;
 	const float STAY_TIME = 9999.0f;    // 倒されるまで去らない
 
-	// ---- 弾の撃ち方(1行が1種類。HPが減るごとに、上から順に撃ち始める) ----
+	// ---- 弾の撃ち方(1行が1種類。HPが減るごとに、上から順に切りかわる) ----
 	const ShotSetting SHOT_SETTINGS[Cumulus::STEP_COUNT] =
 	{
-		{ enBullet_Cheek,      enPattern_Aimed,  1.0f, 500.0f,  1,  0.0f },   // 1段階目から: ほっぺの玉(自機狙い)
-		{ enBullet_Bolt,       enPattern_Fan,    1.5f, 450.0f,  5, 15.0f },   // 2段階目から: いなずま(扇状5way)
-		{ enBullet_Drop,       enPattern_Spread, 1.2f, 350.0f, 15, 50.0f },   // 3段階目から: しずく(ばらまき)
-		{ enBullet_Cloud,      enPattern_Aimed,  2.5f, 400.0f,  1,  0.0f },   // 4段階目から: 雲(自機狙い)
-	    { enBullet_Storm,      enPattern_Fan,    1.2f, 400.0f,  7, 12.0f },   // 5段階目から: あらしの雲(扇状7way)
+		{ enBullet_Cloud,   enPattern_Aimed,   2.5f, 250.0f,  1,  0.0f },   // 1段階目: 雲(大玉・ゆっくり飛ぶ)
+		{ enBullet_Cheek,   enPattern_Aimed,   1.0f, 500.0f,  1,  0.0f },   // 2段階目: ほっぺ(中玉・自機狙い)
+		{ enBullet_Drop,    enPattern_Spread,  1.2f, 350.0f, 12, 60.0f },   // 3段階目: しずく(小玉・ばらまき)
+		{ enBullet_Bolt,    enPattern_Fan,     1.5f, 450.0f,  3, 20.0f },   // 4段階目: いなずま(米弾・扇状3way)
 	};
+
+	// ---- 動き:ゆっくり左右に動く ----
+	const float SWAY_WIDTH = 250.0f;    // 左右に動く幅
+	const float SWAY_PERIOD = 8.0f;     // 左右に1往復する時間(秒)
+	const float PI = 3.14159265f;
 }
 
 Cumulus::Cumulus()
@@ -41,6 +48,15 @@ EnemyCollider Cumulus::GetCollider()
 const ShotSetting* Cumulus::GetShotSettings()
 {
 	return SHOT_SETTINGS;
+}
+
+// ゆっくり左右に動いてから、弾を撃つ(弾は、動いたあとの位置から撃ち出す)
+void Cumulus::OnUpdate()
+{
+	float x = sinf(GetElapsedTime() / SWAY_PERIOD * 2.0f * PI) * SWAY_WIDTH;
+	position = startPosition + Vector3(x, 0.0f, 0.0f);
+
+	BossBase::OnUpdate();
 }
 
 // 倒されたとき、大きな撃破の音を鳴らす(爆発の演出を作るときは、ここから出す)

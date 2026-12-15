@@ -1,3 +1,6 @@
+// 【ファイルの役割】中ボス・ボスの親クラス
+//   できること:HPに合わせた弾の切りかえ・撃つ弾の設定の表の読み取り・撃ってよい時間の切りかえ(止まっている間だけ撃つ敵用)
+//   つながり:Enemy を継承。弾は BulletPattern で撃つ。WindBird・Cumulus・DuskWhale・SunsetSol が継承する
 #include "stdafx.h"
 #include "BossBase.h"
 
@@ -7,7 +10,7 @@ void BossBase::OnUpdate()
 	const ShotSetting* settings = GetShotSettings();
 	int step = CalcStepIndex();
 
-	if (CountUpTimer(shotTimers[step], settings[step].interval))
+	if (CanShoot() && CountUpTimer(shotTimers[step], settings[step].interval))
 	{
 		Shoot(settings[step]);
 	}
@@ -40,6 +43,9 @@ void BossBase::Shoot(const ShotSetting& setting)
 		break;
 	case enPattern_Spread:
 		BulletPattern::ShootSpread(position, setting.type, setting.speed, setting.count, setting.angle, GetId());
+		break;
+	case enPattern_Ring:
+		BulletPattern::ShootRing(position, setting.type, setting.speed, setting.count, setting.angle, GetId());
 		break;
 	}
 }

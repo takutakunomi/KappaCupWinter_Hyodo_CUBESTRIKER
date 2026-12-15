@@ -1,7 +1,10 @@
 #pragma once
+// 【ファイルの役割】ニジダマ(1面の雑魚A)
+//   できること:ふわふわ上下の動き・自機狙いの射撃(虹のかけら)
+//   つながり:Enemy を継承。弾は BulletPattern で撃つ
 #include "Enemy.h"
 
-// 1面A ダマトゲ:止まって撃つ
+// 1面A ニジダマ:ふわふわ上下にゆれて、止まって撃つ
 class Rainbow : public Enemy
 {
 public:

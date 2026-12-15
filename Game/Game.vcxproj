@@ -234,10 +234,13 @@
     <ClCompile Include="ButtonMenu.cpp" />
     <ClCompile Include="ClearText.cpp" />
     <ClCompile Include="DefeatEffect.cpp" />
+    <ClCompile Include="Dragonfly.cpp" />
+    <ClCompile Include="DuskWhale.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyBullet.cpp" />
     <ClCompile Include="EnemyCollider.cpp" />
     <ClCompile Include="Cumulus.cpp" />
+    <ClCompile Include="Formation.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameCamera.cpp" />
     <ClCompile Include="GameClear.cpp" />
@@ -245,6 +248,7 @@
     <ClCompile Include="GameUI.cpp" />
     <ClCompile Include="Balloon.cpp" />
     <ClCompile Include="HowToPlay.cpp" />
+    <ClCompile Include="Lantern.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MenuInput.cpp" />
     <ClCompile Include="Rainbow.cpp" />
@@ -253,6 +257,10 @@
     <ClCompile Include="Dandelion.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerShot.cpp" />
+    <ClCompile Include="Scarecrow.cpp" />
+    <ClCompile Include="StageBase.cpp" />
+    <ClCompile Include="Sunsetsky.cpp" />
+    <ClCompile Include="SunsetSol.cpp" />
     <ClCompile Include="TitlePlayer.cpp" />
     <ClCompile Include="WindBird.cpp" />
     <ClCompile Include="RankMedal.cpp" />
@@ -288,10 +296,13 @@
     <ClInclude Include="ButtonMenu.h" />
     <ClInclude Include="ClearText.h" />
     <ClInclude Include="DefeatEffect.h" />
+    <ClInclude Include="Dragonfly.h" />
+    <ClInclude Include="DuskWhale.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyBullet.h" />
     <ClInclude Include="EnemyCollider.h" />
     <ClInclude Include="Cumulus.h" />
+    <ClInclude Include="Formation.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameCamera.h" />
     <ClInclude Include="GameClear.h" />
@@ -299,6 +310,7 @@
     <ClInclude Include="GameUI.h" />
     <ClInclude Include="Balloon.h" />
     <ClInclude Include="HowToPlay.h" />
+    <ClInclude Include="Lantern.h" />
     <ClInclude Include="MenuInput.h" />
     <ClInclude Include="NumberHelper.h" />
     <ClInclude Include="Rainbow.h" />
@@ -307,6 +319,10 @@
     <ClInclude Include="Dandelion.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerShot.h" />
+    <ClInclude Include="Scarecrow.h" />
+    <ClInclude Include="StageBase.h" />
+    <ClInclude Include="Sunsetsky.h" />
+    <ClInclude Include="SunsetSol.h" />
     <ClInclude Include="TitlePlayer.h" />
     <ClInclude Include="WindBird.h" />
     <ClInclude Include="RankMedal.h" />

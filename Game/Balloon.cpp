@@ -1,3 +1,6 @@
+// 【ファイルの役割】フウセン(1面の雑魚B)
+//   できること:上へ浮かぶ・左右にゆれる動き・扇状3wayの射撃(小さな風船)
+//   つながり:Enemy を継承。弾は BulletPattern で撃つ
 #include "stdafx.h"
 #include "Balloon.h"
 #include "BulletPattern.h"
@@ -6,9 +9,12 @@
 namespace
 {
 	const float SIDE_LENGTH = 100.0f;   // 本体の一辺
-	const float MOVE_SPEED = 300.0f;    // 直進する速さ(1秒に進む距離)
+	const float RISE_SPEED = 80.0f;     // 上へ浮かぶ速さ(1秒に進む距離)
+	const float SWAY_WIDTH = 120.0f;    // 左右にゆれる幅
+	const float SWAY_PERIOD = 3.0f;     // 左右に1往復する時間(秒)
+	const float TWO_PI = 6.2831853f;
 	const float SHOT_INTERVAL = 2.5f;   // 撃つ間隔(秒)
-	const float BULLET_SPEED = 450.0f;  // 弾の速さ
+	const float BULLET_SPEED = 400.0f;  // 弾の速さ
 	const int FAN_COUNT = 3;            // 1回に撃つ数
 	const float FAN_ANGLE = 15.0f;      // 弾と弾の間の角度(度)
 }
@@ -31,11 +37,13 @@ EnemyCollider Balloon::GetCollider()
 	return MakeBoxCollider(SIDE_LENGTH);
 }
 
-// 画面の内側へまっすぐ進みながら、一定時間ごとに、自機の方向へ米弾を扇状に3発撃つ
+// ゆっくり上へ浮かびながら左右にゆれ、一定時間ごとに、自機の方向へ小さな風船を扇状に3発撃つ
 void Balloon::OnUpdate()
 {
-	// 出現位置 + 向き × 速さ × 経過時間
-	position = startPosition + CalcInwardDirection() * MOVE_SPEED * GetElapsedTime();
+	// 出現位置 + 上へ(速さ × 経過時間) + 左右へ(sin でゆらす)
+	float time = GetElapsedTime();
+	float sway = sinf(time / SWAY_PERIOD * TWO_PI) * SWAY_WIDTH;
+	position = startPosition + Vector3(sway, RISE_SPEED * time, 0.0f);
 
 	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
 	{

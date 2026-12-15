@@ -1,3 +1,6 @@
+// 【ファイルの役割】ステージの背景
+//   できること:面ごとの空と床の表示・床が流れる動き
+//   つながり:Game が作る。面の種類は stage.h の EnStage で決まる
 #include "stdafx.h"
 #include "BackGround.h"
 #include "Game.h"
@@ -17,6 +20,7 @@ namespace
 	const StageModel STAGE_MODELS[enStage_Count] =
 	{
 		{ "Assets/modelData/stage/seaofclouds/skywall.tkm", "Assets/modelData/stage/seaofclouds/cloudfloor_long.tkm" },   // 1面
+		{ "Assets/modelData/stage/sunsetsky/skywall.tkm", "Assets/modelData/stage/sunsetsky/cloudfloorlong.tkm" },   // 2面
 	};
 
 	// ---- 空 ----

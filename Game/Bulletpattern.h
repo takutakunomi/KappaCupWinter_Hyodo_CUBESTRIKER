@@ -1,4 +1,7 @@
 #pragma once
+// 【ファイルの役割】敵の弾の撃ち方
+//   できること:自機狙い・扇状・ばらまき・全方位の撃ち方
+//   つながり:BulletPool から弾を借りて撃つ。Enemy・BossBase・各雑魚から呼ばれる
 #include "EnemyBullet.h"
 
 // 敵の弾の撃ち方。どの敵からでも使える
@@ -19,4 +22,9 @@ namespace BulletPattern
 	// 自機の方向を中心に、ランダムな向きへ count 発ばらまく
 	//   spreadAngle : ばらける範囲の角度(度)。40なら、左右・上下に±20度
 	void ShootSpread(const Vector3& from, EnBulletType type, float speed, int count, float spreadAngle, int ownerId);
+
+	// 自機の方向を中心に、ぐるっと一周、輪になるように撃つ(全方位)
+	//   count     : 撃つ数(8なら「全方位8way」)
+	//   coneAngle : 輪の広がり(度)。真ん中の向きから、何度ななめに撃つか
+	void ShootRing(const Vector3& from, EnBulletType type, float speed, int count, float coneAngle, int ownerId);
 }

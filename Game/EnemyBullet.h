@@ -1,4 +1,7 @@
 #pragma once
+// 【ファイルの役割】敵の弾(1発ぶん)
+//   できること:弾の種類ごとの絵・大きさ・当たり判定の管理、画面での表示、進む向きに合わせた回転(先が上・先が下・回さない)
+//   つながり:BulletPool が使い回す。BulletPattern が撃ち方を決める。Player との当たりを判定する
 
 // 弾の種類(形と色)。名前は、絵のファイル名に合わせてある
 // 絵・大きさ・当たり判定は、EnemyBullet.cpp の表に書いてある(同じ順番で並べる)
@@ -16,6 +19,16 @@ enum EnBulletType
 	enBullet_Drop,        // しずく           クモ(小玉)
 	enBullet_Cloud,       // 雲               クモ(大玉)
 	enBullet_Storm,       // あらしの雲       クモ(中玉)
+	enBullet_Lantern,     // 火の玉           ランタン(中玉)
+	enBullet_Dragonfly,   // 透きとおる羽     トンボ(縦長)
+	enBullet_Scarecrow,   // わら束           カカシ(縦長)
+	enBullet_Ember,       // 火のかけら       ユウヒオウ(小玉)
+	enBullet_SunFeather,  // 夕焼けの羽       ユウヒオウ(縦長)
+	enBullet_SunFire,     // 夕日の火の玉     ユウヒオウ(大玉)
+	enBullet_SunRay,      // 日光の線         ユウヒオウ(縦長)
+	enBullet_WhaleFin,    // 小さなヒレ       ユウクジラ(縦長)
+	enBullet_WhaleScale,  // 夕焼けのうろこ   ユウクジラ(中玉)
+	enBullet_WhaleSpout,  // しおふき         ユウクジラ(小玉)
 	enBullet_Count,       // 種類の数(表の大きさ)
 };
 

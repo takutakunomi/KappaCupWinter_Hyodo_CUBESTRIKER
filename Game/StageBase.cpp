@@ -1,6 +1,6 @@
 // 【ファイルの役割】面の進行の共通部分(各面の進行役の親クラス)
 //   できること:時間どおりの隊列の出現・中ボスとボスの登場・曲の切りかえ・体力バーの表示・面クリアへの進行
-//   つながり:Formation で並べ方を決める。StageStart・BgmPlayer・BossHpBar・StageClear と連携する。Seaofclouds・Sunsetsky が継承する
+//   つながり:Formation で並べ方を決める。StageStart・BgmPlayer・BossHpBar・StageClear と連携する。各面の進行役(Seaofclouds〜Crimsonsky)が継承する
 #include "stdafx.h"
 #include "StageBase.h"
 #include "Game.h"

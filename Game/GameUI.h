@@ -1,4 +1,9 @@
 #pragma once
+// 【ファイルの役割】ゲーム中の画面の表示(ライフ・スコア枠・タイム枠)
+//   できること:各表示の読み込みと描画・プレイヤーのライフの数を Life に渡す
+//   つながり:ライフの表示は Life に任せる。Player からライフの数を受け取る。Game が作る
+#include "Life.h"
+
 class GameUI : public IGameObject
 {
 public:
@@ -10,16 +15,8 @@ public:
 	void Update();
 	void Render(RenderContext& rc);
 
-	static const int MAX_LIFE = 5;
-	static const int MAX_BOMB = 3;
-
-	// ライフ表示(ハートを横に並べる)
-	SpriteRender heartRender[MAX_LIFE];        // 残っているライフ(赤)
-	SpriteRender emptyHeartRender[MAX_LIFE];   // 失ったライフ(黒)
-	int displayLife = MAX_LIFE;                // いま残っているライフの数
-
-	//ボム表示
-	SpriteRender bombRender[MAX_BOMB];
+	// ライフ表示(ゲージ)。絵と数の表示は Life が受け持つ
+	Life life;
 
 	//スコア表示
 	SpriteRender scoreRender;

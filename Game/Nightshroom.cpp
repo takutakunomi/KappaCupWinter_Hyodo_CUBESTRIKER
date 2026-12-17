@@ -1,0 +1,57 @@
+// 【ファイルの役割】ヨルノコ(4面Bの雑魚)
+//   できること:その場でわずかにゆれる動き・星弾の全方位5way
+//   つながり:Enemy を継承。弾は BulletPattern で撃つ
+#include "stdafx.h"
+#include "Nightshroom.h"
+#include "BulletPattern.h"
+#include "DefeatEffect.h"
+
+namespace
+{
+	const float SIDE_LENGTH = 110.0f;   // 本体の一辺
+	const int MAX_HP = 30;
+	const int SCORE = 300;
+	const float BOB_HEIGHT = 15.0f;     // 上下にゆれる幅
+	const float BOB_PERIOD = 2.5f;      // 上下に1往復する時間(秒)
+	const float TWO_PI = 6.2831853f;
+	const float SHOT_INTERVAL = 2.5f;   // 撃つ間隔(秒)
+	const float BULLET_SPEED = 300.0f;  // 弾の速さ
+	const int RING_COUNT = 5;           // 1回に撃つ数
+	const float RING_ANGLE = 30.0f;     // 輪の広がり(度)
+}
+
+Nightshroom::Nightshroom()
+{
+	maxHp = MAX_HP;
+	isFacingPlayer = true;   // プレイヤーの方を向く
+	centerOffset = Vector3(0.0f, SIDE_LENGTH * 0.5f, 0.0f);   // モデルの原点は足元なので、本体の中心は、半分の高さだけ上
+	score = SCORE;
+}
+
+const char* Nightshroom::GetModelPath()
+{
+	return "Assets/modelData/enemy/moonlitstarrysky/nightshroom/nightshroom.tkm";
+}
+
+EnemyCollider Nightshroom::GetCollider()
+{
+	return MakeBoxCollider(SIDE_LENGTH);
+}
+
+// 動いて、一定時間ごとに弾を撃つ
+void Nightshroom::OnUpdate()
+{
+	float bobY = sinf(GetElapsedTime() / BOB_PERIOD * TWO_PI) * BOB_HEIGHT;
+	position = startPosition + Vector3(0.0f, bobY, 0.0f);
+
+	if (CountUpTimer(shotTimer, SHOT_INTERVAL))
+	{
+		BulletPattern::ShootRing(CalcMuzzlePosition(), enBullet_Nightshroom, BULLET_SPEED, RING_COUNT, RING_ANGLE, GetId());
+	}
+}
+
+// 倒されたとき、その場所で爆発の演出を出す
+void Nightshroom::OnDefeated()
+{
+	DefeatEffect::Play(position);
+}

@@ -21,6 +21,10 @@ namespace
 	{
 		{ "Assets/modelData/stage/seaofclouds/skywall.tkm", "Assets/modelData/stage/seaofclouds/cloudfloor_long.tkm" },   // 1面
 		{ "Assets/modelData/stage/sunsetsky/skywall.tkm", "Assets/modelData/stage/sunsetsky/cloudfloorlong.tkm" },   // 2面
+		{ "Assets/modelData/stage/stormclouds/skywall.tkm", "Assets/modelData/stage/stormclouds/cloudfloorlong.tkm" },   // 3面(あらしの雲)
+		{ "Assets/modelData/stage/moonlitsky/skywall.tkm", "Assets/modelData/stage/moonlitsky/cloudfloorlong.tkm" },   // 4面(月夜の星空)
+		{ "Assets/modelData/stage/floatingruins/skywall.tkm", "Assets/modelData/stage/floatingruins/cloudfloorlong.tkm" },   // 5面(うかぶ遺跡)
+		{ "Assets/modelData/stage/crimsonsky/skywall.tkm", "Assets/modelData/stage/crimsonsky/cloudfloorlong.tkm" },   // 6面(あかね色の空)
 	};
 
 	// ---- 空 ----

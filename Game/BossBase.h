@@ -1,7 +1,7 @@
 #pragma once
 // 【ファイルの役割】中ボス・ボスの親クラス
-//   できること:HPに合わせた弾の切りかえ・撃つ弾の設定の表の読み取り・撃ってよい時間の切りかえ(止まっている間だけ撃つ敵用)
-//   つながり:Enemy を継承。弾は BulletPattern で撃つ。WindBird・Cumulus・DuskWhale・SunsetSol が継承する
+//   できること:HPに合わせた弾の切りかえ・撃つ弾の設定の表の読み取り・撃ってよい時間の切りかえ(止まっている間だけ撃つ敵用)・2連続の自機狙い・レーザー
+//   つながり:Enemy を継承。弾は BulletPattern で撃つ。各面の中ボス・ボスが継承する
 #include "Enemy.h"
 #include "Bulletpattern.h"
 
@@ -12,6 +12,8 @@ enum ShotPattern
 	enPattern_Fan,      // 扇状
 	enPattern_Spread,   // ばらまき
 	enPattern_Ring,     // 全方位(輪になって広がる)
+	enPattern_Double,   // 自機狙いを、少し間をあけて2連続で撃つ
+	enPattern_Laser,    // レーザー(予告線のあと、高速の弾)
 };
 
 // 弾1種類ぶんの設定(1行が1種類。HPが減るごとに、上から順に撃ち始める)
@@ -47,7 +49,14 @@ protected:
 private:
 	int CalcStepIndex() const;                                   // 減ったHPから、いまが何段階目かを求める(0 〜 段階の数-1)
 	void Shoot(const ShotSetting& setting);                      // 設定の撃ち方で、1回撃つ
+	void UpdateSecondShot();                                     // 2連続の2発目を、時間が来たら撃つ
 
 private:
 	float shotTimers[MAX_STEP_COUNT] = {};   // 段階ごとの、前に撃ってからの時間(秒)
+
+	// 2連続の2発目を撃つための記録
+	bool isSecondShotWaiting = false;        // 2発目を待っているか
+	float secondShotTimer = 0.0f;            // 2発目を撃つまでの残り時間(秒)
+	EnBulletType secondShotType = enBullet_Rainbow;
+	float secondShotSpeed = 0.0f;
 };

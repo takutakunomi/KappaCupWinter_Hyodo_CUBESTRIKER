@@ -1,3 +1,6 @@
+// 【ファイルの役割】ゲーム中の画面の表示(ライフ・スコア枠・タイム枠)
+//   できること:各表示の読み込みと描画・プレイヤーのライフの数を Life に渡して動かす
+//   つながり:ライフの表示は Life に任せる。Player からライフの数を受け取る。Game が作る
 #include "stdafx.h"
 #include "GameUI.h"
 #include "Player.h"
@@ -5,38 +8,7 @@
 bool GameUI::Start()
 {
 	// ライフ(画面左下)
-	const float heartSize = 64.0f;
-	const float heartInterval = 80.0f;
-	const float startX = -860.0f;
-	const float startY = -470.0f;
-
-	for (int i = 0; i < MAX_LIFE; i++)
-	{
-		Vector3 heartPos(startX + heartInterval * i, startY, 0.0f);
-
-		// 残っているライフ(赤いハート)
-		heartRender[i].Init("Assets/sprite/ingame/ui/life/full.DDS", heartSize, heartSize);   // 実際のパスに変更
-		heartRender[i].SetPosition(heartPos);
-		heartRender[i].Update();
-
-		// 失ったライフ(黒いハート)。赤いハートと同じ位置に置く
-		emptyHeartRender[i].Init("Assets/sprite/ingame/ui/life/empty.DDS", heartSize, heartSize);   // 実際のパスに変更
-		emptyHeartRender[i].SetPosition(heartPos);
-		emptyHeartRender[i].Update();
-	}
-
-	// ボム(ライフの上)
-	const float bombSize = 64.0f;
-	const float bombInterval = 80.0f;
-	const float bombStartX = -860.0f;
-	const float bombStartY = -390.0f;
-
-	for (int i = 0; i < MAX_BOMB; i++)
-	{
-		bombRender[i].Init("Assets/sprite/ingame/ui/bomb/full.DDS", bombSize, bombSize);   // 実際のパスに変更
-		bombRender[i].SetPosition(Vector3(bombStartX + bombInterval * i, bombStartY, 0.0f));
-		bombRender[i].Update();
-	}
+	life.Init();
 
 	// スコア枠(画面左上)
 	const float scoreW = 400.0f;
@@ -67,30 +39,15 @@ void GameUI::Update()
 	Player* player = FindGO<Player>("player");
 	if (player != nullptr)
 	{
-		displayLife = player->GetLife();
+		life.SetCount(player->GetLife());
 	}
+	life.Update();
 }
 
 void GameUI::Render(RenderContext& rc)
 {
-	// ライフ(残っている数だけ赤、失った分は黒)
-	for (int i = 0; i < MAX_LIFE; i++)
-	{
-		if (i < displayLife)
-		{
-			heartRender[i].Draw(rc);
-		}
-		else
-		{
-			emptyHeartRender[i].Draw(rc);
-		}
-	}
-
-	//ボム
-	for (int i = 0; i < MAX_BOMB; i++)
-	{
-		bombRender[i].Draw(rc);
-	}
+	// ライフ(ゲージ)
+	life.Draw(rc);
 
 	//スコア
 	scoreRender.Draw(rc);

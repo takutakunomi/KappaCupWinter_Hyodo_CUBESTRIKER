@@ -29,6 +29,45 @@ enum EnBulletType
 	enBullet_WhaleFin,    // 小さなヒレ       ユウクジラ(縦長)
 	enBullet_WhaleScale,  // 夕焼けのうろこ   ユウクジラ(中玉)
 	enBullet_WhaleSpout,  // しおふき         ユウクジラ(小玉)
+	enBullet_Teruteru,          // しずく(札弾)  テルテル
+	enBullet_Catfish,           // なまずひげ(米弾)  ナマズ
+	enBullet_Frog,              // ベロ(針弾)  カエル
+	enBullet_JellyBubble,       // 電気のあわ(大玉)  アラシクラゲ
+	enBullet_JellyDrop,         // いなずまのしずく(米弾)  アラシクラゲ
+	enBullet_JellyTentacle,     // 触手のかけら(苦無)  アラシクラゲ
+	enBullet_ThunderBolt,       // いなずま(針弾)  ライゴウ
+	enBullet_ThunderCloud,      // 雷雲のかけら(中玉)  ライゴウ
+	enBullet_ThunderOrb,        // 雷の玉(大玉)  ライゴウ
+	enBullet_ThunderRain,       // 大雨(米弾)  ライゴウ
+	enBullet_CatClaw,           // ねこの爪(米弾)  ツキネコ
+	enBullet_CatMoon,           // 小さな月(大玉)  ツキネコ
+	enBullet_CatPaw,            // 肉球(中玉)  ツキネコ
+	enBullet_Firefly,           // 星弾  ホタル
+	enBullet_Nightshroom,       // 星弾  ヨルノコ
+	enBullet_Owl,               // 針弾  フクロウ
+	enBullet_GazerEye,          // 目の光(中玉)  ヨゾラオウ
+	enBullet_GazerMeteor,       // 流れ星(針弾)  ヨゾラオウ
+	enBullet_GazerMoon,         // 月のかけら(鱗弾)  ヨゾラオウ
+	enBullet_GazerStar,         // 星のかけら(星弾)  ヨゾラオウ
+	enBullet_Mossball,          // ナイフ  コケダマ
+	enBullet_Pot,               // ナイフ  ツボ
+	enBullet_Gecko,             // 星弾  ヤモリ
+	enBullet_KnightBead,        // 銀のつぶ(小玉)  ギンキシ
+	enBullet_KnightShield,      // 盾のかけら(鱗弾)  ギンキシ
+	enBullet_KnightWave,        // 剣の波(針弾)  ギンキシ
+	enBullet_RuinChunk,         // 石つぶて(中玉)  イセキモリ
+	enBullet_RuinMoss,          // こけの粒(小玉)  イセキモリ
+	enBullet_RuinPebble,        // 遺跡のかけら(鱗弾)  イセキモリ
+	enBullet_RuinSlate,         // 石板の光(レーザー)  イセキモリ
+	enBullet_Spiderlily,        // 赤い花びら(レーザー)  ヒガンバナ
+	enBullet_Skull,             // ほね(ナイフ)  ドクロ
+	enBullet_Scorpion,          // 毒針(札弾)  サソリ
+	enBullet_BatFeather,        // 黒い羽(米弾)  ヤミコウモリ
+	enBullet_BatFang,           // きば(ナイフ)  ヤミコウモリ・ミツメ大王
+	enBullet_BatSonic,          // 超音波のわ(大玉)  ヤミコウモリ
+	enBullet_TriEyeBeam,        // 目玉ビーム(レーザー)  ミツメ大王
+	enBullet_TriEyeLid,         // まぶたのかけら(小玉)  ミツメ大王
+	enBullet_TriEyeSpike,       // 黒いトゲ(小玉)  ミツメ大王
 	enBullet_Count,       // 種類の数(表の大きさ)
 };
 

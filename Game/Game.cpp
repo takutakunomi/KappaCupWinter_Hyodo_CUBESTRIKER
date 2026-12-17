@@ -1,6 +1,6 @@
 // 【ファイルの役割】ゲーム中の流れ
 //   できること:面の進み方・一時停止・始まりと終わりの暗転
-//   つながり:面の進行役(Seaofclouds・Sunsetsky)・BackGround・PauseMenu と連携する
+//   つながり:面の進行役(Seaofclouds〜Crimsonsky の6面)・BackGround・PauseMenu と連携する
 #include "stdafx.h"
 #include "Game.h"
 #include "Player.h"
@@ -11,6 +11,11 @@
 #include "Score.h"
 #include "Seaofclouds.h"
 #include "Sunsetsky.h"
+#include "Stormclouds.h"
+#include "Moonlitsky.h"
+#include "Floatingruins.h"
+#include "Crimsonsky.h"
+#include "Laser.h"
 #include "Enemy.h"
 #include "GameOver.h"
 #include "GameClear.h"
@@ -133,6 +138,18 @@ void Game::CreateStageObject()
 	case enStage_Sunsetsky:
 		stageObject = NewGO<Sunsetsky>(0, "sunsetsky");
 		break;
+	case enStage_Stormclouds:
+		stageObject = NewGO<Stormclouds>(0, "stormclouds");
+		break;
+	case enStage_Moonlitsky:
+		stageObject = NewGO<Moonlitsky>(0, "moonlitsky");
+		break;
+	case enStage_Floatingruins:
+		stageObject = NewGO<Floatingruins>(0, "floatingruins");
+		break;
+	case enStage_Crimsonsky:
+		stageObject = NewGO<Crimsonsky>(0, "crimsonsky");
+		break;
 	}
 }
 
@@ -162,6 +179,11 @@ void Game::ClearStage()
 	for (Enemy* enemy : FindGOs<Enemy>("enemy"))
 	{
 		DeleteGO(enemy);
+	}
+
+	for (Laser* laser : FindGOs<Laser>("laser"))
+	{
+		DeleteGO(laser);   // 予告線が出ている最中に、面が終わったときのため
 	}
 
 	BulletPool::DeactivateAll();   // 弾は使い回すので、消さずに、使い終わりにする

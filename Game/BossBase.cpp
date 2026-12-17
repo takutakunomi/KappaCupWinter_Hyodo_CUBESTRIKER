@@ -1,12 +1,19 @@
 // 【ファイルの役割】中ボス・ボスの親クラス
-//   できること:HPに合わせた弾の切りかえ・撃つ弾の設定の表の読み取り・撃ってよい時間の切りかえ(止まっている間だけ撃つ敵用)
-//   つながり:Enemy を継承。弾は BulletPattern で撃つ。WindBird・Cumulus・DuskWhale・SunsetSol が継承する
+//   できること:HPに合わせた弾の切りかえ・撃つ弾の設定の表の読み取り・撃ってよい時間の切りかえ(止まっている間だけ撃つ敵用)・2連続の自機狙い・レーザー
+//   つながり:Enemy を継承。弾は BulletPattern で撃つ。各面の中ボス・ボスが継承する
 #include "stdafx.h"
 #include "BossBase.h"
+
+namespace
+{
+	const float SECOND_SHOT_DELAY = 0.25f;   // 2連続の、1発目と2発目の間(秒)
+}
 
 // いまの段階の弾だけを撃つ(段階が進むと、撃つ弾が切りかわる)
 void BossBase::OnUpdate()
 {
+	UpdateSecondShot();
+
 	const ShotSetting* settings = GetShotSettings();
 	int step = CalcStepIndex();
 
@@ -47,5 +54,31 @@ void BossBase::Shoot(const ShotSetting& setting)
 	case enPattern_Ring:
 		BulletPattern::ShootRing(position, setting.type, setting.speed, setting.count, setting.angle, GetId());
 		break;
+	case enPattern_Double:
+		BulletPattern::ShootAimed(position, setting.type, setting.speed, GetId());
+		isSecondShotWaiting = true;   // 2発目は、少したってから撃つ
+		secondShotTimer = SECOND_SHOT_DELAY;
+		secondShotType = setting.type;
+		secondShotSpeed = setting.speed;
+		break;
+	case enPattern_Laser:
+		BulletPattern::ShootLaser(position, setting.type, setting.speed, GetId());
+		break;
+	}
+}
+
+// 2連続の2発目を、時間が来たら、そのときの自機の方向へ撃つ
+void BossBase::UpdateSecondShot()
+{
+	if (!isSecondShotWaiting)
+	{
+		return;
+	}
+
+	secondShotTimer -= g_gameTime->GetFrameDeltaTime();
+	if (secondShotTimer <= 0.0f)
+	{
+		isSecondShotWaiting = false;
+		BulletPattern::ShootAimed(position, secondShotType, secondShotSpeed, GetId());
 	}
 }

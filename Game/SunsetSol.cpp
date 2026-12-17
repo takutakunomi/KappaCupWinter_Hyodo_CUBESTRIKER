@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "SunsetSol.h"
 #include "SePlayer.h"
+#include "DefeatEffect.h"
 
 namespace
 {
@@ -67,8 +68,8 @@ void SunsetSol::Move()
 	position = startPosition + Vector3(x, y, 0.0f);
 }
 
-// 倒されたとき、大きな撃破の音を鳴らす(爆発の演出を作るときは、ここから出す)
+// 倒されたとき、その場所で、中ボスと同じ爆発の演出を出す(音もいっしょに鳴る)
 void SunsetSol::OnDefeated()
 {
-	SePlayer::Play(enSe_BossDefeat);
+	DefeatEffect::Play(position, enEffect_MidBoss);
 }

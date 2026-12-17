@@ -15,6 +15,8 @@ namespace
 		enTip_None,   // 向きなし(丸い弾。回さない)
 		enTip_Up,     // 先が上(進む向きに合わせて回す)
 		enTip_Down,   // 先が下(進む向きに合わせて回す)
+		enTip_Right,       // 先が右(進む向きに合わせて回す)
+		enTip_DownRight,   // 先が右下(進む向きに合わせて回す)
 	};
 
 	// 弾の種類ごとの情報
@@ -50,6 +52,45 @@ namespace
 		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/whale/whale_fin.DDS", 44.0f, 14.0f, enTip_Up },   // 小さなヒレ
 		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/whale/whale_scale.DDS", 48.0f, 16.0f, enTip_None },   // 夕焼けのうろこ
 		{ "Assets/sprite/ingame/bullet/enemy/sunsetsky/whale/whale_spout.DDS", 32.0f, 10.0f, enTip_None },   // しおふき
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/teruteru/teruteru.DDS", 48.0f, 16.0f, enTip_Down },   // しずく(札弾)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/catfish/catfish.DDS", 44.0f, 14.0f, enTip_Down },   // なまずひげ(米弾)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/frog/frog.DDS", 40.0f, 12.0f, enTip_Down },   // ベロ(針弾)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/jelly/jelly_bubble.DDS", 72.0f, 30.0f, enTip_None },   // 電気のあわ(大玉)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/jelly/jelly_drop.DDS", 44.0f, 14.0f, enTip_Down },   // いなずまのしずく(米弾)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/jelly/jelly_tentacle.DDS", 44.0f, 14.0f, enTip_Down },   // 触手のかけら(苦無)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/thunder/thunder_bolt.DDS", 40.0f, 12.0f, enTip_Down },   // いなずま(針弾)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/thunder/thunder_cloud.DDS", 64.0f, 20.0f, enTip_None },   // 雷雲のかけら(中玉)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/thunder/thunder_orb.DDS", 72.0f, 30.0f, enTip_None },   // 雷の玉(大玉)
+		{ "Assets/sprite/ingame/bullet/enemy/stormclouds/thunder/thunder_rain.DDS", 44.0f, 14.0f, enTip_Down },   // 大雨(米弾)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/cat/cat_claw.DDS", 44.0f, 14.0f, enTip_Down },   // ねこの爪(米弾)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/cat/cat_moon.DDS", 72.0f, 30.0f, enTip_None },   // 小さな月(大玉)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/cat/cat_paw.DDS", 64.0f, 20.0f, enTip_None },   // 肉球(中玉)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/firefly/firefly.DDS", 40.0f, 12.0f, enTip_None },   // 星弾
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/nightshroom/nightshroom.DDS", 40.0f, 12.0f, enTip_None },   // 星弾
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/owl/owl.DDS", 40.0f, 12.0f, enTip_Up },   // 針弾
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/gazer/gazer_eye.DDS", 64.0f, 20.0f, enTip_None },   // 目の光(中玉)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/gazer/gazer_meteor.DDS", 40.0f, 12.0f, enTip_DownRight },   // 流れ星(針弾)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/gazer/gazer_moon.DDS", 48.0f, 16.0f, enTip_Right },   // 月のかけら(鱗弾)
+		{ "Assets/sprite/ingame/bullet/enemy/moonlitsky/gazer/gazer_star.DDS", 40.0f, 12.0f, enTip_None },   // 星のかけら(星弾)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/mossball/mossball.DDS", 44.0f, 14.0f, enTip_None },   // ナイフ
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/pot/pot.DDS", 44.0f, 14.0f, enTip_None },   // ナイフ
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/gecko/gecko.DDS", 40.0f, 12.0f, enTip_Up },   // 星弾
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/knight/knight_bead.DDS", 32.0f, 10.0f, enTip_None },   // 銀のつぶ(小玉)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/knight/knight_shield.DDS", 48.0f, 16.0f, enTip_None },   // 盾のかけら(鱗弾)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/knight/knight_wave.DDS", 40.0f, 12.0f, enTip_Up },   // 剣の波(針弾)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/ruin/ruin_chunk.DDS", 64.0f, 20.0f, enTip_None },   // 石つぶて(中玉)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/ruin/ruin_moss.DDS", 32.0f, 10.0f, enTip_None },   // こけの粒(小玉)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/ruin/ruin_pebble.DDS", 48.0f, 16.0f, enTip_None },   // 遺跡のかけら(鱗弾)
+		{ "Assets/sprite/ingame/bullet/enemy/floatingruins/ruin/ruin_slate.DDS", 40.0f, 12.0f, enTip_Up },   // 石板の光(レーザー)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/spiderlily/spiderlily.DDS", 40.0f, 12.0f, enTip_Up },   // 赤い花びら(レーザー)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/skull/skull.DDS", 44.0f, 14.0f, enTip_Up },   // ほね(ナイフ)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/scorpion/scorpion.DDS", 48.0f, 16.0f, enTip_Up },   // 毒針(札弾)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/bat/bat_feather.DDS", 44.0f, 14.0f, enTip_None },   // 黒い羽(米弾)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/bat/bat_fang.DDS", 44.0f, 14.0f, enTip_Down },   // きば(ナイフ)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/bat/bat_sonic.DDS", 72.0f, 30.0f, enTip_Right },   // 超音波のわ(大玉)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/trieye/trieye_beam.DDS", 40.0f, 12.0f, enTip_Up },   // 目玉ビーム(レーザー)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/trieye/trieye_lid.DDS", 32.0f, 10.0f, enTip_None },   // まぶたのかけら(小玉)
+		{ "Assets/sprite/ingame/bullet/enemy/crimsonsky/trieye/trieye_spike.DDS", 40.0f, 12.0f, enTip_None },   // 黒いトゲ(小玉)
 	};
 
 	const float LIFE_TIME = 8.0f;          // 弾が消えるまでの時間(秒)
@@ -101,8 +142,21 @@ namespace
 		return true;
 	}
 
+	// 絵の先が、何も回していないときに向いている角度(ラジアン。右が0、上が90度)
+	float CalcTipAngle(EnSpriteTip tip)
+	{
+		switch (tip)
+		{
+		case enTip_Up:        return PI * 0.5f;
+		case enTip_Down:      return -PI * 0.5f;
+		case enTip_Right:     return 0.0f;
+		case enTip_DownRight: return -PI * 0.25f;
+		}
+		return 0.0f;
+	}
+
 	// 弾が画面上で進む向きに合わせた、絵の回転(ラジアン)を求める
-	// 絵は縦長なので、先が上なら上向きを、先が下なら下向きを基準にして回す
+	// 絵の先が向いている角度から、進む向きの角度まで回す
 	float CalcSpriteAngle(const Vector3& position, const Vector3& velocity, const ScreenPoint& current, EnSpriteTip tip)
 	{
 		ScreenPoint ahead;
@@ -120,12 +174,7 @@ namespace
 			return 0.0f;
 		}
 
-		float angle = atan2f(dy, dx) - PI * 0.5f;   // 先が上の絵を、進む向きへ回す角度
-		if (tip == enTip_Down)
-		{
-			angle += PI;   // 先が下の絵は、さらに半周回す
-		}
-		return angle;
+		return atan2f(dy, dx) - CalcTipAngle(tip);
 	}
 
 	// 立方体の角を1つ求める(番号の各ビットが、x・y・z で + 側か - 側かを決める)
@@ -329,7 +378,7 @@ void EnemyBullet::UpdateSprite()
 	spriteRender.SetPosition(Vector3(point.x, point.y, 0.0f));
 	spriteRender.SetScale(Vector3(scale, scale, 1.0f));
 
-	// 先がとがった弾(風船・綿毛・羽根・しずく・いなずま)は、画面上で進む向きに先端を向ける
+	// 先がとがった弾(風船・針・ナイフなど)は、画面上で進む向きに先端を向ける
 	if (BULLET_INFO[type].tip != enTip_None)
 	{
 		Quaternion rotation;

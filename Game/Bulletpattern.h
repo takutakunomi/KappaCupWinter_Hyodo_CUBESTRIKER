@@ -1,6 +1,6 @@
 #pragma once
 // 【ファイルの役割】敵の弾の撃ち方
-//   できること:自機狙い・扇状・ばらまき・全方位の撃ち方
+//   できること:自機狙い・扇状・ばらまき・全方位・レーザー(予告線のあと、高速の弾)の撃ち方
 //   つながり:BulletPool から弾を借りて撃つ。Enemy・BossBase・各雑魚から呼ばれる
 #include "EnemyBullet.h"
 
@@ -27,4 +27,8 @@ namespace BulletPattern
 	//   count     : 撃つ数(8なら「全方位8way」)
 	//   coneAngle : 輪の広がり(度)。真ん中の向きから、何度ななめに撃つか
 	void ShootRing(const Vector3& from, EnBulletType type, float speed, int count, float coneAngle, int ownerId);
+
+	// レーザー:自機の方向に「予告線」を出して、少したってから、その線の上を高速の弾が走る
+	//   線を出した時点の自機の方向で決まる(そのあと自機が動いても、線は動かない)
+	void ShootLaser(const Vector3& from, EnBulletType type, float speed, int ownerId);
 }

@@ -20,18 +20,18 @@ namespace
 	// 書き方: { 時間, 敵の種類(A:ランタン B:トンボ C:カカシ), 隊列, 数 }
 	const SpawnData BEFORE_MIDBOSS[] =
 	{
-		{ 3.0f, enZako_A, enFormation_Line,   5 },
-		{ 10.0f, enZako_B, enFormation_V,      5 },
-		{ 20.0f, enZako_C, enFormation_Random, 6 },
-		{ 30.0f, enZako_A, enFormation_Pincer, 6 },
+		{ 2.0f, enZako_A, enFormation_Line, 5 },
+		{ 8.0f, enZako_B, enFormation_V, 5 },
+		{ 14.0f, enZako_C, enFormation_Random, 6 },
+		{ 20.0f, enZako_A, enFormation_Pincer, 6 },
 	};
 
-	// 中ボスを倒したあとの予定(時間は、中ボスが出た時間からの続き)
+	// 中ボスを倒したあとの予定(時間は、ステージ開始からの時間。中ボスが出た時間から続く)
 	const SpawnData AFTER_MIDBOSS[] =
 	{
-		{ 60.0f, enZako_B, enFormation_Line,   6 },
-		{ 67.0f, enZako_C, enFormation_V,      5 },
-		{ 77.0f, enZako_A, enFormation_Random, 6 },
+		{ 34.0f, enZako_B, enFormation_Line, 6 },
+		{ 40.0f, enZako_C, enFormation_V, 5 },
+		{ 46.0f, enZako_A, enFormation_Random, 6 },
 	};
 
 	// 表の数(配列全体の大きさ ÷ 1件の大きさ)
@@ -39,19 +39,18 @@ namespace
 	const int AFTER_MIDBOSS_COUNT = sizeof(AFTER_MIDBOSS) / sizeof(AFTER_MIDBOSS[0]);
 
 	// ---- 面の表 ----
-	// 面の始まりの演出の絵(Stage2_Label・Stage2_Name)と、2面の曲は、まだないので、
-	// 演出は出さず、曲は1面と同じものを流す。絵や曲ができたら、ここを書きかえるだけでよい
+	// 面の始まりの演出の絵(Stage2_Label・Stage2_Name)は、まだないので、演出は出さない。絵ができたら、ここを書きかえるだけでよい
 	const StageInfo STAGE_INFO =
 	{
-		nullptr,   // 演出の絵(STAGE 2)
-		nullptr,   // 面の名前の絵(夕焼けの空)
+		"Assets/sprite/ingame/stageintro/Stage2_Label.DDS",   // 「STAGE 2」と左右のライン
+		"Assets/sprite/ingame/stageintro/Stage2_Name.DDS",    // 面の名前(夕焼けの空)
 		{
-			"Assets/music/bgm/ingame/seaofclouds/seaofclouds.wav",    // 道中
-			"Assets/music/bgm/ingame/seaofclouds/purplebaron.wav",    // 中ボス
-			"Assets/music/bgm/ingame/seaofclouds/fauxoni.wav",        // ボス
+			"Assets/music/bgm/ingame/sunsetsky/sunsetsky.wav",    // 道中
+			"Assets/music/bgm/ingame/sunsetsky/yuukujira.wav",    // 中ボス
+			"Assets/music/bgm/ingame/sunsetsky/yuuhiou.wav",        // ボス
 		},
-		45.0f,   // 中ボスが出る時間
-		95.0f,   // ボスが出る時間
+		28.0f,   // 中ボスが出る時間
+		54.0f,   // ボスが出る時間
 		BEFORE_MIDBOSS, BEFORE_MIDBOSS_COUNT,
 		AFTER_MIDBOSS, AFTER_MIDBOSS_COUNT,
 	};

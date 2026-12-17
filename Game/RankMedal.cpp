@@ -7,7 +7,7 @@ namespace
 {
 	// ---- ランク(点数が、この値以上なら、そのランク。上から順に調べる) ----
 	const int RANK_COUNT = 4;
-	const int RANK_MIN_SCORE[RANK_COUNT] = { 12000, 9000, 6000, 0 };   // S A B C
+	const int RANK_MIN_SCORE[RANK_COUNT] = { 30000, 20000, 10000, 0 };   // S A B C(10000点ごとに上がる)
 	const char* RANK_PATH[RANK_COUNT] =
 	{
 		"Assets/sprite/outgame/result/ranks.DDS",

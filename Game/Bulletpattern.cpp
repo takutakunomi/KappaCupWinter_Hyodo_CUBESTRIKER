@@ -1,9 +1,10 @@
 // 【ファイルの役割】敵の弾の撃ち方
-//   できること:自機狙い・扇状・ばらまき・全方位の撃ち方
+//   できること:自機狙い・扇状・ばらまき・全方位・レーザー(予告線のあと、高速の弾)の撃ち方
 //   つながり:BulletPool から弾を借りて撃つ。Enemy・BossBase・各雑魚から呼ばれる
 #include "stdafx.h"
 #include "BulletPattern.h"
 #include "Player.h"
+#include "Laser.h"
 
 namespace
 {
@@ -98,5 +99,11 @@ namespace BulletPattern
 			Vector3 direction = center * cosf(tilt) + side * sinf(tilt);
 			Fire(from, direction, type, speed, ownerId);
 		}
+	}
+
+	void ShootLaser(const Vector3& from, EnBulletType type, float speed, int ownerId)
+	{
+		Laser* laser = NewGO<Laser>(5, "laser");
+		laser->Init(from, CalcAimDirection(from), type, speed, ownerId);
 	}
 }

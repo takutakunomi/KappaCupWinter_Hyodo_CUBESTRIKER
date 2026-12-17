@@ -21,18 +21,18 @@ namespace
 	// 書き方: { 時間, 敵の種類(A:ニジダマ B:フウセン C:タンポポ), 隊列, 数 }
 	const SpawnData BEFORE_MIDBOSS[] =
 	{
-		{ 3.0f, enZako_A, enFormation_Line,   4 },
-		{ 10.0f, enZako_B, enFormation_V,      4 },
-		{ 20.0f, enZako_C, enFormation_Random, 5 },
-		{ 30.0f, enZako_A, enFormation_Pincer, 5 },
+		{ 2.0f, enZako_A, enFormation_Line, 4 },
+		{ 8.0f, enZako_B, enFormation_V, 4 },
+		{ 14.0f, enZako_C, enFormation_Random, 5 },
+		{ 20.0f, enZako_A, enFormation_Pincer, 5 },
 	};
 
-	// 中ボスを倒したあとの予定(時間は、中ボスが出た時間からの続き)
+	// 中ボスを倒したあとの予定(時間は、ステージ開始からの時間。中ボスが出た時間から続く)
 	const SpawnData AFTER_MIDBOSS[] =
 	{
-		{ 55.0f, enZako_B, enFormation_Line,   5 },
-		{ 62.0f, enZako_C, enFormation_V,      4 },
-		{ 72.0f, enZako_A, enFormation_Random, 6 },
+		{ 34.0f, enZako_B, enFormation_Line, 5 },
+		{ 40.0f, enZako_C, enFormation_V, 4 },
+		{ 46.0f, enZako_A, enFormation_Random, 6 },
 	};
 
 	// 表の数(配列全体の大きさ ÷ 1件の大きさ)
@@ -49,8 +49,8 @@ namespace
 			"Assets/music/bgm/ingame/seaofclouds/purplebaron.wav",    // 中ボス
 			"Assets/music/bgm/ingame/seaofclouds/fauxoni.wav",        // ボス
 		},
-		40.0f,   // 中ボスが出る時間
-		80.0f,   // ボスが出る時間
+		28.0f,   // 中ボスが出る時間
+		54.0f,   // ボスが出る時間
 		BEFORE_MIDBOSS, BEFORE_MIDBOSS_COUNT,
 		AFTER_MIDBOSS, AFTER_MIDBOSS_COUNT,
 	};

@@ -166,6 +166,108 @@
     <Filter Include="stage">
       <UniqueIdentifier>{43b34a0f-23e8-430a-aa26-734b51319df1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Teruteru">
+      <UniqueIdentifier>{2fd6922e-f7ff-4bb9-a437-2d8019e0e113}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Catfish">
+      <UniqueIdentifier>{68821e6c-4e22-4e13-b67e-bc80bd41e98f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Frog">
+      <UniqueIdentifier>{5310a155-48b3-475a-9df1-3313474ea708}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StormJelly">
+      <UniqueIdentifier>{48da4de3-feb4-4282-b4a7-5a9d4bcbb349}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThunderDrum">
+      <UniqueIdentifier>{df9439f4-13ad-4038-9440-aab7cac453f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Firefly">
+      <UniqueIdentifier>{c62b43d4-004a-4389-9a96-948ff96bbe11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Nightshroom">
+      <UniqueIdentifier>{b0841f51-cbb1-4873-b781-db485d458a8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Owl">
+      <UniqueIdentifier>{e01cfe52-3e8c-44bf-8092-f092c3d81a52}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="MoonCat">
+      <UniqueIdentifier>{56c27f73-12f1-4a70-aa3b-29f3079b8106}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Moongazer">
+      <UniqueIdentifier>{f7be472b-4fcf-499a-8a03-f519387fa2dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Mossball">
+      <UniqueIdentifier>{fc9b4d31-c392-49f3-8797-4d76eb2bb0d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pot">
+      <UniqueIdentifier>{2f9be26b-a0ef-4b82-b4e9-7da600bd5039}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gecko">
+      <UniqueIdentifier>{d241055e-9e0a-47f6-8f53-aa0dbc701f49}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SilverKnight">
+      <UniqueIdentifier>{7301122f-cb29-46ea-9897-cfe73d9d6e15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RuinWarden">
+      <UniqueIdentifier>{8aa8110d-8818-4a57-85ab-fecaddfe560b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Spiderlily">
+      <UniqueIdentifier>{aab8e637-8e35-4049-af92-31fbe796b19a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Skull">
+      <UniqueIdentifier>{7fdc9354-456b-4842-8ec8-aad4136f594e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scorpion">
+      <UniqueIdentifier>{40384e58-ecd4-455d-b9c7-578e4c89e521}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BatBaron">
+      <UniqueIdentifier>{ea043cc1-7082-4610-a400-c752618a8f78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="TriEyeKing">
+      <UniqueIdentifier>{0b3bd1b7-f092-4aa4-8222-38aa67089ba2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Stormclouds">
+      <UniqueIdentifier>{66924de5-a8ac-40c5-b4c9-cc6901da19cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Moonlitsky">
+      <UniqueIdentifier>{a5281025-37f0-4caf-83b1-c919a0017bd6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Floatingruins">
+      <UniqueIdentifier>{6ed6c6a4-ae34-4916-9bfb-610657d78abd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Crimsonsky">
+      <UniqueIdentifier>{cbfd3a04-66c4-4769-8e7a-f10ca68af16c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Laser">
+      <UniqueIdentifier>{c0001bcc-51b4-4c1f-b1e2-b3a59b142ab3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="SunsetSol">
+      <UniqueIdentifier>{5b8e06f1-0ba0-49f3-b840-6ec16c548af2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="DuskWhale">
+      <UniqueIdentifier>{f7c5d1ce-c2e2-48f2-a55b-4997c121bdd3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scarecrow">
+      <UniqueIdentifier>{adeda31a-5b94-4e1e-b6ef-f874bd805b88}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dragonfly">
+      <UniqueIdentifier>{cc8e958e-8db6-41e6-8e8a-17ab617d8e0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Lantern">
+      <UniqueIdentifier>{63fb080d-1328-4bef-9ff9-945fc04a4ea9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sunsetsky">
+      <UniqueIdentifier>{d2ae4fc9-bfc6-459e-bf35-4731ca9612c2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BossWarning">
+      <UniqueIdentifier>{1149e60d-f120-4d53-a1b0-9af33ab7131e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StageBase">
+      <UniqueIdentifier>{674f6219-f610-45cc-9b3c-a69994baa774}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Life">
+      <UniqueIdentifier>{81a44dd7-6fc5-493d-bef9-828ad7f31dea}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -307,14 +409,30 @@
     </ClCompile>
     <ClCompile Include="TitlePlayer.cpp" />
     <ClCompile Include="Formation.cpp" />
-    <ClCompile Include="SunsetSol.cpp" />
-    <ClCompile Include="DuskWhale.cpp" />
-    <ClCompile Include="Scarecrow.cpp" />
-    <ClCompile Include="Dragonfly.cpp" />
-    <ClCompile Include="Lantern.cpp" />
-    <ClCompile Include="Sunsetsky.cpp" />
-    <ClCompile Include="StageBase.cpp" />
-    <ClCompile Include="BossWarning.cpp" />
+    <ClCompile Include="SunsetSol.cpp">
+      <Filter>SunsetSol</Filter>
+    </ClCompile>
+    <ClCompile Include="DuskWhale.cpp">
+      <Filter>DuskWhale</Filter>
+    </ClCompile>
+    <ClCompile Include="Scarecrow.cpp">
+      <Filter>Scarecrow</Filter>
+    </ClCompile>
+    <ClCompile Include="Dragonfly.cpp">
+      <Filter>Dragonfly</Filter>
+    </ClCompile>
+    <ClCompile Include="Lantern.cpp">
+      <Filter>Lantern</Filter>
+    </ClCompile>
+    <ClCompile Include="Sunsetsky.cpp">
+      <Filter>Sunsetsky</Filter>
+    </ClCompile>
+    <ClCompile Include="StageBase.cpp">
+      <Filter>StageBase</Filter>
+    </ClCompile>
+    <ClCompile Include="BossWarning.cpp">
+      <Filter>BossWarning</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -464,13 +582,185 @@
     <ClInclude Include="stage.h">
       <Filter>stage</Filter>
     </ClInclude>
-    <ClInclude Include="SunsetSol.h" />
-    <ClInclude Include="DuskWhale.h" />
-    <ClInclude Include="Scarecrow.h" />
-    <ClInclude Include="Dragonfly.h" />
-    <ClInclude Include="Lantern.h" />
-    <ClInclude Include="Sunsetsky.h" />
-    <ClInclude Include="StageBase.h" />
-    <ClInclude Include="BossWarning.h" />
+    <ClInclude Include="SunsetSol.h">
+      <Filter>SunsetSol</Filter>
+    </ClInclude>
+    <ClInclude Include="DuskWhale.h">
+      <Filter>DuskWhale</Filter>
+    </ClInclude>
+    <ClInclude Include="Scarecrow.h">
+      <Filter>Scarecrow</Filter>
+    </ClInclude>
+    <ClInclude Include="Dragonfly.h">
+      <Filter>Dragonfly</Filter>
+    </ClInclude>
+    <ClInclude Include="Lantern.h">
+      <Filter>Lantern</Filter>
+    </ClInclude>
+    <ClInclude Include="Sunsetsky.h">
+      <Filter>Sunsetsky</Filter>
+    </ClInclude>
+    <ClInclude Include="StageBase.h">
+      <Filter>StageBase</Filter>
+    </ClInclude>
+    <ClInclude Include="BossWarning.h">
+      <Filter>BossWarning</Filter>
+    </ClInclude>
+    <ClCompile Include="Teruteru.cpp">
+      <Filter>Teruteru</Filter>
+    </ClCompile>
+    <ClInclude Include="Teruteru.h">
+      <Filter>Teruteru</Filter>
+    </ClInclude>
+    <ClCompile Include="Catfish.cpp">
+      <Filter>Catfish</Filter>
+    </ClCompile>
+    <ClInclude Include="Catfish.h">
+      <Filter>Catfish</Filter>
+    </ClInclude>
+    <ClCompile Include="Frog.cpp">
+      <Filter>Frog</Filter>
+    </ClCompile>
+    <ClInclude Include="Frog.h">
+      <Filter>Frog</Filter>
+    </ClInclude>
+    <ClCompile Include="StormJelly.cpp">
+      <Filter>StormJelly</Filter>
+    </ClCompile>
+    <ClInclude Include="StormJelly.h">
+      <Filter>StormJelly</Filter>
+    </ClInclude>
+    <ClCompile Include="ThunderDrum.cpp">
+      <Filter>ThunderDrum</Filter>
+    </ClCompile>
+    <ClInclude Include="ThunderDrum.h">
+      <Filter>ThunderDrum</Filter>
+    </ClInclude>
+    <ClCompile Include="Firefly.cpp">
+      <Filter>Firefly</Filter>
+    </ClCompile>
+    <ClInclude Include="Firefly.h">
+      <Filter>Firefly</Filter>
+    </ClInclude>
+    <ClCompile Include="Nightshroom.cpp">
+      <Filter>Nightshroom</Filter>
+    </ClCompile>
+    <ClInclude Include="Nightshroom.h">
+      <Filter>Nightshroom</Filter>
+    </ClInclude>
+    <ClCompile Include="Owl.cpp">
+      <Filter>Owl</Filter>
+    </ClCompile>
+    <ClInclude Include="Owl.h">
+      <Filter>Owl</Filter>
+    </ClInclude>
+    <ClCompile Include="MoonCat.cpp">
+      <Filter>MoonCat</Filter>
+    </ClCompile>
+    <ClInclude Include="MoonCat.h">
+      <Filter>MoonCat</Filter>
+    </ClInclude>
+    <ClCompile Include="Moongazer.cpp">
+      <Filter>Moongazer</Filter>
+    </ClCompile>
+    <ClInclude Include="Moongazer.h">
+      <Filter>Moongazer</Filter>
+    </ClInclude>
+    <ClCompile Include="Mossball.cpp">
+      <Filter>Mossball</Filter>
+    </ClCompile>
+    <ClInclude Include="Mossball.h">
+      <Filter>Mossball</Filter>
+    </ClInclude>
+    <ClCompile Include="Pot.cpp">
+      <Filter>Pot</Filter>
+    </ClCompile>
+    <ClInclude Include="Pot.h">
+      <Filter>Pot</Filter>
+    </ClInclude>
+    <ClCompile Include="Gecko.cpp">
+      <Filter>Gecko</Filter>
+    </ClCompile>
+    <ClInclude Include="Gecko.h">
+      <Filter>Gecko</Filter>
+    </ClInclude>
+    <ClCompile Include="SilverKnight.cpp">
+      <Filter>SilverKnight</Filter>
+    </ClCompile>
+    <ClInclude Include="SilverKnight.h">
+      <Filter>SilverKnight</Filter>
+    </ClInclude>
+    <ClCompile Include="RuinWarden.cpp">
+      <Filter>RuinWarden</Filter>
+    </ClCompile>
+    <ClInclude Include="RuinWarden.h">
+      <Filter>RuinWarden</Filter>
+    </ClInclude>
+    <ClCompile Include="Spiderlily.cpp">
+      <Filter>Spiderlily</Filter>
+    </ClCompile>
+    <ClInclude Include="Spiderlily.h">
+      <Filter>Spiderlily</Filter>
+    </ClInclude>
+    <ClCompile Include="Skull.cpp">
+      <Filter>Skull</Filter>
+    </ClCompile>
+    <ClInclude Include="Skull.h">
+      <Filter>Skull</Filter>
+    </ClInclude>
+    <ClCompile Include="Scorpion.cpp">
+      <Filter>Scorpion</Filter>
+    </ClCompile>
+    <ClInclude Include="Scorpion.h">
+      <Filter>Scorpion</Filter>
+    </ClInclude>
+    <ClCompile Include="BatBaron.cpp">
+      <Filter>BatBaron</Filter>
+    </ClCompile>
+    <ClInclude Include="BatBaron.h">
+      <Filter>BatBaron</Filter>
+    </ClInclude>
+    <ClCompile Include="TriEyeKing.cpp">
+      <Filter>TriEyeKing</Filter>
+    </ClCompile>
+    <ClInclude Include="TriEyeKing.h">
+      <Filter>TriEyeKing</Filter>
+    </ClInclude>
+    <ClCompile Include="Stormclouds.cpp">
+      <Filter>Stormclouds</Filter>
+    </ClCompile>
+    <ClInclude Include="Stormclouds.h">
+      <Filter>Stormclouds</Filter>
+    </ClInclude>
+    <ClCompile Include="Moonlitsky.cpp">
+      <Filter>Moonlitsky</Filter>
+    </ClCompile>
+    <ClInclude Include="Moonlitsky.h">
+      <Filter>Moonlitsky</Filter>
+    </ClInclude>
+    <ClCompile Include="Floatingruins.cpp">
+      <Filter>Floatingruins</Filter>
+    </ClCompile>
+    <ClInclude Include="Floatingruins.h">
+      <Filter>Floatingruins</Filter>
+    </ClInclude>
+    <ClCompile Include="Crimsonsky.cpp">
+      <Filter>Crimsonsky</Filter>
+    </ClCompile>
+    <ClInclude Include="Crimsonsky.h">
+      <Filter>Crimsonsky</Filter>
+    </ClInclude>
+    <ClCompile Include="Laser.cpp">
+      <Filter>Laser</Filter>
+    </ClCompile>
+    <ClInclude Include="Laser.h">
+      <Filter>Laser</Filter>
+    </ClInclude>
+    <ClCompile Include="Life.cpp">
+      <Filter>Life</Filter>
+    </ClCompile>
+    <ClInclude Include="Life.h">
+      <Filter>Life</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
